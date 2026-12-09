@@ -1347,7 +1347,7 @@ body[data-tab="dashboard"] .card-h:has(>#planSeg){display:none}
 .ptrow{display:flex;align-items:center;gap:10px;min-width:0}
 .navback{display:inline-flex;align-items:center;gap:4px;padding:4px 10px 4px 6px!important;color:var(--ink2)}
 .navback svg{flex:none}
-@media(max-width:700px){.navback span{display:none}.navback{padding:4px 6px!important}}
+
 
 /* compact forms + smooth scroll + calendar fit + sidebar spacing — 2026-12-09c */
 @media(min-width:761px){
@@ -1383,6 +1383,32 @@ html{scroll-behavior:auto}
  .side .tabs{gap:2px!important}
  .side .tabs a{height:37px;min-height:37px}
  .side .tabs .navg{padding:14px 10px 6px!important;margin-top:8px}
+}
+
+/* user menu + sidebar control + slim back — 2026-12-09d */
+#meChip{cursor:pointer;border-radius:999px;padding:3px 8px 3px 3px;gap:6px}#meChip:hover{background:#fff}#meChip .mecar{color:var(--mute)}
+#authEmail,#roleBadge,#logoutBtn{display:none!important}
+.popm{position:fixed;z-index:70;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 10px 30px rgba(16,40,50,.16);padding:6px;min-width:240px;font-size:14px}
+.popm .pm-h{display:flex;align-items:center;gap:10px;padding:8px 10px 10px;border-bottom:1px solid var(--line2);margin-bottom:4px}
+.popm .pm-h b{display:block;font-size:14px}.popm .pm-h small{display:block;color:var(--mute);font-size:12px;word-break:break-all}
+.popm .pm-i{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:10px;width:100%;padding:8px 10px;border-radius:8px;cursor:pointer;color:var(--ink)}
+.popm .pm-i:hover,.popm .pm-i:focus-visible{background:var(--sub)}.popm .pm-i svg{color:var(--mute);flex:none}
+.popm .pm-sep{height:1px;background:var(--line2);margin:4px 2px}
+.popm .pm-t{font-size:12px;color:var(--mute);padding:6px 10px 4px}
+.popm .pm-r .dot{width:8px;height:8px;border-radius:50%;flex:none;margin:0 3px}.popm .pm-r.on .dot{background:var(--ink)}
+.navback{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;cursor:pointer;margin-bottom:2px;border:0!important;background:none!important;box-shadow:none!important;min-height:0!important;height:auto!important;padding:2px 4px 2px 0!important;gap:2px;font-size:13px;color:var(--mute)!important;font-weight:500}
+.navback:hover{color:var(--p9)!important;text-decoration:underline}
+.ptrow{flex-direction:column;align-items:flex-start;gap:0}
+@media(min-width:961px){
+ body.sideh .side{transition:width .15s ease,box-shadow .15s ease;width:64px;z-index:25}
+ body.sideh .side:hover{width:232px;box-shadow:6px 0 24px rgba(16,40,50,.12);overflow-x:hidden}
+ body.sideh .side:hover .sidehead{justify-content:space-between;padding:0 10px 0 18px;margin:0 -8px 10px}
+ body.sideh .side:hover .sh-t{display:inline}
+ body.sideh .side:hover .tabs .navg{font-size:11px!important;padding:12px 10px 4px!important;height:auto;margin:6px 0 0}
+ body.sideh .side:hover .tabs a{justify-content:flex-start;padding:0 10px!important}
+ body.sideh .side:hover .tabs a>span{display:inline!important}
+ body.sideh .side:hover .tabdot{position:static;width:auto;min-width:18px;height:18px;line-height:18px;font-size:11px!important;padding:0 5px;margin-left:auto;background:var(--redbg)!important;color:var(--red-ink)!important}
+ body.sideh .side:hover .tabdot.amber{background:var(--amberbg)!important;color:#854F0B!important}
 }
 </style>
 </head>
@@ -1760,10 +1786,10 @@ html{scroll-behavior:auto}
     </div></details>
 
     <details class="card" id="g5"><summary>5. แต่ละเมนูมีไว้ทำอะไร</summary><div class="gb">
-      <p class="gtip" style="margin-top:0">เมนูด้านซ้ายแบ่งเป็น 4 กลุ่ม · กดไอคอน ◧ ข้าง "ELMO CRM" เพื่อย่อ / ขยายเมนู · ตัวเลขแดงข้างเมนู = มีรายการเลยกำหนด (ส้ม = มีแค่ของวันนี้) · ปุ่ม <b>‹ Back</b> ข้างชื่อหน้า พากลับไปหน้าที่เปิดก่อนหน้า (ใช้ปุ่มย้อนกลับของเบราว์เซอร์หรือมือถือได้เหมือนกัน)</p>
+      <p class="gtip" style="margin-top:0">เมนูด้านซ้ายแบ่งเป็น 4 กลุ่ม · กดไอคอน ◧ ข้าง "ELMO CRM" เพื่อเลือกรูปแบบเมนู: Expanded (แสดงเต็ม) / Collapsed (เหลือไอคอน) / Expand on hover (เหลือไอคอน และขยายเองเมื่อเอาเมาส์ชี้) · ตัวเลขแดงข้างเมนู = มีรายการเลยกำหนด (ส้ม = มีแค่ของวันนี้) · ปุ่ม <b>‹ Back</b> ข้างชื่อหน้า พากลับไปหน้าที่เปิดก่อนหน้า (ใช้ปุ่มย้อนกลับของเบราว์เซอร์หรือมือถือได้เหมือนกัน)</p>
       <h4>Workspace — งานประจำวัน</h4>
       <dl class="gdl">
-        <dt>Dashboard</dt><dd>หน้าแรกของระบบ: ตัวเลขสรุปวันนี้ (Overdue / Due Today / Next 7 Days / Open Tasks / Customers / Not Contacted) · การ์ด <b>Monthly Overview</b> เลือกเดือนได้ สรุป KPI 8 ข้อ, Follow-ups, Customers, Activities ตามช่องทาง และ Tasks Pipeline พร้อมเหตุผลที่ไม่สำเร็จ · ปุ่ม <b>PowerPoint</b> / <b>PDF</b> ส่งออก Monthly Report (ดูข้อ 7) · การ์ด <b>Today's Priorities</b> แสดงงานเลยกำหนดและงานวันนี้ไม่เกิน 5 รายการ (กด "บันทึกผล" ได้เลย) และ <b>Recent Activities</b> 5 รายการล่าสุด · ดูรายการทั้งหมดได้ที่ Follow-ups / Activities · Monthly Overview อยู่ล่างสุดของหน้า · กดตัวเลข "Not Contacted" เพื่อเปิดรายชื่อ<b>บริษัท</b>ที่ยังไม่ได้คุยเดือนนี้</dd>
+        <dt>Dashboard</dt><dd>หน้าแรกของระบบ: ตัวเลขสรุปวันนี้ (Overdue / Due Today / Next 7 Days / Open Tasks / Customers / Not Contacted) · การ์ด <b>Overview</b> เลือกช่วงเวลาได้ (This Month / Last Month / Last 3, 6, 12 Months / รายไตรมาส / รายเดือนย้อนหลัง / รายปี) สรุป KPI 8 ข้อ, Follow-ups, Customers, Activities ตามช่องทาง และ Tasks Pipeline พร้อมเหตุผลที่ไม่สำเร็จ · ปุ่ม <b>PowerPoint</b> / <b>PDF</b> ส่งออก Monthly Report (ดูข้อ 7) · การ์ด <b>Today's Priorities</b> แสดงงานเลยกำหนดและงานวันนี้ไม่เกิน 5 รายการ (กด "บันทึกผล" ได้เลย) และ <b>Recent Activities</b> 5 รายการล่าสุด · ดูรายการทั้งหมดได้ที่ Follow-ups / Activities · Monthly Overview อยู่ล่างสุดของหน้า · กดตัวเลข "Not Contacted" เพื่อเปิดรายชื่อ<b>บริษัท</b>ที่ยังไม่ได้คุยเดือนนี้</dd>
         <dt>Follow-ups</dt><dd>รายการนัดติดตามทั้งหมดแบบเต็มหน้า กรอง All / Overdue / Today / Next 7 Days · กด "บันทึกผล" เมื่อคุยเสร็จ หรือ "เลื่อน" เพื่อเปลี่ยนวันนัด</dd>
         <dt>Calendar</dt><dd>ดูนัดติดตาม กำหนดเสร็จงาน และการคุยกับลูกค้าในรูปปฏิทิน · สลับ Month / Week · กดวันที่เพื่อดูรายการของวันนั้น แล้วกด "บันทึกผล" ได้จากหน้าปฏิทินเลย · สี: แดง = เลยกำหนด, ส้ม = วันนี้, เขียวน้ำทะเล = นัดติดตาม, ม่วง = กำหนดเสร็จงาน, เทา = คุยแล้ว</dd>
         <dt>Tasks</dt><dd>งานลูกค้า และงานอื่นๆ ทั้งหมด เปลี่ยนสถานะได้ในตาราง กรอง Open / Handed to Sales / Lost / All คลิกแถวเพื่อเปิดรายละเอียด · ค้นหาตามโครงการ Owner และ Main Contractor ได้</dd>
@@ -1786,7 +1812,7 @@ html{scroll-behavior:auto}
         <dt>Reports &amp; Export</dt><dd>Activity History Report รายลูกค้า / ราย Sales · KPI Evaluation Form (Excel) · All Data &amp; Backup สำรอง / กู้คืน</dd>
         <dt>Help Center</dt><dd>คู่มือนี้ และปุ่มดาวน์โหลดคู่มือ PDF</dd>
       </dl>
-      <p class="gtip">ชื่อผู้ใช้ บทบาท (Admin / GM) และปุ่มออกจากระบบอยู่มุมขวาบน · หน้า Tasks · Contacts · KPI Tracking · Team Management · KPI Overview มีปุ่มสลับมุมมอง (☰ รายการ / ▦ การ์ด) ระบบจะจำมุมมองที่เลือกไว้</p>
+      <p class="gtip">กดชื่อผู้ใช้มุมขวาบน เพื่อเปิดเมนูบัญชี: อีเมล บทบาท (Admin / GM) ข้อมูลทีมและบัญชี Help Center ดาวน์โหลดคู่มือ และออกจากระบบ · หน้า Tasks · Contacts · KPI Tracking · Team Management · KPI Overview มีปุ่มสลับมุมมอง (☰ รายการ / ▦ การ์ด) ระบบจะจำมุมมองที่เลือกไว้</p>
     </div></details>
 
     <details class="card" id="g6"><summary>6. เช็กลิสต์ — รายวัน / รายสัปดาห์ / สิ้นเดือน</summary><div class="gb cols3">
@@ -1799,7 +1825,7 @@ html{scroll-behavior:auto}
       <ul class="plain">
         <li><b>ประวัติลูกค้ารายเดียว:</b> เปิดแผงลูกค้า (คลิกชื่อลูกค้า) → "ส่งออก ▾" → Excel หรือ รายงานสำหรับพิมพ์ / PDF</li>
         <li><b>หลายราย / ทั้งหมด / แยก Sales:</b> เมนู "Reports &amp; Export" → เลือก Sales ผู้บันทึก ช่วงวันที่ → ลูกค้า "ทั้งหมด" หรือ "เลือกเฉพาะราย" → ติ๊ก "แยกตาม Sales" ถ้าต้องการชีต / หัวข้อแยกราย Sales</li>
-        <li><b>Monthly Report:</b> Dashboard → การ์ด Monthly Overview → เลือกเดือน → กด <b>PowerPoint</b> (แก้ข้อความต่อได้) หรือ <b>PDF</b> · 6 หน้า: หน้าปก, KPI Summary, Follow-ups &amp; Customers, Activities, Tasks Pipeline, Next Month Plan · ถ้าเลือก "มุมมอง" เป็นรายคน รายงานจะเป็นของคนนั้น</li>
+        <li><b>Monthly / Quarterly / Annual Report:</b> Dashboard → การ์ด Overview → เลือกช่วงเวลา (เดือน ไตรมาส 3–12 เดือน หรือรายปี) → กด <b>PowerPoint</b> (แก้ข้อความต่อได้) หรือ <b>PDF</b> · 6 หน้า: หน้าปก, KPI Summary, Follow-ups &amp; Customers, Activities, Tasks Pipeline, Next Month Plan · ถ้าเลือก "มุมมอง" เป็นรายคน รายงานจะเป็นของคนนั้น</li>
         <li><b>รายงาน PDF (ประวัติการคุย):</b> ดาวน์โหลดไฟล์ .html → เปิดในเบราว์เซอร์ → กด "พิมพ์ / บันทึกเป็น PDF"</li>
         <li><b>แบบประเมิน KPI:</b> ไฟล์ Excel ตามแบบฟอร์ม FR-HR-064 พร้อมช่องลงนาม (รายคน หรือทั้งทีมแยกชีต)</li>
         <li><b>สำรองข้อมูล:</b> "สำรอง (.json)" เดือนละครั้ง — ใช้ "กู้คืน" นำกลับมาได้ (รวมกับข้อมูลเดิม ไม่ลบของเดิม)</li>
@@ -2533,7 +2559,7 @@ function renderSide(){return;
 }
 const PAGE={dashboard:['Dashboard','งานด่วนวันนี้ การคุยล่าสุด และภาพรวมประจำเดือน'],plan:['Follow-ups','สิ่งที่ต้องทำวันนี้ เรียงจากด่วนที่สุด'],calendar:['Calendar','นัดติดตาม กำหนดเสร็จงาน และการคุยกับลูกค้า ในมุมมองปฏิทิน'],jobs:['Tasks','งานลูกค้าและงานภายในทั้งหมด พร้อมสถานะ'],customers:['Contacts','ผู้ติดต่อ การคุยล่าสุด และนัดครั้งถัดไป'],history:['Activities','กิจกรรมย้อนหลังเรียงตามเวลา'],directory:['Companies','บริษัทและผู้ติดต่อ จัดกลุ่มตามบริษัท'],kpilog:['KPI Tracking','เอกสาร ข้อร้องเรียน คำชม และแบบสำรวจ'],overview:['KPI Overview','ผลงาน KPI และสถานะงานของทีม'],kpi:['KPI Review','ใบประเมินตามแบบฟอร์ม HR พร้อมส่งออก Excel'],team:['Team Management','สมาชิกและสิทธิ์การใช้งาน'],export:['Reports & Export','รายงาน แบบประเมิน และสำรองข้อมูล'],help:['Help Center','วิธีใช้งานระบบทีละขั้น']};
 function renderMeChip(){const box=$('#authBox');if(!box)return;let c=$('#meChip');if(!c){c=document.createElement('span');c.id='meChip';box.parentNode.insertBefore(c,box)}
-  const me=member(ME());c.innerHTML=me?`<span class="hav xs" style="background:${mColor(me.id)}">${esc(ini(me.nick||me.name))}</span><span class="mename">${esc(me.nick?'คุณ'+me.nick:me.name)}</span>`:'';c.title=me?[me.name,me.position||'Sale Coordinator'].filter(Boolean).join(' · '):'';c.classList.toggle('hidden',!me)}
+  const me=member(ME()),em=AUTH_EMAIL||'';const nm=me?(me.nick?'คุณ'+me.nick:me.name):(em?em.split('@')[0]:'');c.setAttribute('role','button');c.tabIndex=0;c.dataset.act='umenu';c.setAttribute('aria-haspopup','menu');c.innerHTML=nm?`<span class="hav xs" style="background:${me?mColor(me.id):'#8c959f'}">${esc(ini(me?(me.nick||me.name):nm))}</span><span class="mename">${esc(nm)}</span><svg class="mecar" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>`:'';c.title='บัญชีของฉัน';c.classList.toggle('hidden',!nm)}
 /* Accordion บนการ์ดหน้า "ส่งออกข้อมูล": กดหัวการ์ดเพื่อย่อ/ขยาย */
 $$('#tab-export .card').forEach(c=>{if(c.querySelector(':scope>.card-h'))c.classList.add('acc-card')});
 document.addEventListener('click',e=>{const h=e.target.closest('.acc-card>.card-h');if(!h||e.target.closest('button,a,input,select,label,textarea'))return;const c=h.parentElement;c.classList.toggle('collapsed');h.setAttribute('aria-expanded',String(!c.classList.contains('collapsed')))});
@@ -2556,7 +2582,7 @@ function renderStats(){renderMeChip();renderSideUser();
   const who=me?`<span class="hav" style="background:${mColor(me.id)}">${esc(ini(me.nick||me.name))}</span><div class="hid"><h1 class="greet">${esc(me.nick?'คุณ'+me.nick:me.name)}</h1><div class="hsub">${me.nick?esc(me.name)+' · ':''}${esc(me.position||'Sale Coordinator')}${me.section?' · '+esc(me.section):''}</div><div class="hdate">${esc(dt)}</div></div>`
     :`<span class="hstack">${act.slice(0,4).map(m=>`<span class="hav sm" style="background:${mColor(m.id)}">${esc(ini(m.nick||m.name))}</span>`).join('')||'<span class="hav sm" style="background:#8c959f">?</span>'}</span><div class="hid"><h1 class="greet">ทีม Sale Coordinator</h1><div class="hsub">${act.length?act.map(m=>esc(m.nick||m.name)).join(' · '):'ยังไม่มีรายชื่อในทีม'}</div><div class="hdate">${esc(dt)}</div></div>`;
   const needMe=MY_UID&&confirmed.settings&&!ME();
-  $('#heroSub').innerHTML=(needMe?`<div class="mewarn"><span>บัญชี <b>${esc(AUTH_EMAIL||'นี้')}</b> ยังไม่ได้ผูกกับชื่อในทีม — ตั้งชื่อเพื่อให้ระบบแสดงชื่อ และนับงานเป็นของคุณ</span><button class="btn sm primary" data-act="whoami">${isAdmin()?'ตั้งชื่อของฉัน':'วิธีผูกบัญชี'}</button></div>`:'')+(P&&P!==ME()?`<div class="viewwarn"><span>กำลังดูข้อมูลของ <b>${esc((member(P)||{}).nick||(member(P)||{}).name||'')}</b> เท่านั้น — ข้อมูลของคนอื่นถูกซ่อนไว้</span>${ME()&&!isLead(member(ME()))?`<button class="btn sm" data-act="view-set" data-id="${ME()}">ดูของฉัน</button>`:''}<button class="btn sm primary" data-act="view-set" data-id="">ดูทั้งทีม</button></div>`:'')+`<div class="phead"><div class="ptrow">${NAVST.length>1?`<button class="btn sm navback" data-act="nav-back" title="ย้อนกลับไปหน้า ${esc((PAGE[NAVST[NAVST.length-2]]||[''])[0])}" aria-label="ย้อนกลับ"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg><span>Back</span></button>`:''}<h1 class="ptitle">${esc(PAGE[curTab()]?PAGE[curTab()][0]:'')}</h1></div><div class="pdesc">${esc(PAGE[curTab()]?PAGE[curTab()][1]:'')}<span class="pmeta"> · ${esc(dt)}${P?' · ข้อมูลของ '+esc(mShort(P)):' · ทั้งทีม'}</span></div></div><div class="hpills">`+`${c.over?`<span class="hpill red">Overdue · ${c.over}</span>`:''}${c.today?`<span class="hpill amber">Due Today · ${c.today}</span>`:''}${!c.over&&!c.today?'<span class="hpill">All clear today</span>':''}</div>`;
+  $('#heroSub').innerHTML=(needMe?`<div class="mewarn"><span>บัญชี <b>${esc(AUTH_EMAIL||'นี้')}</b> ยังไม่ได้ผูกกับชื่อในทีม — ตั้งชื่อเพื่อให้ระบบแสดงชื่อ และนับงานเป็นของคุณ</span><button class="btn sm primary" data-act="whoami">${isAdmin()?'ตั้งชื่อของฉัน':'วิธีผูกบัญชี'}</button></div>`:'')+(P&&P!==ME()?`<div class="viewwarn"><span>กำลังดูข้อมูลของ <b>${esc((member(P)||{}).nick||(member(P)||{}).name||'')}</b> เท่านั้น — ข้อมูลของคนอื่นถูกซ่อนไว้</span>${ME()&&!isLead(member(ME()))?`<button class="btn sm" data-act="view-set" data-id="${ME()}">ดูของฉัน</button>`:''}<button class="btn sm primary" data-act="view-set" data-id="">ดูทั้งทีม</button></div>`:'')+`<div class="phead"><div class="ptrow">${NAVST.length>1?`<button class="navback" data-act="nav-back" title="ย้อนกลับไปหน้า ${esc((PAGE[NAVST[NAVST.length-2]]||[''])[0])}" aria-label="ย้อนกลับ"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg><span>Back</span></button>`:''}<h1 class="ptitle">${esc(PAGE[curTab()]?PAGE[curTab()][0]:'')}</h1></div><div class="pdesc">${esc(PAGE[curTab()]?PAGE[curTab()][1]:'')}<span class="pmeta"> · ${esc(dt)}${P?' · ข้อมูลของ '+esc(mShort(P)):' · ทั้งทีม'}</span></div></div><div class="hpills">`+`${c.over?`<span class="hpill red">Overdue · ${c.over}</span>`:''}${c.today?`<span class="hpill amber">Due Today · ${c.today}</span>`:''}${!c.over&&!c.today?'<span class="hpill">All clear today</span>':''}</div>`;
   renderSide();
   $('#stats').innerHTML=items.map(([k,v,l,cls])=>`<button class="stat ${cls} st-${k}" data-act="stat" data-id="${k}"><span class="sico">${STAT_ICON[k]}</span><span><div class="v">${v}</div><div class="l">${l}</div></span></button>`).join('');
 }
@@ -3193,7 +3219,7 @@ const legend=series=>`<div class="legend">${series.map(s=>`<span><i style="backg
 const KPI_PERS=[['m0','This Month'],['m3','3 Months'],['m6','6 Months'],['y0','This Year']];
 function kpiPerRange(k){const n=new Date(),y=n.getFullYear(),m=n.getMonth(),t=todayISO();if(k==='y0')return{s:`${y}-01-01`,e:t};const back=k==='m6'?5:2;return{s:iso(new Date(y,m-back,1)),e:t}}
 function sideTitles(){const c=document.body.classList.contains('sidec');document.querySelectorAll('.side .tabs a').forEach(a=>{const t=(a.querySelector('span')||a).textContent.trim();if(c)a.title=t;else a.removeAttribute('title')});const b=document.querySelector('.sidetog');if(b){const l=c?'Expand sidebar':'Collapse sidebar';b.title=l;b.setAttribute('aria-label',l)}}
-try{if(ls.get('ccrm_side')==='c'){document.body.classList.add('sidec');setTimeout(sideTitles,0)}}catch(e){}
+try{if(ls.get('ccrm_side')==='c'||ls.get('ccrm_side')==='h'){document.body.classList.add('sidec');if(ls.get('ccrm_side')==='h')document.body.classList.add('sideh');setTimeout(sideTitles,0)}}catch(e){}
 function renderPeriodKPI(P,k){
   const rg=kpiPerRange(k),rows=computeKPIs(P,rg),tot=kTotal(rows),nMo=monthsIn(rg.s,rg.e).length,miss=rows.filter(r=>r.score==null).length;
   const lab=`${thMon(rg.s.slice(0,7))} – ${thMon(rg.e.slice(0,7))} ${+rg.e.slice(0,4)+543}`;
@@ -4210,7 +4236,7 @@ document.addEventListener('click',async e=>{
     case 'uc-close':document.body.classList.remove('ucopen');break;
     case 'kpi-pop':openKpiPop(id);break;
     case 'kacc-all':{const ds=$$('#kpiRows details.acc'),open=!ds.every(d=>d.open);ds.forEach(d=>d.open=open);b.textContent=open?'ย่อทั้งหมด':'ขยายทั้งหมด';break}
-    case 'side-tog':{const c=!document.body.classList.contains('sidec');document.body.classList.toggle('sidec',c);ls.set('ccrm_side',c?'c':'');sideTitles();break}
+    case 'side-tog':{openSideMenu(b);break}
     case 'kpi-per':UI.kpiPer=id;ls.set('ccrm_kper',id);renderDash(VIEW());break;
     case 'kpi-goto':UI.kpiBack=null;closeModal();go(id);break;
     case 'kpi-edit-cust':UI.kpiBack=UI.kpiPop;openCustForm(id);break;
@@ -4306,16 +4332,28 @@ const MO_EN=['January','February','March','April','May','June','July','August','
 function moList(){const n=new Date(),out=[];for(let i=0;i<12;i++){const d=new Date(n.getFullYear(),n.getMonth()-i,1);out.push(iso(d).slice(0,7))}return out}
 const moThLabel=mo=>`${TH_MON[+mo.slice(5)-1]} ${+mo.slice(0,4)+543}`;
 const moEnLabel=mo=>`${MO_EN[+mo.slice(5)-1]} ${mo.slice(0,4)}`;
-function moData(P,mo){
-  const [yy,mm]=mo.split('-').map(Number),s=mo+'-01',e=iso(new Date(yy,mm,0)),t=todayISO(),own=ownSet(P),inM=d=>!!d&&d>=s&&d<=e;
+function moPeriod(key){const n=new Date(),Y=n.getFullYear(),M=n.getMonth(),t=todayISO();let s,e,th,en,kind;
+  const [k,v]=String(key||'').split(':');
+  if(k==='Q'){const [y,q]=v.split('-').map(Number);s=iso(new Date(y,(q-1)*3,1));e=iso(new Date(y,q*3,0));th=`ไตรมาส ${q}/${y+543}`;en=`Q${q} ${y}`;kind='Quarterly'}
+  else if(k==='R'){const m=+v;s=iso(new Date(Y,M-m+1,1));e=t;th=`${m} เดือนล่าสุด (${TH_MON[(M-m+1+120)%12]} – ${TH_MON[M]} ${Y+543})`;en=`Last ${m} Months`;kind=m>=12?'Annual':'Performance'}
+  else if(k==='Y'){const y=+v;s=`${y}-01-01`;e=`${y}-12-31`;th=`ปี ${y+543}`;en=`Year ${y}`;kind='Annual'}
+  else{const mo=v||t.slice(0,7);const [y,m]=mo.split('-').map(Number);s=mo+'-01';e=iso(new Date(y,m,0));th=moThLabel(mo);en=moEnLabel(mo);kind='Monthly';key='M:'+mo}
+  return{key,s,e,th,en,kind,mos:monthsIn(s,e)}}
+function moOptions(cur){const n=new Date(),Y=n.getFullYear(),q0=Math.floor(n.getMonth()/3)+1,o=(v,l)=>`<option value="${v}"${v===cur?' selected':''}>${l}</option>`;
+  let h='<optgroup label="Quick range">'+o('M:'+moList()[0],'This Month')+o('M:'+moList()[1],'Last Month')+o('R:3','Last 3 Months')+o('R:6','Last 6 Months')+o('R:12','Last 12 Months')+o('Y:'+Y,'This Year · ปี '+(Y+543))+'</optgroup>';
+  h+='<optgroup label="Quarter">';for(let y=Y;y>=Y-1;y--)for(let q=(y===Y?q0:4);q>=1;q--)h+=o(`Q:${y}-${q}`,`Q${q} ${y} · ไตรมาส ${q}/${y+543}`);h+='</optgroup>';
+  h+='<optgroup label="Month">'+moList().map(m=>o('M:'+m,moThLabel(m))).join('')+'</optgroup>';
+  h+='<optgroup label="Year">'+o('Y:'+(Y-1),'ปี '+(Y-1+543))+'</optgroup>';return h}
+function moData(P,per){if(typeof per==='string')per=moPeriod(per.includes(':')?per:'M:'+per);
+  const s=per.s,e=per.e,t=todayISO(),own=ownSet(P),inM=d=>!!d&&d>=s&&d<=e,[yy,mm]=e.split('-').map(Number),mo=per.key;
   const rows=computeKPIs(P,{s,e:e<t?e:t}),tot=kTotal(rows);
   const logs=Object.values(S.logs).filter(l=>logMine(l,P)&&inM(l.date));
   const isInt=l=>!l.customerId||(l.jobId&&S.jobs[l.jobId]&&!isCustJob(S.jobs[l.jobId]));
   const cLogs=logs.filter(l=>!isInt(l)),iLogs=logs.filter(isInt);
   const byCh={};cLogs.forEach(l=>{const k=l.channel||'อื่นๆ';byCh[k]=(byCh[k]||0)+1});
   const channels=Object.entries(byCh).sort((a,b)=>b[1]-a[1]);
-  const last=+e.slice(8),wk=[[1,7],[8,14],[15,21],[22,28]];if(last>28)wk.push([29,last]);
-  const weeks=wk.map(([a,b])=>({l:`${a}–${b}`,n:cLogs.filter(x=>{const d=+x.date.slice(8);return d>=a&&d<=b}).length}));
+  let weeks;if(per.mos.length<=1){const last=+e.slice(8),wk=[[1,7],[8,14],[15,21],[22,28]];if(last>28)wk.push([29,last]);
+  weeks=wk.map(([a,b])=>({l:'วันที่ '+`${a}–${b}`,n:cLogs.filter(x=>{const d=+x.date.slice(8);return d>=a&&d<=b}).length}))}else weeks=per.mos.map(m=>({l:`${TH_MON[+m.slice(5)-1]} ${String(+m.slice(0,4)+543).slice(2)}`,n:cLogs.filter(x=>x.date.startsWith(m)).length}));
   const coCnt=new Map();cLogs.forEach(l=>{const c=S.customers[l.customerId];if(!c)return;const k=coIdOf(c,l.customerId);const o=coCnt.get(k)||{name:c.company||c.name||'-',type:c.type,n:0};o.n++;coCnt.set(k,o)});
   const topCo=[...coCnt.values()].sort((a,b)=>b.n-a.n).slice(0,8);
   const newCust=Object.entries(S.customers).filter(([id,c])=>(!P||own.has(id))&&inM((c.createdAt||'').slice(0,10)));
@@ -4331,7 +4369,7 @@ function moData(P,mo){
   const nm=iso(new Date(yy,mm,1)).slice(0,7),ne=iso(new Date(yy,mm+1,0));
   const next=Object.values(S.followups).filter(f=>fuMine(f,P,own)&&f.status==='pending'&&f.date>e&&f.date<=ne).sort(byDT);
   const me=P&&member(P);
-  return{mo,s,e,who:me?(me.nick?'คุณ'+me.nick:me.name):'ทั้งทีม',rows,tot,
+  return{mo,per,byL:per.mos.length<=1?'By Week':'By Month',s,e,who:me?(me.nick?'คุณ'+me.nick:me.name):'ทั้งทีม',rows,tot,
     passN:rows.filter(r=>r.score!=null&&r.score>=4).length,
     act:{cust:cLogs.length,int:iLogs.length,companies:coCnt.size,channels,weeks,topCo},
     newCo,newContacts:newCust.length,
@@ -4345,10 +4383,10 @@ const baht=v=>v?Math.round(v).toLocaleString('th-TH')+' ฿':'–';
 function moBars(list,max){max=max||Math.max(1,...list.map(x=>x[1]));return list.length?list.map(([l,n])=>`<div class="mob"><span class="mob-l">${esc(l)}</span><span class="mob-t"><i style="width:${Math.round(n/max*100)}%"></i></span><b>${n}</b></div>`).join(''):'<div class="muted small">ไม่มีข้อมูลในเดือนนี้</div>'}
 function renderMonthly(){
   const box=$('#moCard');if(!box)return;if(curTab()!=='dashboard'){return}
-  const P=VIEW(),mo=UI.mo&&moList().includes(UI.mo)?UI.mo:moList()[0];UI.mo=mo;const d=moData(P,mo);UI.moD=d;
+  const P=VIEW(),per=moPeriod(UI.moKey||'M:'+moList()[0]);UI.moKey=per.key;const d=moData(P,per);UI.moD=d;
   const sc=v=>v==null?'kst-n':v>=4?'kst-ok':v>=3?'kst-w':'kst-bad';
-  box.innerHTML=`<div class="card-h"><div class="hdt"><h2>Monthly Overview</h2><div class="small muted">${moThLabel(mo)} · ${esc(d.who)}</div></div><span class="sp"></span>
-    <select id="moSel" aria-label="เลือกเดือน" style="width:auto">${moList().map(m=>`<option value="${m}"${m===mo?' selected':''}>${moThLabel(m)}</option>`).join('')}</select>
+  box.innerHTML=`<div class="card-h"><div class="hdt"><h2>${per.kind==="Monthly"?"Monthly":per.kind==="Quarterly"?"Quarterly":per.kind==="Annual"?"Annual":"Performance"} Overview</h2><div class="small muted">${esc(per.th)} · ${esc(d.who)}</div></div><span class="sp"></span>
+    <select id="moSel" aria-label="เลือกช่วงเวลา" style="width:auto">${moOptions(per.key)}</select>
     <button class="btn sm" data-act="mo-pdf">PDF</button><button class="btn sm primary" data-act="mo-pptx">PowerPoint</button></div>
   <div class="mogrid">
     <div class="mosec"><div class="mosec-h">KPI Snapshot <span class="muted small">${d.passN}/8 ได้ 4–5 คะแนน</span></div>
@@ -4360,28 +4398,28 @@ function renderMonthly(){
       <div class="mo-tiles"><div><b>${d.act.companies}</b><span>บริษัทที่ติดต่อ</span></div><div><b>${d.newCo}</b><span>บริษัทใหม่ที่เพิ่ม</span></div><div><b>${d.newContacts}</b><span>ผู้ติดต่อใหม่</span></div></div></div>
     <div class="mosec"><div class="mosec-h">Activities <span class="muted small">คุยลูกค้า ${d.act.cust} · ประสานงานภายใน ${d.act.int}</span></div>
       ${moBars(d.act.channels)}
-      <div class="mosec-h" style="margin-top:12px">By Week</div>${moBars(d.act.weeks.map(w=>['วันที่ '+w.l,w.n]))}</div>
+      <div class="mosec-h" style="margin-top:12px">${d.byL}</div>${moBars(d.act.weeks.map(w=>[w.l,w.n]))}</div>
     <div class="mosec"><div class="mosec-h">Tasks Pipeline</div>
       <div class="mo-tiles"><div><b>${d.pipe.recv}</b><span>รับงานใหม่</span></div><div class="ok"><b>${d.pipe.hand}</b><span>ส่งต่อ Sales · ${baht(d.pipe.handVal)}</span></div><div><b>${d.pipe.lost}</b><span>ไม่สำเร็จ / ยกเลิก</span></div><div><b>${d.pipe.open}</b><span>ยังเปิดอยู่</span></div></div>
       <div class="mosec-h" style="margin-top:12px">Lost Reasons</div>${moBars(d.pipe.reasons)}</div>
   </div>`;
 }
 (function(){const _rp=renderPlan;renderPlan=function(){const r=_rp.apply(this,arguments);try{renderMonthly()}catch(e){console.error(e)}return r}})();
-document.addEventListener('change',e=>{if(e.target&&e.target.id==='moSel'){UI.mo=e.target.value;renderMonthly()}});
+document.addEventListener('change',e=>{if(e.target&&e.target.id==='moSel'){UI.moKey=e.target.value;renderMonthly()}});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-act="mo-pptx"],[data-act="mo-pdf"]');if(!b)return;const d=UI.moD;if(!d)return;
   (b.dataset.act==='mo-pptx'?moPPTX(d):moPDF(d)).catch(err=>toast('สร้างรายงานไม่สำเร็จ: '+(err&&err.message||err),true))});
 function loadLib(src,glob){if(window[glob])return Promise.resolve(window[glob]);return new Promise((res,rej)=>{const s=document.createElement('script');s.src=src;s.onload=()=>res(window[glob]);s.onerror=()=>rej(new Error('โหลดไลบรารีไม่สำเร็จ'));document.head.appendChild(s)})}
-const moFile=(d,ext)=>safeFile(`Monthly Report ${d.mo} ${d.who}.${ext}`);
+const moFile=(d,ext)=>safeFile(`${d.per.kind} Report ${d.per.en} ${d.who}.${ext}`);
 /* ---------- PowerPoint ---------- */
 async function moPPTX(d){
   toast('กำลังสร้าง PowerPoint…');
   const Pptx=await loadLib('https://cdnjs.cloudflare.com/ajax/libs/pptxgenjs/3.12.0/pptxgen.bundle.js','PptxGenJS');
-  const p=new Pptx();p.layout='LAYOUT_WIDE';p.title='Monthly Report '+d.mo;
+  const p=new Pptx();p.layout='LAYOUT_WIDE';p.title=d.per.kind+' Report '+d.per.en;
   const T='1E7B81',T9='14585C',T1='E3F1F2',INK='2B2421',MUTE='6E6462',F='Tahoma',LINE='D5DEE3';
   const head=(sl,title,sub)=>{sl.background={color:'FFFFFF'};sl.addShape(p.ShapeType.rect,{x:0,y:0,w:13.33,h:0.12,fill:{color:T}});
     sl.addText(title,{x:0.5,y:0.35,w:9,h:0.6,fontFace:F,fontSize:26,bold:true,color:INK});
     if(sub)sl.addText(sub,{x:0.5,y:0.95,w:12,h:0.4,fontFace:F,fontSize:13,color:MUTE});
-    sl.addText(`CRM Sales Coordinator · ${moEnLabel(d.mo)} · ${d.who}`,{x:0.5,y:7.0,w:12.3,h:0.3,fontFace:F,fontSize:10,color:MUTE,align:'right'})};
+    sl.addText(`CRM Sales Coordinator · ${d.per.en} · ${d.who}`,{x:0.5,y:7.0,w:12.3,h:0.3,fontFace:F,fontSize:10,color:MUTE,align:'right'})};
   const tile=(sl,x,y,w,v,l,col)=>{sl.addShape(p.ShapeType.roundRect,{x,y,w,h:1.25,rectRadius:0.08,fill:{color:col||'F3F7F8'},line:{color:LINE,width:0.75}});
     sl.addText(String(v),{x:x+0.2,y:y+0.12,w:w-0.4,h:0.6,fontFace:F,fontSize:28,bold:true,color:col===T1?T9:INK});
     sl.addText(l,{x:x+0.2,y:y+0.72,w:w-0.4,h:0.4,fontFace:F,fontSize:12,color:MUTE})};
@@ -4389,9 +4427,9 @@ async function moPPTX(d){
     sl.addChart(p.ChartType.bar,[{name:title,labels:list.map(x=>x[0]),values:list.map(x=>x[1])}],{x,y,w,h,barDir:'bar',chartColors:[T],catAxisLabelFontFace:F,catAxisLabelFontSize:11,valAxisHidden:true,valGridLine:{style:'none'},showValue:true,dataLabelFontSize:11,dataLabelFontFace:F,catAxisOrientation:'maxMin',showTitle:true,title,titleFontFace:F,titleFontSize:13,titleColor:INK})};
   // 1 cover
   {const sl=p.addSlide();sl.background={color:T};
-   sl.addText('Monthly Report',{x:0.8,y:2.2,w:11,h:1,fontFace:F,fontSize:44,bold:true,color:'FFFFFF'});
-   sl.addText(`CRM Sales Coordinator · ${moEnLabel(d.mo)}`,{x:0.8,y:3.2,w:11,h:0.6,fontFace:F,fontSize:22,color:'E3F1F2'});
-   sl.addText(`${d.who} · รายงานประจำเดือน ${moThLabel(d.mo)}`,{x:0.8,y:3.9,w:11,h:0.5,fontFace:F,fontSize:16,color:'FFFFFF'});
+   sl.addText(d.per.kind+' Report',{x:0.8,y:2.2,w:11,h:1,fontFace:F,fontSize:44,bold:true,color:'FFFFFF'});
+   sl.addText(`CRM Sales Coordinator · ${d.per.en}`,{x:0.8,y:3.2,w:11,h:0.6,fontFace:F,fontSize:22,color:'E3F1F2'});
+   sl.addText(`${d.who} · รายงาน${d.per.kind==='Monthly'?'ประจำเดือน ':' '}${d.per.th}`,{x:0.8,y:3.9,w:11,h:0.5,fontFace:F,fontSize:16,color:'FFFFFF'});
    sl.addText(`ELMO TECH CO., LTD. · สร้างเมื่อ ${fmtD(todayISO())}`,{x:0.8,y:6.6,w:11,h:0.4,fontFace:F,fontSize:12,color:'E3F1F2'})}
   // 2 KPI
   {const sl=p.addSlide();head(sl,'KPI Summary',`คะแนนรวมถ่วงน้ำหนัก ${d.tot.toFixed(2)} / 5 · ได้ 4–5 คะแนน ${d.passN} จาก 8 ข้อ`);
@@ -4406,7 +4444,7 @@ async function moPPTX(d){
      sl.addTable([[{text:'บริษัท',options:{bold:true}},{text:'ประเภท',options:{bold:true}},{text:'ครั้งที่คุย',options:{bold:true}}],...d.act.topCo.slice(0,4).map(c=>[c.name,TYPE_NAME[c.type]||c.type||'-',String(c.n)])],{x:0.5,y:5.15,w:12.3,colW:[7.3,3,2],fontFace:F,fontSize:11,color:INK,border:{type:'solid',color:LINE,pt:0.75},rowH:0.36})}}
   // 4 Activities
   {const sl=p.addSlide();head(sl,'Activities',`คุยกับลูกค้า ${d.act.cust} ครั้ง · ประสานงานภายใน ${d.act.int} ครั้ง`);
-   bar(sl,0.5,1.5,6,5.2,d.act.channels,'By Channel');bar(sl,6.9,1.5,6,5.2,d.act.weeks.map(w=>['วันที่ '+w.l,w.n]),'By Week')}
+   bar(sl,0.5,1.5,6,5.2,d.act.channels,'By Channel');bar(sl,6.9,1.5,6,5.2,d.act.weeks.map(w=>[w.l,w.n]),d.byL)}
   // 5 Pipeline
   {const sl=p.addSlide();head(sl,'Tasks Pipeline','งานลูกค้าที่รับเข้ามา ส่งต่อ Sales และงานที่ไม่สำเร็จ');
    [[d.pipe.recv,'รับงานใหม่'],[d.pipe.hand,'ส่งต่อ Sales'],[baht(d.pipe.handVal),'มูลค่าที่ส่งต่อ'],[d.pipe.lost,'ไม่สำเร็จ / ยกเลิก']].forEach(([v,l],i)=>tile(sl,0.5+i*3.1,1.5,2.9,v,l,i===1?T1:null));
@@ -4423,16 +4461,16 @@ async function moPPTX(d){
 /* ---------- PDF (same slides, 16:9) ---------- */
 function moSlidesHTML(d){
   const W='width:1280px;height:720px;box-sizing:border-box;position:relative;background:#fff;font-family:var(--font),Tahoma,sans-serif;color:#2B2421;padding:40px 48px;overflow:hidden';
-  const hd=(t,s)=>`<div style="position:absolute;left:0;top:0;right:0;height:10px;background:#1E7B81"></div><div style="font-size:30px;font-weight:700;margin-top:6px">${t}</div>${s?`<div style="font-size:16px;color:#6E6462;margin-top:6px">${esc(s)}</div>`:''}<div style="position:absolute;right:48px;bottom:22px;font-size:12px;color:#6E6462">CRM Sales Coordinator · ${moEnLabel(d.mo)} · ${esc(d.who)}</div>`;
+  const hd=(t,s)=>`<div style="position:absolute;left:0;top:0;right:0;height:10px;background:#1E7B81"></div><div style="font-size:30px;font-weight:700;margin-top:6px">${t}</div>${s?`<div style="font-size:16px;color:#6E6462;margin-top:6px">${esc(s)}</div>`:''}<div style="position:absolute;right:48px;bottom:22px;font-size:12px;color:#6E6462">CRM Sales Coordinator · ${d.per.en} · ${esc(d.who)}</div>`;
   const tl=(v,l,hi)=>`<div style="flex:1;border:1px solid #D5DEE3;border-radius:10px;padding:16px 20px;background:${hi?'#E3F1F2':'#F3F7F8'}"><div style="font-size:34px;font-weight:700;color:${hi?'#14585C':'#2B2421'}">${esc(String(v))}</div><div style="font-size:14px;color:#6E6462;margin-top:4px">${esc(l)}</div></div>`;
   const row=a=>`<div style="display:flex;gap:16px;margin-top:22px">${a.join('')}</div>`;
   const bars=(list,title)=>{const m=Math.max(1,...list.map(x=>x[1]));return `<div style="flex:1"><div style="font-size:17px;font-weight:700;margin-bottom:10px">${title}</div>${list.length?list.map(([l,n])=>`<div style="display:flex;align-items:center;gap:10px;margin:8px 0;font-size:14px"><span style="width:150px">${esc(l)}</span><span style="flex:1;height:14px;background:#E3F1F2;border-radius:7px;overflow:hidden"><i style="display:block;height:100%;width:${Math.round(n/m*100)}%;background:#1E7B81;border-radius:7px"></i></span><b style="width:36px;text-align:right">${n}</b></div>`).join(''):'<div style="color:#6E6462">ไม่มีข้อมูลในเดือนนี้</div>'}</div>`};
   const tbl=(h,rows,w)=>`<table style="width:100%;border-collapse:collapse;font-size:14px;margin-top:14px"><tr>${h.map((x,i)=>`<th style="text-align:left;background:#1E7B81;color:#fff;padding:7px 10px;${w&&w[i]?'width:'+w[i]:''}">${x}</th>`).join('')}</tr>${rows.map(r=>`<tr>${r.map(c=>`<td style="border-bottom:1px solid #D5DEE3;padding:7px 10px;vertical-align:top">${esc(String(c))}</td>`).join('')}</tr>`).join('')}</table>`;
   const S=[];
-  S.push(`<div style="${W};background:#1E7B81;color:#fff;padding:0 70px"><div style="position:absolute;top:240px;left:70px;right:70px"><div style="font-size:54px;font-weight:700">Monthly Report</div><div style="font-size:26px;color:#E3F1F2;margin-top:10px">CRM Sales Coordinator · ${moEnLabel(d.mo)}</div><div style="font-size:19px;margin-top:14px">${esc(d.who)} · รายงานประจำเดือน ${moThLabel(d.mo)}</div></div><div style="position:absolute;left:70px;bottom:46px;font-size:14px;color:#E3F1F2">ELMO TECH CO., LTD. · สร้างเมื่อ ${fmtD(todayISO())}</div></div>`);
+  S.push(`<div style="${W};background:#1E7B81;color:#fff;padding:0 70px"><div style="position:absolute;top:240px;left:70px;right:70px"><div style="font-size:54px;font-weight:700">${d.per.kind} Report</div><div style="font-size:26px;color:#E3F1F2;margin-top:10px">CRM Sales Coordinator · ${d.per.en}</div><div style="font-size:19px;margin-top:14px">${esc(d.who)} · รายงาน${d.per.kind==='Monthly'?'ประจำเดือน ':' '}${d.per.th}</div></div><div style="position:absolute;left:70px;bottom:46px;font-size:14px;color:#E3F1F2">ELMO TECH CO., LTD. · สร้างเมื่อ ${fmtD(todayISO())}</div></div>`);
   S.push(`<div style="${W}">${hd('KPI Summary',`คะแนนรวมถ่วงน้ำหนัก ${d.tot.toFixed(2)} / 5 · ได้ 4–5 คะแนน ${d.passN} จาก 8 ข้อ`)}${tbl(['KPI','ตัวชี้วัด','น้ำหนัก','ผลที่วัดได้','คะแนน','รายละเอียด'],d.rows.map(r=>[r.no,r.short||r.name,r.weight+'%',r.value==null?'–':(r.unit==='%'?Math.round(r.value)+'%':r.value+' '+(r.unit||'')),r.score==null?'–':r.score+'/5',(r.detail||'').slice(0,110)]),['50px','220px','70px','100px','70px',''])}</div>`);
   S.push(`<div style="${W}">${hd('Follow-ups &amp; Customers','การติดตามตามนัด และการติดต่อบริษัทลูกค้าในเดือนนี้')}${row([tl(d.fu.due,'นัดติดตามในเดือน'),tl(d.fu.done,'ทำแล้ว'),tl(d.fu.over,'เลยกำหนด'),tl(d.fu.rate==null?'–':d.fu.rate+'%','อัตราทำตามนัด',1)])}${row([tl(d.act.companies,'บริษัทที่ติดต่อ'),tl(d.newCo,'บริษัทใหม่ที่เพิ่ม'),tl(d.newContacts,'ผู้ติดต่อใหม่')])}${d.act.topCo.length?`<div style="font-size:17px;font-weight:700;margin-top:24px">Top Companies</div>`+tbl(['บริษัท','ประเภท','ครั้งที่คุย'],d.act.topCo.slice(0,4).map(c=>[c.name,TYPE_NAME[c.type]||c.type||'-',c.n]),['','220px','120px']):''}</div>`);
-  S.push(`<div style="${W}">${hd('Activities',`คุยกับลูกค้า ${d.act.cust} ครั้ง · ประสานงานภายใน ${d.act.int} ครั้ง`)}<div style="display:flex;gap:48px;margin-top:30px">${bars(d.act.channels,'By Channel')}${bars(d.act.weeks.map(w=>['วันที่ '+w.l,w.n]),'By Week')}</div></div>`);
+  S.push(`<div style="${W}">${hd('Activities',`คุยกับลูกค้า ${d.act.cust} ครั้ง · ประสานงานภายใน ${d.act.int} ครั้ง`)}<div style="display:flex;gap:48px;margin-top:30px">${bars(d.act.channels,'By Channel')}${bars(d.act.weeks.map(w=>[w.l,w.n]),d.byL)}</div></div>`);
   S.push(`<div style="${W}">${hd('Tasks Pipeline','งานลูกค้าที่รับเข้ามา ส่งต่อ Sales และงานที่ไม่สำเร็จ')}${row([tl(d.pipe.recv,'รับงานใหม่'),tl(d.pipe.hand,'ส่งต่อ Sales',1),tl(baht(d.pipe.handVal),'มูลค่าที่ส่งต่อ'),tl(d.pipe.lost,'ไม่สำเร็จ / ยกเลิก')])}<div style="display:flex;gap:40px;margin-top:26px">${bars(d.pipe.reasons,'Lost Reasons')}<div style="flex:1.2"><div style="font-size:17px;font-weight:700">Handed to Sales</div>${d.pipe.handList.length?tbl(['รหัส','ลูกค้า','ส่งต่อให้','มูลค่า'],d.pipe.handList.slice(0,6).map(h=>[h.code||'',h.cust||h.title||'',h.to,baht(h.val)])):'<div style="color:#6E6462;margin-top:10px">ยังไม่มีงานส่งต่อ Sales ในเดือนนี้</div>'}</div></div><div style="position:absolute;left:48px;bottom:46px;font-size:13px;color:#6E6462">งานอื่นๆ: รับเข้า ${d.other.recv} · เสร็จ ${d.other.done} · งานลูกค้าที่ยังเปิดอยู่ทั้งหมด ${d.pipe.open}</div></div>`);
   S.push(`<div style="${W}">${hd('Next Month Plan',`นัดติดตามที่รออยู่ใน ${moThLabel(d.next.mo)}: ${d.next.n} รายการ`)}${d.next.list.length?tbl(['วันที่','ลูกค้า / งาน','เรื่องที่ติดตาม','ช่องทาง'],d.next.list.map(f=>[fmtD(f.date)+(f.time?' '+f.time:''),f.who,f.goal,f.ch]),['150px','','','110px']):'<div style="color:#6E6462;margin-top:20px;font-size:16px">ยังไม่มีนัดติดตามในเดือนถัดไป</div>'}</div>`);
   return S;
@@ -4518,6 +4556,35 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-act="nav-b
    if(!$('#modal').classList.contains('hidden'))closeModal();else if($('#drawer').classList.contains('open'))closeDrawer();
    setTimeout(push,0)});
 })();
+
+
+/* popup menus: account + sidebar control */
+function closePopm(){const m=document.getElementById('popm');if(m)m.remove()}
+function showPopm(anchor,html,align){closePopm();const m=document.createElement('div');m.id='popm';m.className='popm';m.setAttribute('role','menu');m.innerHTML=html;document.body.appendChild(m);
+  const r=anchor.getBoundingClientRect(),w=m.offsetWidth,h=m.offsetHeight;let x=align==='right'?r.right-w:r.left,y=r.bottom+6;
+  if(align==='side'){x=r.right+8;y=Math.min(r.top,innerHeight-h-8)}
+  m.style.left=Math.max(8,Math.min(x,innerWidth-w-8))+'px';m.style.top=Math.max(8,Math.min(y,innerHeight-h-8))+'px';const f=m.querySelector('.pm-i');if(f)f.focus()}
+const PM_I={user:'<path d="M20 21a8 8 0 0 0-16 0"/><circle cx="12" cy="7" r="4"/>',help:'<circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01"/>',dl:'<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5M12 15V3"/>',out:'<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5M21 12H9"/>',side:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/>'};
+const pmIco=k=>`<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${PM_I[k]}</svg>`;
+function openUserMenu(anchor){const me=member(ME()),em=AUTH_EMAIL||'',rt=isAdmin()&&SB?'Admin':isGM()?'GM (View only)':'';
+  const nm=me?(me.nick?'คุณ'+me.nick:me.name):(em?em.split('@')[0]:'ผู้ใช้');
+  showPopm(anchor,`<div class="pm-h"><span class="hav" style="background:${me?mColor(me.id):'#8c959f'}">${esc(ini(me?(me.nick||me.name):nm))}</span><div style="min-width:0"><b>${esc(nm)}${rt?` <span class="rolebadge ${isGM()?'gm':'adm'}">${esc(rt)}</span>`:''}</b>${me&&me.name&&me.nick?`<small>${esc(me.name)}</small>`:''}${em?`<small>${esc(em)}</small>`:''}</div></div>
+   <button class="pm-i" data-pm="team">${pmIco('user')}ข้อมูลทีมและบัญชี</button>
+   <button class="pm-i" data-pm="help">${pmIco('help')}Help Center</button>
+   <button class="pm-i" data-act="dl-guide">${pmIco('dl')}ดาวน์โหลดคู่มือ (PDF)</button>
+   ${SB?`<div class="pm-sep"></div><button class="pm-i" data-act="logout">${pmIco('out')}ออกจากระบบ</button>`:''}`,'right')}
+function sideMode(){return ls.get('ccrm_side')==='h'?'h':ls.get('ccrm_side')==='c'?'c':'e'}
+function setSideMode(m){ls.set('ccrm_side',m==='e'?'':m);document.body.classList.toggle('sidec',m!=='e');document.body.classList.toggle('sideh',m==='h');sideTitles()}
+function openSideMenu(anchor){const m=sideMode(),it=(k,l)=>`<button class="pm-i pm-r${m===k?' on':''}" data-pm="side-${k}" role="menuitemradio" aria-checked="${m===k}"><span class="dot"></span>${l}</button>`;
+  showPopm(anchor,`<div class="pm-t">Sidebar control</div>${it('e','Expanded')}${it('c','Collapsed')}${it('h','Expand on hover')}`,'side')}
+document.addEventListener('click',e=>{const pm=e.target.closest('#popm');
+  if(pm){const b=e.target.closest('[data-pm],[data-act]');if(!b)return;const k=b.dataset.pm;
+    if(k==='team')go('team');else if(k==='help')go('help');else if(k&&k.startsWith('side-'))setSideMode(k.slice(5));
+    setTimeout(closePopm,0);return}
+  const u=e.target.closest('[data-act="umenu"]');if(u){e.stopPropagation();document.getElementById('popm')?closePopm():openUserMenu(u);return}
+  if(!e.target.closest('[data-act="side-tog"]'))closePopm()},true);
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closePopm();if((e.key==='Enter'||e.key===' ')&&e.target&&e.target.id==='meChip'){e.preventDefault();openUserMenu(e.target)}});
+window.addEventListener('resize',closePopm);window.addEventListener('scroll',e=>{const m=document.getElementById('popm');if(!m||m.matches(':hover'))return;const t=e.target;if(t&&t.closest&&t.closest('.side,#popm'))return;closePopm()},true);
 
 init();
 </script>
