@@ -1215,7 +1215,7 @@ details.card[open]>summary::after{transform:rotate(180deg)}
 .sideuser{flex-wrap:wrap;row-gap:6px}.su-b{display:flex;flex-direction:column;align-items:flex-start;gap:2px}.su-e{flex-basis:100%;font-size:12px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-top:6px;border-top:1px solid var(--line)}body.sidec .sideuser .su-e{display:none}
 .su-r{font-size:11.5px;padding:0 7px;border-radius:999px;line-height:1.7}
 .su-out{min-height:32px!important;width:32px!important;flex:0 0 32px}
-@media(min-width:961px){#meChip,#authEmail{display:none!important}}
+#sideUser{display:none!important}
 @media(max-width:960px){.sideuser{display:none!important}}
 body.sidec .sideuser{padding:6px;justify-content:center;border:0;background:none}
 body.sidec .sideuser .su-b,body.sidec .sideuser .su-out{display:none}
@@ -1252,6 +1252,7 @@ body.sidec .sideuser .su-b,body.sidec .sideuser .su-out{display:none}
  body.sidec .side .tabdot{position:absolute;top:4px;right:6px;min-width:8px;width:8px;height:8px;padding:0;font-size:0;background:var(--red)!important}
  body.sidec .side .tabdot.amber{background:var(--alert)!important}
 }
+.sideuser{display:none!important}
 @media(max-width:960px){.sidehead{display:none}.side .tabs a.on{background:var(--p1)!important;color:var(--p9)!important;box-shadow:none!important;font-weight:600}.side .tabs a.on svg{color:var(--p)!important}}
 /* Follow-ups = รายการติดตามเต็มความกว้าง, Dashboard = ภาพรวมเดิม */
 body[data-tab="plan"] #tab-plan .cols{grid-template-columns:minmax(0,1fr)!important}
@@ -1309,18 +1310,18 @@ body[data-tab="plan"] #tab-plan .cols>:nth-child(2){display:none}
     <div id="teamPrompt"></div>
     <div class="cols">
       <div class="card">
-        <div class="card-h"><div class="hdt"><h2>แผนติดตาม</h2><div class="small muted" id="planSub"></div></div><span class="sp"></span><button class="btn sm primary" data-act="new-task">+ งานโทรติดตามจาก Sales</button></div>
+        <div class="card-h"><div class="hdt"><h2>Follow-up Plan</h2><div class="small muted" id="planSub"></div></div><span class="sp"></span><button class="btn sm primary" data-act="new-task">+ งานโทรติดตามจาก Sales</button></div>
         <div class="card-h" style="padding-top:0"><div class="seg" id="planSeg"></div></div>
         <div id="planList" style="margin-top:8px"></div>
       </div>
       <div>
         <div id="ucBk" data-act="uc-close"></div><div class="card" id="ucCard">
-          <div class="card-h"><h2>ยังไม่ได้ติดต่อเดือนนี้</h2><span id="ucTip"></span><span class="sp"></span><div class="seg" id="ucSeg"></div><button class="btn icon ucx" data-act="uc-close" title="ปิด" aria-label="ปิด">✕</button></div>
+          <div class="card-h"><h2>Not Contacted This Month</h2><span id="ucTip"></span><span class="sp"></span><div class="seg" id="ucSeg"></div><button class="btn icon ucx" data-act="uc-close" title="ปิด" aria-label="ปิด">✕</button></div>
           
           <ul class="mini" id="ucList" style="margin-top:6px"></ul>
         </div>
         <div class="card">
-          <div class="card-h"><h2>คุยล่าสุด</h2><span class="sp"></span><span class="small muted" id="feedSub"></span><a class="btn xs" href="#history" style="margin-left:8px">ดูทั้งหมด</a></div>
+          <div class="card-h"><h2>Recent Activities</h2><span class="sp"></span><span class="small muted" id="feedSub"></span><a class="btn xs" href="#history" style="margin-left:8px">ดูทั้งหมด</a></div>
           <ul class="feed" id="feed"></ul>
         </div>
       </div>
@@ -1330,11 +1331,11 @@ body[data-tab="plan"] #tab-plan .cols>:nth-child(2){display:none}
   <!-- งาน -->
   <section id="tab-jobs" class="tab hidden">
     <div class="card">
-      <div class="card-h cust-head"><div class="hdt"><h2>งาน <span id="jobHint"></span></h2></div><span class="sp"></span><input type="search" id="jobSearch" class="hsearch" placeholder="ค้นหา รหัส ลูกค้า หัวข้องาน…"><button class="btn sm" data-act="quick-other">+ งานภายในเสร็จแล้ว</button><button class="btn sm primary" data-act="new-job">+ งานใหม่</button></div>
+      <div class="card-h cust-head"><div class="hdt"><h2>All Tasks <span id="jobHint"></span></h2></div><span class="sp"></span><input type="search" id="jobSearch" class="hsearch" placeholder="ค้นหา รหัส ลูกค้า หัวข้องาน…"><button class="btn sm" data-act="quick-other">+ งานภายในเสร็จแล้ว</button><button class="btn sm primary" data-act="new-job">+ งานใหม่</button></div>
       <div class="card-h cust-filters"><div class="seg" id="jobSeg"></div><span class="sp"></span>
         <select id="jobPer" style="width:auto" aria-label="ช่วงเวลา"><option value="">ทุกช่วงเวลา</option><option value="m0">เดือนนี้</option><option value="m1">เดือนที่แล้ว</option><option value="m3">3 เดือนล่าสุด</option><option value="y0">ปีนี้</option></select><select id="jobKind" style="width:auto" aria-label="ประเภทงาน"></select><select id="jobMC" style="width:auto;max-width:220px" aria-label="Main Contractor" class="hidden"></select><div class="seg vt" data-vt="jobs"><button data-act="vt" data-id="jobs:list" title="มุมมองรายการ" aria-label="มุมมองรายการ"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg></button><button data-act="vt" data-id="jobs:card" title="มุมมองการ์ด" aria-label="มุมมองการ์ด"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></button></div></div>
       <div class="tbl sbox" data-vtt="jobs" style="margin-top:10px"><table class="cmp cmp-jobs"><colgroup><col style="width:8%"><col style="width:9%"><col style="width:21%"><col style="width:25%"><col style="width:12%"><col style="width:12%"><col style="width:13%"></colgroup>
-        <thead><tr><th>รหัสงาน</th><th>วันที่รับงาน</th><th>ลูกค้า / หน่วยงาน</th><th>งาน / ความสนใจ</th><th>ผู้ประสานงาน</th><th>สถานะ</th><th>ติดตามครั้งถัดไป</th></tr></thead>
+        <thead><tr><th>Task ID</th><th>Received</th><th>Customer / Unit</th><th>Task / Interest</th><th>Coordinator</th><th>Status</th><th>Next Follow-up</th></tr></thead>
         <tbody id="jobRows"></tbody>
       </table></div>
       <div id="jobMore"></div>
@@ -1344,11 +1345,11 @@ body[data-tab="plan"] #tab-plan .cols>:nth-child(2){display:none}
   <!-- ลูกค้า -->
   <section id="tab-customers" class="tab hidden">
     <div class="card">
-      <div class="card-h cust-head"><h2>ข้อมูลลูกค้า</h2><span class="sp"></span><input type="search" id="custSearch" class="hsearch" placeholder="ค้นหา ชื่อ บริษัท เบอร์โทร…"><button class="btn sm" data-act="new-log">+ บันทึกการคุย</button><button class="btn sm primary" data-act="new-cust">+ เพิ่มลูกค้า</button></div>
+      <div class="card-h cust-head"><h2>Contact List</h2><span class="sp"></span><input type="search" id="custSearch" class="hsearch" placeholder="ค้นหา ชื่อ บริษัท เบอร์โทร…"><button class="btn sm" data-act="new-log">+ บันทึกการคุย</button><button class="btn sm primary" data-act="new-cust">+ เพิ่มลูกค้า</button></div>
       <div class="card-h cust-filters"><div class="seg" id="custSeg"></div><span class="sp"></span>
         <select id="custSales" aria-label="กรองตาม Sales" style="width:auto"></select><div class="seg vt" data-vt="customers"><button data-act="vt" data-id="customers:list" title="มุมมองรายการ" aria-label="มุมมองรายการ"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg></button><button data-act="vt" data-id="customers:card" title="มุมมองการ์ด" aria-label="มุมมองการ์ด"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></button></div></div>
       <div class="tbl sbox" data-vtt="customers" style="margin-top:12px"><table class="cmp cmp-cust"><colgroup><col style="width:8%"><col style="width:25%"><col style="width:9%"><col style="width:17%"><col style="width:13%"><col style="width:5%"><col style="width:11%"><col style="width:12%"></colgroup>
-        <thead><tr><th>รหัส</th><th>ลูกค้า</th><th>ประเภท</th><th>ข้อมูลติดต่อ</th><th>ผู้ดูแล / Sales</th><th class="c">งาน</th><th>คุยล่าสุด</th><th>ติดตามครั้งถัดไป</th></tr></thead>
+        <thead><tr><th>Code</th><th>Contact</th><th>Type</th><th>Contact Info</th><th>Owner / Sales</th><th class="c">Tasks</th><th>Last Contact</th><th>Next Follow-up</th></tr></thead>
         <tbody id="custRows"></tbody>
       </table></div>
       <div id="custMore"></div>
@@ -1358,7 +1359,7 @@ body[data-tab="plan"] #tab-plan .cols>:nth-child(2){display:none}
   <!-- ประวัติการคุย -->
   <section id="tab-history" class="tab hidden">
     <div class="card">
-      <div class="card-h cust-head"><div class="hdt"><h2>ประวัติการคุย <span id="hTip"></span></h2><div class="small muted" id="hSum"></div></div><span class="sp"></span><input type="search" id="hSearch" class="hsearch" placeholder="ค้นหา ลูกค้า บริษัท รหัสงาน ข้อความ…"></div>
+      <div class="card-h cust-head"><div class="hdt"><h2>Activity History <span id="hTip"></span></h2><div class="small muted" id="hSum"></div></div><span class="sp"></span><input type="search" id="hSearch" class="hsearch" placeholder="ค้นหา ลูกค้า บริษัท รหัสงาน ข้อความ…"></div>
       <div class="card-h cust-filters"><div class="seg" id="hSeg"></div><span class="sp"></span><select id="hPer" aria-label="ช่วงเวลา" style="width:auto"></select></div>
       <div id="hList" class="hlist sbox"></div>
       <div id="hMore"></div>
@@ -1368,7 +1369,7 @@ body[data-tab="plan"] #tab-plan .cols>:nth-child(2){display:none}
   <!-- รายชื่อลูกค้า -->
   <section id="tab-directory" class="tab hidden">
     <div class="card">
-      <div class="card-h cust-head"><div class="hdt"><h2>รายชื่อลูกค้า <span class="itip" tabindex="0" role="button" data-tip="รหัสบริษัท: C = Customer ลูกค้า (ใหม่/เก่า) · M = Main Contractor · S = Subcont &amp; Supplier — ผู้ติดต่อในบริษัทเดียวกันใช้รหัสเดียวกันต่อท้ายด้วยลำดับ เช่น C001-01, C001-02 · รหัสเดิมยังค้นหาได้" aria-label="คำอธิบาย: ความหมายของรหัส">i</span></h2><div class="small muted" id="dirSum"></div></div><span class="sp"></span><input type="search" id="dirSearch" class="hsearch" placeholder="ค้นหา บริษัท ชื่อ เบอร์ หมายเหตุ…"><button class="btn sm" data-act="dir-export"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5M12 15V3"/></svg> ส่งออก Excel</button><button class="btn sm" data-act="dir-import">นำเข้ารายชื่อ</button><button class="btn sm primary" data-act="new-cust">+ เพิ่มลูกค้า</button></div>
+      <div class="card-h cust-head"><div class="hdt"><h2>Company Directory <span class="itip" tabindex="0" role="button" data-tip="รหัสบริษัท: C = Customer ลูกค้า (ใหม่/เก่า) · M = Main Contractor · S = Subcont &amp; Supplier — ผู้ติดต่อในบริษัทเดียวกันใช้รหัสเดียวกันต่อท้ายด้วยลำดับ เช่น C001-01, C001-02 · รหัสเดิมยังค้นหาได้" aria-label="คำอธิบาย: ความหมายของรหัส">i</span></h2><div class="small muted" id="dirSum"></div></div><span class="sp"></span><input type="search" id="dirSearch" class="hsearch" placeholder="ค้นหา บริษัท ชื่อ เบอร์ หมายเหตุ…"><button class="btn sm" data-act="dir-export"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5M12 15V3"/></svg> ส่งออก Excel</button><button class="btn sm" data-act="dir-import">นำเข้ารายชื่อ</button><button class="btn sm primary" data-act="new-cust">+ เพิ่มลูกค้า</button></div>
       <div class="card-h cust-filters"><div class="seg" id="dirSeg"></div><span class="sp"></span>
         <select id="dirCo" aria-label="บริษัท" style="width:auto;max-width:210px"></select>
         <button class="btn sm" data-act="dir-all" id="dirAllBtn">ขยายทั้งหมด</button><select id="dirSort" aria-label="เรียงตาม" style="width:auto"><option value="name">เรียงตามชื่อบริษัท</option><option value="n">เรียงตามจำนวนผู้ติดต่อ</option></select></div>
@@ -1380,7 +1381,7 @@ body[data-tab="plan"] #tab-plan .cols>:nth-child(2){display:none}
   <!-- บันทึก KPI -->
   <section id="tab-kpilog" class="tab hidden">
     <div class="card">
-      <div class="card-h"><h2 id="klTitle">เพิ่มบันทึก KPI</h2><span class="sp"></span><span id="klEditTag" class="badge b-amber hidden">กำลังแก้ไขบันทึกเดิม</span></div>
+      <div class="card-h"><h2 id="klTitle">Add KPI Record</h2><span class="sp"></span><span id="klEditTag" class="badge b-amber hidden">กำลังแก้ไขบันทึกเดิม</span></div>
       <form id="kpiLogForm" class="card-b klform" novalidate>
         <div class="klsecs"><div class="klsec">
           <div class="klsec-h"><span class="klno">1</span>เลือกประเภทบันทึก <span id="klHint"></span></div>
@@ -1422,12 +1423,12 @@ body[data-tab="plan"] #tab-plan .cols>:nth-child(2){display:none}
       </form>
     </div>
     <div class="card">
-      <div class="card-h"><h2>บันทึก KPI</h2><span class="sp"></span>
+      <div class="card-h"><h2>KPI Records</h2><span class="sp"></span>
         <div class="seg vt" data-vt="klog"><button data-act="vt" data-id="klog:list" title="มุมมองรายการ" aria-label="มุมมองรายการ"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg></button><button data-act="vt" data-id="klog:card" title="มุมมองการ์ด" aria-label="มุมมองการ์ด"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></button></div><select id="klType" style="width:auto" aria-label="ประเภทบันทึก"></select>
         <input type="month" id="klMonth" style="width:auto" aria-label="เดือน" title="กรองตามเดือน (เว้นว่าง = ทุกเดือน)">
       </div>
       <div class="tbl sbox" data-vtt="klog" style="margin-top:12px"><table>
-        <thead><tr><th>วันที่</th><th>ประเภท</th><th>รายละเอียด</th><th>ผล</th><th>ผู้รับผิดชอบ</th><th></th></tr></thead>
+        <thead><tr><th>Date</th><th>Type</th><th>Details</th><th>Result</th><th>Owner</th><th></th></tr></thead>
         <tbody id="klRows"></tbody>
       </table></div>
       <div id="klMore"></div>
@@ -1457,12 +1458,12 @@ body[data-tab="plan"] #tab-plan .cols>:nth-child(2){display:none}
         <div id="kpiRows" class="kacc-list"></div></div>
     </div>
     <div class="card">
-      <div class="card-h"><h2>เกณฑ์การให้คะแนน</h2><span class="badge">เกณฑ์มาตรฐาน · แก้ไขไม่ได้</span><span class="muted small">5 = สูงกว่าเป้าหมายมาก, 0 = ต่ำกว่าเป้าหมายมาก</span><span class="sp"></span>
+      <div class="card-h"><h2>Scoring Criteria</h2><span class="badge">เกณฑ์มาตรฐาน · แก้ไขไม่ได้</span><span class="muted small">5 = สูงกว่าเป้าหมายมาก, 0 = ต่ำกว่าเป้าหมายมาก</span><span class="sp"></span>
         <button class="btn sm" data-act="export-kpi-one">ส่งออก Excel</button>
         </div>
       <div class="tbl" style="margin-top:12px"><table class="crit">
         <colgroup><col style="width:52px"><col span="6" style="width:11%"><col></colgroup>
-        <thead><tr><th class="c">ข้อ</th><th>5<div class="small muted">สูงกว่าเป้าหมายมาก</div></th><th>4<div class="small muted">ได้ตามเป้าหมาย</div></th><th>3<div class="small muted">ใกล้เคียงเป้าหมาย</div></th><th>2<div class="small muted">ต่ำกว่าเป้าหมาย</div></th><th>1</th><th>0<div class="small muted">ต่ำกว่าเป้าหมายมาก</div></th><th>วิธีคิดคะแนนในระบบ</th></tr></thead>
+        <thead><tr><th class="c">No.</th><th>5<div class="small muted">Far above target</div></th><th>4<div class="small muted">On target</div></th><th>3<div class="small muted">Near target</div></th><th>2<div class="small muted">Below target</div></th><th>1</th><th>0<div class="small muted">Far below target</div></th><th>How the System Scores</th></tr></thead>
         <tbody id="critRows"></tbody>
       </table></div>
     </div>
@@ -1471,11 +1472,11 @@ body[data-tab="plan"] #tab-plan .cols>:nth-child(2){display:none}
   <!-- ทีมขาย -->
   <section id="tab-team" class="tab hidden">
     <div class="card">
-      <div class="card-h"><h2>ทีม Sale Coordinator</h2><span class="sp"></span><button class="btn sm admonly" data-act="edit-labels">ชื่อเรียกบนหน้าจอ</button><span class="muted small" id="tmCount"></span><div class="seg vt" data-vt="team"><button data-act="vt" data-id="team:list" title="มุมมองรายการ" aria-label="มุมมองรายการ"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg></button><button data-act="vt" data-id="team:card" title="มุมมองการ์ด" aria-label="มุมมองการ์ด"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></button></div><button class="btn sm primary admonly" data-act="add-member">+ เพิ่ม Sale Coordinator</button></div>
+      <div class="card-h"><h2>Sale Coordinator Team</h2><span class="sp"></span><button class="btn sm admonly" data-act="edit-labels">ชื่อเรียกบนหน้าจอ</button><span class="muted small" id="tmCount"></span><div class="seg vt" data-vt="team"><button data-act="vt" data-id="team:list" title="มุมมองรายการ" aria-label="มุมมองรายการ"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg></button><button data-act="vt" data-id="team:card" title="มุมมองการ์ด" aria-label="มุมมองการ์ด"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></button></div><button class="btn sm primary admonly" data-act="add-member">+ เพิ่ม Sale Coordinator</button></div>
       <div class="card-b"><div class="pgrid2" id="tmCards"></div></div>
     </div>
     <div class="card">
-      <div class="card-h"><div class="hdt"><h2>ผู้บริหาร · GM (View only) <span id="leadTip"></span></h2></div><span class="sp"></span><button class="btn sm admonly" data-act="add-lead">+ เพิ่มผู้บริหาร</button></div>
+      <div class="card-h"><div class="hdt"><h2>Management · GM (View only) <span id="leadTip"></span></h2></div><span class="sp"></span><button class="btn sm admonly" data-act="add-lead">+ เพิ่มผู้บริหาร</button></div>
       <div class="card-b" id="leadList"></div>
     </div>
   </section>
@@ -1483,31 +1484,31 @@ body[data-tab="plan"] #tab-plan .cols>:nth-child(2){display:none}
   <!-- ภาพรวม -->
   <section id="tab-overview" class="tab hidden">
     <div class="card">
-      <div class="card-h"><h2 id="pgTitle">ความคืบหน้า KPI เดือนนี้</h2><span class="sp"></span><span class="muted small" id="pgSub"></span><div class="seg" id="pgPer"></div><div class="seg vt" data-vt="kpi"><button data-act="vt" data-id="kpi:list" title="มุมมองรายการ" aria-label="มุมมองรายการ"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg></button><button data-act="vt" data-id="kpi:card" title="มุมมองการ์ด" aria-label="มุมมองการ์ด"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></button></div></div>
+      <div class="card-h"><h2 id="pgTitle">KPI Progress · This Month</h2><span class="sp"></span><span class="muted small" id="pgSub"></span><div class="seg" id="pgPer"></div><div class="seg vt" data-vt="kpi"><button data-act="vt" data-id="kpi:list" title="มุมมองรายการ" aria-label="มุมมองรายการ"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg></button><button data-act="vt" data-id="kpi:card" title="มุมมองการ์ด" aria-label="มุมมองการ์ด"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></button></div></div>
       <div class="card-b"><div class="kgrid" id="pgBars"></div></div>
     </div>
     <div class="ovpair"><div class="card">
-      <div class="card-h"><h2>ภาพรวมทีม Sale Coordinator</h2><span class="sp"></span><span class="muted small" id="ovPeriod"></span></div>
+      <div class="card-h"><h2>Team Overview</h2><span class="sp"></span><span class="muted small" id="ovPeriod"></span></div>
       <div class="tbl" style="margin-top:12px"><table>
-        <thead><tr><th>ผู้ประสานงาน</th><th class="num">ลูกค้าที่ดูแล</th><th class="num">งานเปิดอยู่</th><th class="num">แผนค้าง</th><th class="num">เลยกำหนด</th><th class="num" title="นับรายครั้ง — บันทึกการคุย / ประสานงานทุกครั้งในเดือนนี้">คุยเดือนนี้ (ครั้ง)</th><th>คะแนน KPI</th></tr></thead>
+        <thead><tr><th>Coordinator</th><th class="num">Customers</th><th class="num">Open Tasks</th><th class="num">Pending</th><th class="num">Overdue</th><th class="num" title="นับรายครั้ง — บันทึกการคุย / ประสานงานทุกครั้งในเดือนนี้">Contacts This Month</th><th>KPI Score</th></tr></thead>
         <tbody id="ovTeam"></tbody>
       </table></div>
     </div>
-    <div class="card"><div class="card-h"><h2>สถานะงานลูกค้า</h2><span class="sp"></span><span class="muted small" id="ovPipeN"></span></div><div class="card-b" id="ovPipe"></div></div></div>
+    <div class="card"><div class="card-h"><h2>Customer Job Pipeline</h2><span class="sp"></span><span class="muted small" id="ovPipeN"></span></div><div class="card-b" id="ovPipe"></div></div></div>
     <details class="ovmore" id="ovMore">
       <summary><span>กราฟแนวโน้ม</span><span class="muted small">คะแนน KPI รายเดือน · % ติดต่อลูกค้ารายเดือน · การติดต่อ 12 สัปดาห์</span></summary>
       <div class="cols2">
-        <div class="card"><div class="card-h"><h2>คะแนน KPI รายเดือน</h2><span class="sp"></span><span class="muted small">เต็ม 5</span></div><div class="card-b" id="chKpi"></div></div>
-        <div class="card"><div class="card-h"><h2>% ติดต่อลูกค้ารายเดือน</h2><span class="sp"></span><span class="muted small">KPI ข้อ 5–6 · เป้า 100%</span></div><div class="card-b" id="chContact"></div></div>
+        <div class="card"><div class="card-h"><h2>Monthly KPI Score</h2><span class="sp"></span><span class="muted small">เต็ม 5</span></div><div class="card-b" id="chKpi"></div></div>
+        <div class="card"><div class="card-h"><h2>Monthly Contact Rate</h2><span class="sp"></span><span class="muted small">KPI ข้อ 5–6 · เป้า 100%</span></div><div class="card-b" id="chContact"></div></div>
       </div>
-      <div class="card"><div class="card-h"><h2>การติดต่อลูกค้า 12 สัปดาห์ล่าสุด</h2></div><div class="card-b"><div class="vbars" id="ovWeeks"></div></div></div>
+      <div class="card"><div class="card-h"><h2>Customer Contacts · Last 12 Weeks</h2></div><div class="card-b"><div class="vbars" id="ovWeeks"></div></div></div>
     </details>
   </section>
 
   <!-- คู่มือ -->
   <section id="tab-help" class="tab hidden guide">
     <div class="card"><div class="card-b" style="padding:18px 20px">
-      <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:4px"><h2 style="margin:0;font-size:22px;flex:1">คู่มือการใช้งาน CRM Sales Coordinator</h2><button class="btn primary" data-act="dl-guide"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5M12 15V3"/></svg>ดาวน์โหลดคู่มือ (PDF)</button></div>
+      <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:4px"><h2 style="margin:0;font-size:22px;flex:1">CRM Sales Coordinator User Guide</h2><button class="btn primary" data-act="dl-guide"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5M12 15V3"/></svg>ดาวน์โหลดคู่มือ (PDF)</button></div>
       <p class="muted" style="margin:0">ระบบนี้ใช้ทำ 3 อย่าง: <b>รับงานและติดตามลูกค้า</b> · <b>เก็บประวัติการคุย</b> · <b>คำนวณ KPI ตามแบบฟอร์ม FR-HR-064 ให้อัตโนมัติ</b> — ทุกอย่างที่บันทึกจะนำไปคิดคะแนน KPI เอง ไม่ต้องกรอกคะแนนเอง</p>
       <div class="gnav">
         <a href="#help" data-g="g1">เริ่มต้นครั้งแรก</a><a href="#help" data-g="g2">งานประจำวัน</a><a href="#help" data-g="g3">เรื่องไหนบันทึกที่ไหน</a><a href="#help" data-g="g4">KPI 8 ข้อ</a><a href="#help" data-g="g5">แต่ละแถบ</a><a href="#help" data-g="g6">เช็กลิสต์</a><a href="#help" data-g="g7">ส่งออก / สำรอง</a><a href="#help" data-g="g8">สีและสัญลักษณ์</a><a href="#help" data-g="g9">คำถามที่พบบ่อย</a>
@@ -1722,7 +1723,7 @@ body[data-tab="plan"] #tab-plan .cols>:nth-child(2){display:none}
     </div>
     <div class="cols2">
       <div class="card exp-card">
-        <div class="card-h"><h2>แบบประเมิน KPI</h2><span class="sp"></span><span class="muted small">Excel</span></div>
+        <div class="card-h"><h2>KPI Evaluation Form</h2><span class="sp"></span><span class="muted small">Excel</span></div>
         <div class="card-b">
           <p class="exdesc">ใบประเมิน KPI ตามแบบฟอร์ม FR-HR-064 (รอบประเมินปัจจุบัน) พร้อมชีท "หลักฐาน KPI 1–8" แสดงรายการที่ใช้คิดคะแนนแต่ละข้อ — ใช้เป็นแบบรายงานประกอบการประเมิน</p>
           <label class="f">ผู้ถูกประเมิน<select id="exKpiWho"></select></label>
@@ -1730,7 +1731,7 @@ body[data-tab="plan"] #tab-plan .cols>:nth-child(2){display:none}
         </div>
       </div>
       <div class="card exp-card">
-        <div class="card-h"><h2>ข้อมูลทั้งหมด และสำรองข้อมูล</h2></div>
+        <div class="card-h"><h2>All Data &amp; Backup</h2></div>
         <div class="card-b">
           <div id="usage"></div>
           <div class="exrow">
@@ -2047,7 +2048,7 @@ const G_ICO={'หญิง':['♀','g-f'],'ชาย':['♂','g-m'],'LGBTQ+':['�
 const gIco=g=>G_ICO[g]?`<span class="gico ${G_ICO[g][1]}" title="${esc(g)}" aria-label="เพศ ${esc(g)}">${G_ICO[g][0]}</span>`:'';
 const itip=(t,r)=>`<span class="itip${r?' r':''}" tabindex="0" role="button" data-tip="${esc(t)}" aria-label="คำอธิบาย: ${esc(t)}">i</span>`;
 /* ===== ชื่อเรียกบนหน้าจอ: ตั้งได้เองที่แถบ "ทีม" → ชื่อเรียกบนหน้าจอ (เก็บใน settings.labels) ===== */
-const TYPE_DEF={'ใหม่':['ลูกค้าใหม่','ใหม่'],'เก่า':['ลูกค้าเก่า','เก่า'],[MC]:[MC,'MC'],[SUB]:[SUB,'Sub/Sup']};
+const TYPE_DEF={'ใหม่':['New Customers','New'],'เก่า':['Existing Customers','Existing'],[MC]:[MC,'MC'],[SUB]:[SUB,'Sub/Sup']};
 const TYPE_KEYS=Object.keys(TYPE_DEF);
 function applyLabels(){const L=(S.settings&&S.settings.labels)||{};
   TYPE_KEYS.forEach(k=>{TYPE_NAME[k]=(L['t:'+k]||'').trim()||TYPE_DEF[k][0];TYPE_SHORT[k]=(L['ts:'+k]||'').trim()||TYPE_DEF[k][1]});
@@ -2399,8 +2400,8 @@ function renderStats(){renderMeChip();renderSideUser();
   const P=VIEW(),own=ownSet(P),c={over:0,today:0,week:0};
   for(const f of Object.values(S.followups)){if(!fuMine(f,P,own))continue;const s=fuState(f);if(s in c)c[s]++}
   const open=Object.values(S.jobs).filter(j=>!CLOSED.has(j.status)&&jobMine(j,P)).length;
-  const items=[['over',c.over,'เลยกำหนด',c.over?'red':''],['today',c.today,'ติดตามวันนี้',c.today?'amber':''],['week',c.week,'ใน 7 วัน',''],
-    ['jobs',open,'งานที่เปิดอยู่',''],['customers',scopedCustomers(P).length,P?'ลูกค้าที่ดูแล':'ลูกค้าทั้งหมด',''],['uc',uncontacted(P).length,'ยังไม่ติดต่อเดือนนี้','']];
+  const items=[['over',c.over,'Overdue',c.over?'red':''],['today',c.today,'Due Today',c.today?'amber':''],['week',c.week,'Next 7 Days',''],
+    ['jobs',open,'Open Tasks',''],['customers',scopedCustomers(P).length,P?'My Customers':'All Customers',''],['uc',uncontacted(P).length,'Not Contacted','']];
   {const jo=Object.values(S.jobs).filter(j=>j.dueDate&&j.dueDate<todayISO()&&!CLOSED.has(j.status)&&jobMine(j,P)).length;const jb=$('#jobsBadge');if(jb)jb.innerHTML=jo?`<span class="tabdot" title="งานเลยกำหนด">${jo}</span>`:''}
   $('#planBadge').innerHTML=c.over?`<span class="tabdot">${c.over}</span>`:c.today?`<span class="tabdot amber">${c.today}</span>`:'';
   const me=member(P||ME()),dt=new Date().toLocaleDateString('th-TH',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
@@ -2408,7 +2409,7 @@ function renderStats(){renderMeChip();renderSideUser();
   const who=me?`<span class="hav" style="background:${mColor(me.id)}">${esc(ini(me.nick||me.name))}</span><div class="hid"><h1 class="greet">${esc(me.nick?'คุณ'+me.nick:me.name)}</h1><div class="hsub">${me.nick?esc(me.name)+' · ':''}${esc(me.position||'Sale Coordinator')}${me.section?' · '+esc(me.section):''}</div><div class="hdate">${esc(dt)}</div></div>`
     :`<span class="hstack">${act.slice(0,4).map(m=>`<span class="hav sm" style="background:${mColor(m.id)}">${esc(ini(m.nick||m.name))}</span>`).join('')||'<span class="hav sm" style="background:#8c959f">?</span>'}</span><div class="hid"><h1 class="greet">ทีม Sale Coordinator</h1><div class="hsub">${act.length?act.map(m=>esc(m.nick||m.name)).join(' · '):'ยังไม่มีรายชื่อในทีม'}</div><div class="hdate">${esc(dt)}</div></div>`;
   const needMe=MY_UID&&confirmed.settings&&!ME();
-  $('#heroSub').innerHTML=(needMe?`<div class="mewarn"><span>บัญชี <b>${esc(AUTH_EMAIL||'นี้')}</b> ยังไม่ได้ผูกกับชื่อในทีม — ตั้งชื่อเพื่อให้ระบบแสดงชื่อ และนับงานเป็นของคุณ</span><button class="btn sm primary" data-act="whoami">${isAdmin()?'ตั้งชื่อของฉัน':'วิธีผูกบัญชี'}</button></div>`:'')+(P&&P!==ME()?`<div class="viewwarn"><span>กำลังดูข้อมูลของ <b>${esc((member(P)||{}).nick||(member(P)||{}).name||'')}</b> เท่านั้น — ข้อมูลของคนอื่นถูกซ่อนไว้</span>${ME()&&!isLead(member(ME()))?`<button class="btn sm" data-act="view-set" data-id="${ME()}">ดูของฉัน</button>`:''}<button class="btn sm primary" data-act="view-set" data-id="">ดูทั้งทีม</button></div>`:'')+`<div class="phead"><h1 class="ptitle">${esc(PAGE[curTab()]?PAGE[curTab()][0]:'')}</h1><div class="pdesc">${esc(PAGE[curTab()]?PAGE[curTab()][1]:'')}<span class="pmeta"> · ${esc(dt)}${P?' · ข้อมูลของ '+esc(mShort(P)):' · ทั้งทีม'}</span></div></div><div class="hpills">`+`${c.over?`<span class="hpill red">เลยกำหนด ${c.over} รายการ</span>`:''}${c.today?`<span class="hpill amber">ต้องติดตามวันนี้ ${c.today} รายการ</span>`:''}${!c.over&&!c.today?'<span class="hpill">ไม่มีงานค้างวันนี้</span>':''}</div>`;
+  $('#heroSub').innerHTML=(needMe?`<div class="mewarn"><span>บัญชี <b>${esc(AUTH_EMAIL||'นี้')}</b> ยังไม่ได้ผูกกับชื่อในทีม — ตั้งชื่อเพื่อให้ระบบแสดงชื่อ และนับงานเป็นของคุณ</span><button class="btn sm primary" data-act="whoami">${isAdmin()?'ตั้งชื่อของฉัน':'วิธีผูกบัญชี'}</button></div>`:'')+(P&&P!==ME()?`<div class="viewwarn"><span>กำลังดูข้อมูลของ <b>${esc((member(P)||{}).nick||(member(P)||{}).name||'')}</b> เท่านั้น — ข้อมูลของคนอื่นถูกซ่อนไว้</span>${ME()&&!isLead(member(ME()))?`<button class="btn sm" data-act="view-set" data-id="${ME()}">ดูของฉัน</button>`:''}<button class="btn sm primary" data-act="view-set" data-id="">ดูทั้งทีม</button></div>`:'')+`<div class="phead"><h1 class="ptitle">${esc(PAGE[curTab()]?PAGE[curTab()][0]:'')}</h1><div class="pdesc">${esc(PAGE[curTab()]?PAGE[curTab()][1]:'')}<span class="pmeta"> · ${esc(dt)}${P?' · ข้อมูลของ '+esc(mShort(P)):' · ทั้งทีม'}</span></div></div><div class="hpills">`+`${c.over?`<span class="hpill red">Overdue · ${c.over}</span>`:''}${c.today?`<span class="hpill amber">Due Today · ${c.today}</span>`:''}${!c.over&&!c.today?'<span class="hpill">All clear today</span>':''}</div>`;
   renderSide();
   $('#stats').innerHTML=items.map(([k,v,l,cls])=>`<button class="stat ${cls} st-${k}" data-act="stat" data-id="${k}"><span class="sico">${STAT_ICON[k]}</span><span><div class="v">${v}</div><div class="l">${l}</div></span></button>`).join('');
 }
@@ -2418,9 +2419,9 @@ function renderPlan(){
   const P=VIEW(),own=ownSet(P);
   $('#teamPrompt').innerHTML=!team().length?`<div class="banner info"><span>เริ่มต้นด้วยการเพิ่มรายชื่อ Sale Coordinator ในทีม เพื่อแบ่งงาน ดูข้อมูลรายคน และประเมิน KPI แยกแต่ละคน · ใช้ครั้งแรก <a href="#help">อ่านคู่มือ</a></span><button class="btn sm primary admonly" data-act="edit-team">เพิ่มทีม</button></div>`:'';
   const all=list('followups').filter(f=>f.status==='pending'&&fuMine(f,P,own)).sort(byDT);
-  const groups=[['over','เลยกำหนด','var(--red)'],['today','วันนี้','var(--amber)'],['week','ใน 7 วัน','var(--blue)'],['later','ภายหลัง','var(--mute)']];
+  const groups=[['over','Overdue','var(--red)'],['today','Today','var(--amber)'],['week','Next 7 Days','var(--blue)'],['later','Later','var(--mute)']];
   const cnt=k=>all.filter(f=>fuState(f)===k).length;
-  $('#planSeg').innerHTML=[['all','ทั้งหมด',all.length],['over','เลยกำหนด',cnt('over')],['today','วันนี้',cnt('today')],['week','7 วัน',cnt('week')]]
+  $('#planSeg').innerHTML=[['all','All',all.length],['over','Overdue',cnt('over')],['today','Today',cnt('today')],['week','Next 7 Days',cnt('week')]]
     .map(([k,l,n])=>`<button class="${UI.plan===k?'on':''}" data-act="plan-filter" data-id="${k}">${l}<b>${n}</b></button>`).join('');
   let html='',shownN=0,totN=0;const plim=UI.planLim||6;
   for(const [k,l,col] of groups){
@@ -2505,7 +2506,7 @@ function renderJobs(){
   const per=$('#jobPer').value,pf=perRange(per);
   const jd=j=>j.assignedDate||(j.createdAt||'').slice(0,10);
   const all=list('jobs').filter(j=>jobMine(j,P)&&(!pf||(jd(j)>=pf[0]&&jd(j)<=pf[1]))&&(!kf||(kf==='other'?!isCustJob(j):jobKind(j)===kf))&&(!mf||(j.mainContractor||'').trim()===mf));
-  const segs=[['open','เปิดอยู่',all.filter(j=>!CLOSED.has(j.status)).length],['won','ส่งต่อ Sales / เสร็จ',all.filter(j=>j.status===HANDOFF||j.status==='ปิดการขายได้'||j.status==='เสร็จสิ้น').length],['closed','ไม่สำเร็จ / ยกเลิก',all.filter(j=>j.status==='ไม่สำเร็จ'||j.status==='ยกเลิก').length],['all','ทั้งหมด',all.length]];
+  const segs=[['open','Open',all.filter(j=>!CLOSED.has(j.status)).length],['won','Handed to Sales / Done',all.filter(j=>j.status===HANDOFF||j.status==='ปิดการขายได้'||j.status==='เสร็จสิ้น').length],['closed','Lost / Cancelled',all.filter(j=>j.status==='ไม่สำเร็จ'||j.status==='ยกเลิก').length],['all','All',all.length]];
   $('#jobSeg').innerHTML=segs.map(([k,l,n])=>`<button class="${UI.job===k?'on':''}" data-act="job-filter" data-id="${k}">${l}<b>${n}</b></button>`).join('');
   const rows=all.filter(j=>{
     if(UI.job==='open'&&CLOSED.has(j.status))return false;
@@ -2537,7 +2538,7 @@ $('#jobPer').addEventListener('change',()=>{pgReset('jobs');renderJobs()});
 function renderCustomers(){
   const cs=$('#custSales');if(document.activeElement!==cs){const v=cs.value;cs.innerHTML=`<option value="">Sales ทั้งหมด</option>`+opts(salesNames(),v)+`<option value="__none"${v==='__none'?' selected':''}>ไม่ระบุ Sales</option>`}
   const sv=cs.value,P=VIEW(),all=scopedCustomers(P).filter(c=>!sv||(sv==='__none'?!salesOf(c):salesOf(c)===sv)),q=$('#custSearch').value.trim().toLowerCase(),ix=idx();
-  $('#custSeg').innerHTML=[['','ทั้งหมด',all.length],['ใหม่',TYPE_NAME['ใหม่'],all.filter(c=>c.type==='ใหม่').length],['เก่า',TYPE_NAME['เก่า'],all.filter(c=>c.type==='เก่า').length],...[MC,SUB].filter(t=>all.some(c=>c.type===t)).map(t=>[t,TYPE_NAME[t],all.filter(c=>c.type===t).length]),['noupd','ยังไม่อัปเดต CRM (KPI 4)',all.filter(c=>!isPartner(c)&&!(c.crmUpdates||[]).includes(thisMonth())).length],['noown','ยังไม่มีผู้ดูแล',all.filter(c=>!custOwners(c).length).length]]
+  $('#custSeg').innerHTML=[['','All',all.length],['ใหม่',TYPE_NAME['ใหม่'],all.filter(c=>c.type==='ใหม่').length],['เก่า',TYPE_NAME['เก่า'],all.filter(c=>c.type==='เก่า').length],...[MC,SUB].filter(t=>all.some(c=>c.type===t)).map(t=>[t,TYPE_NAME[t],all.filter(c=>c.type===t).length]),['noupd','CRM Not Updated (KPI 4)',all.filter(c=>!isPartner(c)&&!(c.crmUpdates||[]).includes(thisMonth())).length],['noown','No Owner',all.filter(c=>!custOwners(c).length).length]]
     .filter(([k,,n])=>n||UI.cust===k||!['noupd','noown'].includes(k)).map(([k,l,n])=>`<button class="${UI.cust===k?'on':''}" data-act="cust-filter" data-id="${k}">${l}<b>${n}</b></button>`).join('');
   const rows=all.filter(c=>{
     if(UI.cust==='self'&&!c.selfSourced)return false;
@@ -2578,7 +2579,7 @@ function renderHistory(){
   const latest=[],seen=new Set();rows.forEach(l=>{if(l.customerId&&!seen.has(l.customerId)){seen.add(l.customerId);latest.push(l)}});
   const nofu=latest.filter(l=>!pendBy[l.customerId]&&!isPartner(S.customers[l.customerId])&&(!l.jobId||isOpen(l)));cnt.nofu=nofu.length;
   const view=seg==='open'?rows.filter(isOpen):seg==='nofu'?nofu:rows;
-  $('#hSeg').innerHTML=[['all','ทั้งหมด'],['open','งานยังเปิดอยู่'],['nofu','ยังไม่มีนัดถัดไป']].map(([k,l])=>`<button class="${seg===k?'on':''}" data-act="h-seg" data-id="${k}">${l}<b>${cnt[k]}</b></button>`).join('');
+  $('#hSeg').innerHTML=[['all','All'],['open','Open Tasks'],['nofu','No Next Follow-up']].map(([k,l])=>`<button class="${seg===k?'on':''}" data-act="h-seg" data-id="${k}">${l}<b>${cnt[k]}</b></button>`).join('');
   $('#hTip').innerHTML=itip('รวมบันทึกการคุยทุกเดือน · "งานยังเปิดอยู่" = บันทึกที่ผูกกับงานที่ยังไม่ปิด · "ยังไม่มีนัดถัดไป" = ลูกค้าที่คุยล่าสุดแล้วยังไม่ได้นัดครั้งต่อไป (แสดงรายละ 1 บันทึกล่าสุด) กด "+ นัดติดตาม" เพื่อไม่ให้หลุด');
   $('#hSum').textContent=`${view.length.toLocaleString('th-TH')} บันทึก${pv?' · '+per.options[per.selectedIndex].text:''}`;
   const pg=paged('hist',view);let lastM='';
@@ -2611,7 +2612,7 @@ function renderDirectory(){
   if(document.activeElement!==co){const v=co.value;const list=[...groups.values()].sort((a,b)=>(!a.key)-(!b.key)||a.name.localeCompare(b.name,'th'));
     co.innerHTML=`<option value="">ทุกบริษัท (${groups.size})</option>`+list.map(g=>`<option value="${esc(g.key)}">${esc(g.name)} · ${g.items.length} คน</option>`).join('');co.value=list.some(g=>g.key===v)?v:''}
   const ty=UI.dirType||'';
-  $('#dirSeg').innerHTML=[['','ทั้งหมด',all.length],['ใหม่',TYPE_NAME['ใหม่'],all.filter(c=>c.type==='ใหม่').length],['เก่า',TYPE_NAME['เก่า'],all.filter(c=>c.type==='เก่า').length],[MC,TYPE_NAME[MC],all.filter(c=>c.type===MC).length],[SUB,TYPE_NAME[SUB],all.filter(c=>c.type===SUB).length]].map(([k,l,n])=>`<button class="${ty===k?'on':''}" data-act="dir-type" data-id="${k}">${l}<b>${n}</b></button>`).join('');
+  $('#dirSeg').innerHTML=[['','All',all.length],['ใหม่',TYPE_NAME['ใหม่'],all.filter(c=>c.type==='ใหม่').length],['เก่า',TYPE_NAME['เก่า'],all.filter(c=>c.type==='เก่า').length],[MC,TYPE_NAME[MC],all.filter(c=>c.type===MC).length],[SUB,TYPE_NAME[SUB],all.filter(c=>c.type===SUB).length]].map(([k,l,n])=>`<button class="${ty===k?'on':''}" data-act="dir-type" data-id="${k}">${l}<b>${n}</b></button>`).join('');
   const nC=gs.reduce((a,g)=>a+g.items.length,0);
   $('#dirSum').textContent=`${gs.filter(g=>g.key).length} บริษัท · ${nC} ผู้ติดต่อ`;
   const pg=paged('dir',gs),q=$('#dirSearch').value.trim(),defOpen=UI.dirAll!=null?UI.dirAll:(gs.length<=3||!!q||!!co.value);UI.dirTog=UI.dirTog||{};
@@ -2819,14 +2820,14 @@ function klEditStart(id){
   klClearRes();if(k.type===KL_DOC){klSetRadio('correct',k.correct?'yes':'no');klSetRadio('timing',k.early?'early':k.onTime?'ontime':'late');if(k.dueDate){klForm.elements.docDue.value=k.dueDate;klAutoTiming()}}
   ck('responded',k.type===KL_SV&&k.responded);
   syncDocFlags();
-  $('#klTitle').textContent='แก้ไขบันทึก KPI';$('#klEditTag').classList.remove('hidden');$('#klCancel').classList.remove('hidden');$('#klSubmit').textContent='บันทึกการแก้ไข';
+  $('#klTitle').textContent='Edit KPI Record';$('#klEditTag').classList.remove('hidden');$('#klCancel').classList.remove('hidden');$('#klSubmit').textContent='บันทึกการแก้ไข';
   klForm.closest('.card').classList.add('klediting');
   renderKpiLog();klForm.closest('.card').scrollIntoView({behavior:'smooth',block:'start'});setTimeout(()=>fld(klForm,'detail').focus({preventScroll:true}),300);
 }
 function klEditEnd(){
   UI.klEdit=null;fld(klForm,'detail').value='';fld(klForm,'date').value=todayISO();
   klClearRes();
-  $('#klTitle').textContent='เพิ่มบันทึก KPI';$('#klEditTag').classList.add('hidden');$('#klCancel').classList.add('hidden');$('#klSubmit').textContent='บันทึก';
+  $('#klTitle').textContent='Add KPI Record';$('#klEditTag').classList.add('hidden');$('#klCancel').classList.add('hidden');$('#klSubmit').textContent='บันทึก';
   klForm.closest('.card').classList.remove('klediting');syncDocFlags();renderKpiLog();
 }
 $('#klCancel').addEventListener('click',klEditEnd);
@@ -3037,14 +3038,14 @@ function svgBars(labels,series,goal){
   return `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="กราฟแท่ง">${g}${b}<line x1="${L}" x2="${W-Rr}" y1="${gy}" y2="${gy}" stroke="#cf4a4a" stroke-dasharray="5 4" stroke-width="1.4"/><text x="${W-Rr}" y="${gy-5}" text-anchor="end" font-size="11" fill="#cf4a4a">เป้า ${goal}%</text></svg>`;
 }
 const legend=series=>`<div class="legend">${series.map(s=>`<span><i style="background:${s.color}"></i>${esc(s.name)}</span>`).join('')}</div>`;
-const KPI_PERS=[['m0','เดือนนี้'],['m3','3 เดือน'],['m6','6 เดือน'],['y0','ปีนี้']];
+const KPI_PERS=[['m0','This Month'],['m3','3 Months'],['m6','6 Months'],['y0','This Year']];
 function kpiPerRange(k){const n=new Date(),y=n.getFullYear(),m=n.getMonth(),t=todayISO();if(k==='y0')return{s:`${y}-01-01`,e:t};const back=k==='m6'?5:2;return{s:iso(new Date(y,m-back,1)),e:t}}
 function sideTitles(){const c=document.body.classList.contains('sidec');document.querySelectorAll('.side .tabs a').forEach(a=>{const t=(a.querySelector('span')||a).textContent.trim();if(c)a.title=t;else a.removeAttribute('title')});const b=document.querySelector('.sidetog');if(b){const l=c?'Expand sidebar':'Collapse sidebar';b.title=l;b.setAttribute('aria-label',l)}}
 try{if(ls.get('ccrm_side')==='c'){document.body.classList.add('sidec');setTimeout(sideTitles,0)}}catch(e){}
 function renderPeriodKPI(P,k){
   const rg=kpiPerRange(k),rows=computeKPIs(P,rg),tot=kTotal(rows),nMo=monthsIn(rg.s,rg.e).length,miss=rows.filter(r=>r.score==null).length;
   const lab=`${thMon(rg.s.slice(0,7))} – ${thMon(rg.e.slice(0,7))} ${+rg.e.slice(0,4)+543}`;
-  $('#pgTitle').textContent='ผลงาน KPI · '+(KPI_PERS.find(x=>x[0]===k)||[])[1];
+  $('#pgTitle').textContent='KPI Performance · '+(KPI_PERS.find(x=>x[0]===k)||[])[1];
   $('#pgSub').textContent=`${lab} · ${nMo} เดือน${P?' · '+mShort(P):' · ทั้งทีม'}`;
   const scCls=sc=>sc==null?'':sc>=4?' ok':sc>=3?' mid':' low';
   const okN=rows.filter(r=>r.score!=null&&r.score>=4).length,lowN=rows.filter(r=>r.score!=null&&r.score<4).length;
@@ -3065,7 +3066,7 @@ function renderDash(P){
   // progress this month
   {const per=UI.kpiPer||ls.get('ccrm_kper')||'m0';UI.kpiPer=per;$('#pgPer').innerHTML=KPI_PERS.map(([k,l])=>`<button class="${per===k?'on':''}" data-act="kpi-per" data-id="${k}">${l}</button>`).join('');
    $$('[data-vt="kpi"]').forEach(x=>x.classList.toggle('hidden',per!=='m0'));
-   if(per!=='m0'){renderPeriodKPI(P,per);UI.kpiPerDone=true}else{$('#pgTitle').textContent='ความคืบหน้า KPI เดือนนี้'}}
+   if(per!=='m0'){renderPeriodKPI(P,per);UI.kpiPerDone=true}else{$('#pgTitle').textContent='KPI Progress · This Month'}}
   if(UI.kpiPer==='m0'){
   const pr=monthProgress(P),now=new Date(),last=new Date(now.getFullYear(),now.getMonth()+1,0).getDate(),left=last-now.getDate();
   $('#pgSub').textContent=`${TH_MON[now.getMonth()]} ${now.getFullYear()+543}${P?' · '+mShort(P):' · ทั้งทีม'} · เหลืออีก ${left} วัน`;
