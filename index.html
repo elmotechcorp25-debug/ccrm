@@ -740,7 +740,7 @@ legend{color:var(--ink)}
 
 /* ---- final UX polish ---- */
 .wrap{min-width:0}
-body:not([data-tab="plan"]):not([data-tab="jobs"]):not([data-tab="customers"]) #stats{display:none}
+body:not([data-tab="plan"]) #stats{display:none}
 body:not([data-tab="plan"]):not([data-tab="jobs"]):not([data-tab="customers"]) .hello .hpills{display:none}
 .stat .l{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .stat>div{min-width:0}
@@ -1124,6 +1124,52 @@ button,input,select,textarea{font-family:inherit}
 a{color:var(--p)}a:hover{color:var(--p9)}
 .card{box-shadow:none!important}
 .modal .mcard,.drawer,#toast>*{box-shadow:var(--sh-pop)}
+
+/* ===== Components มาตรฐาน (รอบ 2) + Layout หน้า (รอบ 3) ===== */
+.btn{min-height:36px;padding:6px 14px;border-radius:var(--r-sm);font-size:14px;font-weight:500;border:1px solid var(--line-strong);background:var(--card);color:var(--ink);display:inline-flex;align-items:center;justify-content:center;gap:6px;line-height:1.3;transition:background .12s,border-color .12s,color .12s}
+.btn:hover{border-color:var(--p);color:var(--p9);background:var(--card)}
+.btn:focus-visible{outline:none;box-shadow:0 0 0 3px var(--p1);border-color:var(--p)}
+.btn.primary{background:var(--p);border-color:var(--p);color:#fff}.btn.primary:hover{background:var(--p9);border-color:var(--p9);color:#fff}
+.btn.danger{color:var(--red);border-color:#EBC3C1;background:var(--card)}.btn.danger:hover{background:var(--redbg);color:var(--red-ink);border-color:var(--red)}
+.btn.sm{min-height:32px;padding:4px 12px;font-size:12.5px}
+.btn.xs{min-height:28px;padding:2px 10px;font-size:12.5px}
+.btn.icon{min-height:36px;width:36px;padding:0}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+input[type=text],input[type=search],input[type=date],input[type=number],input[type=email],input[type=tel],input[type=month],input:not([type]),select,textarea{border:1px solid var(--line-strong);border-radius:var(--r-sm);font-size:14px;color:var(--ink);background:var(--card)}
+input[type=text]:focus,input[type=search]:focus,input[type=number]:focus,input[type=email]:focus,input[type=tel]:focus,input[type=month]:focus,input:not([type]):focus,select:focus,textarea:focus{outline:none;border-color:var(--p);box-shadow:0 0 0 3px var(--p1)}
+label.f{font-size:12.5px;color:var(--ink2);font-weight:500}
+fieldset{border:1px solid var(--line);border-radius:var(--r-md)}legend{font-size:14px;font-weight:600;color:var(--ink);padding:0 6px}
+.card{border:1px solid var(--line);border-radius:var(--r-md);background:var(--card)}
+.card-h h2,.card-h h3{font-size:17px;font-weight:600;color:var(--ink)}
+#tab-overview .card-h h2::before{display:none}
+.tbl table th,table.lbltbl th{background:var(--sub);color:var(--mute);font-size:12px;font-weight:600;border-bottom:1px solid var(--line)}
+.tbl table td{border-bottom:1px solid var(--line2)}
+.tbl tr.click:hover td{background:var(--p0)}
+.badge{border-radius:999px;font-size:12px;font-weight:600;letter-spacing:0}
+.badge.b-green{background:var(--p1);color:var(--p9)}.badge.b-amber{background:var(--amberbg);color:var(--amber)}.badge.b-red{background:var(--redbg);color:var(--red-ink)}.badge.b-blue{background:var(--sub);color:var(--ink2);box-shadow:inset 0 0 0 1px var(--line)}
+.seg{background:var(--sub);border:1px solid var(--line);border-radius:var(--r-sm)}
+.seg button{border-radius:5px;font-size:12.5px}
+.seg button.on{background:var(--card);color:var(--p9);font-weight:600;box-shadow:0 1px 2px rgba(20,40,45,.08)}
+.chipb{border-radius:999px}
+.lc-dot,.fd-ico{color:var(--p9)}
+/* page header */
+.hello{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin:4px 0 16px}
+.phead{min-width:0}
+.ptitle{margin:0;font-size:22px;font-weight:600;color:var(--ink);line-height:1.3}
+.pdesc{margin-top:2px;font-size:13px;color:var(--mute)}
+.pmeta{color:var(--mute)}
+body:not([data-tab="plan"]) .hpills{display:none}
+#meChip{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--ink);padding:0 4px}
+#meChip .hav.xs{width:26px;height:26px;font-size:12px;border-radius:50%;display:inline-grid;place-items:center;color:#fff;font-weight:700}
+@media(max-width:700px){#meChip .mename{display:none}.ptitle{font-size:20px}.pmeta{display:none}}
+/* KPI tile: target, variance, forecast */
+.kmbar{position:relative}
+.kmtgt{position:absolute;top:-3px;bottom:-3px;width:0;border-left:2px dashed var(--ink2);transform:translateX(-1px);opacity:.55}
+.kmfc{position:absolute;top:50%;width:9px;height:9px;border-radius:50%;border:2px solid var(--p);background:var(--card);transform:translate(-50%,-50%)}
+.kmf{display:flex;gap:10px;align-items:center;font-size:12px;color:var(--mute);flex-wrap:wrap}
+.kmvar{font-weight:600;border-radius:999px;padding:1px 8px}.kmvar.ok{background:var(--p1);color:var(--p9)}.kmvar.bad{background:var(--redbg);color:var(--red-ink)}
+.km{border-radius:var(--r-md)}
+@media(pointer:coarse),(max-width:1100px){.btn.xs,.btn.sm{min-height:36px;padding:6px 12px}.btn.icon{min-height:40px;width:40px}}
 </style>
 </head>
 <body>
@@ -2249,7 +2295,10 @@ function renderSide(){return;
    :`<p class="small muted" style="margin:6px 0 10px">เพิ่มรายชื่อ Sale Coordinator เพื่อแบ่งงานและประเมิน KPI รายคน</p><button class="btn sm primary admonly" data-act="edit-team" style="width:100%">เพิ่มทีม</button>`)+
    `<a class="sc-link" href="#team">ดูทีมขายและรายชื่อ Sales →</a>`;
 }
-function renderStats(){
+const PAGE={plan:['แผนติดตาม','สิ่งที่ต้องทำวันนี้ เรียงจากด่วนที่สุด'],jobs:['งาน','งานลูกค้าและงานภายในทั้งหมด พร้อมสถานะ'],customers:['ลูกค้า','ผู้ติดต่อ การคุยล่าสุด และนัดครั้งถัดไป'],history:['ประวัติการคุย','กิจกรรมย้อนหลังเรียงตามเวลา'],directory:['รายชื่อลูกค้า','บริษัทและผู้ติดต่อ จัดกลุ่มตามบริษัท'],kpilog:['บันทึก KPI','เอกสาร ข้อร้องเรียน คำชม และแบบสำรวจ'],overview:['ภาพรวม','ผลงาน KPI และสถานะงานของทีม'],kpi:['ประเมิน KPI','ใบประเมินตามแบบฟอร์ม HR พร้อมส่งออก Excel'],team:['ทีม','สมาชิกและสิทธิ์การใช้งาน'],export:['ส่งออกข้อมูล','รายงาน แบบประเมิน และสำรองข้อมูล'],help:['คู่มือ','วิธีใช้งานระบบทีละขั้น']};
+function renderMeChip(){const box=$('#authBox');if(!box)return;let c=$('#meChip');if(!c){c=document.createElement('span');c.id='meChip';box.parentNode.insertBefore(c,box)}
+  const me=member(ME());c.innerHTML=me?`<span class="hav xs" style="background:${mColor(me.id)}">${esc(ini(me.nick||me.name))}</span><span class="mename">${esc(me.nick?'คุณ'+me.nick:me.name)}</span>`:'';c.title=me?[me.name,me.position||'Sale Coordinator'].filter(Boolean).join(' · '):'';c.classList.toggle('hidden',!me)}
+function renderStats(){renderMeChip();
   if(MODE==='online'&&dbCount()>=DB_LIMIT*.8&&!$('#banner').textContent)showBanner(`ฐานข้อมูลใช้ไปแล้ว ${dbCount().toLocaleString('th-TH')} จาก ${DB_LIMIT.toLocaleString('th-TH')} รายการ — กรุณาสำรองข้อมูลที่แท็บ Export และแจ้งผู้ดูแลระบบ`,'bad');
   const P=VIEW(),own=ownSet(P),c={over:0,today:0,week:0};
   for(const f of Object.values(S.followups)){if(!fuMine(f,P,own))continue;const s=fuState(f);if(s in c)c[s]++}
@@ -2262,7 +2311,7 @@ function renderStats(){
   const who=me?`<span class="hav" style="background:${mColor(me.id)}">${esc(ini(me.nick||me.name))}</span><div class="hid"><h1 class="greet">${esc(me.nick?'คุณ'+me.nick:me.name)}</h1><div class="hsub">${me.nick?esc(me.name)+' · ':''}${esc(me.position||'Sale Coordinator')}${me.section?' · '+esc(me.section):''}</div><div class="hdate">${esc(dt)}</div></div>`
     :`<span class="hstack">${act.slice(0,4).map(m=>`<span class="hav sm" style="background:${mColor(m.id)}">${esc(ini(m.nick||m.name))}</span>`).join('')||'<span class="hav sm" style="background:#8c959f">?</span>'}</span><div class="hid"><h1 class="greet">ทีม Sale Coordinator</h1><div class="hsub">${act.length?act.map(m=>esc(m.nick||m.name)).join(' · '):'ยังไม่มีรายชื่อในทีม'}</div><div class="hdate">${esc(dt)}</div></div>`;
   const needMe=MY_UID&&confirmed.settings&&!ME();
-  $('#heroSub').innerHTML=(needMe?`<div class="mewarn"><span>บัญชี <b>${esc(AUTH_EMAIL||'นี้')}</b> ยังไม่ได้ผูกกับชื่อในทีม — ตั้งชื่อเพื่อให้ระบบแสดงชื่อ และนับงานเป็นของคุณ</span><button class="btn sm primary" data-act="whoami">${isAdmin()?'ตั้งชื่อของฉัน':'วิธีผูกบัญชี'}</button></div>`:'')+(P&&P!==ME()?`<div class="viewwarn"><span>👁 กำลังดูข้อมูลของ <b>${esc((member(P)||{}).nick||(member(P)||{}).name||'')}</b> เท่านั้น — ข้อมูลของคนอื่นถูกซ่อนไว้</span>${ME()&&!isLead(member(ME()))?`<button class="btn sm" data-act="view-set" data-id="${ME()}">ดูของฉัน</button>`:''}<button class="btn sm primary" data-act="view-set" data-id="">ดูทั้งทีม</button></div>`:'')+`<div class="hwho">${who}</div><div class="hpills">`+`${c.over?`<span class="hpill red">เลยกำหนด ${c.over} รายการ</span>`:''}${c.today?`<span class="hpill amber">ต้องติดตามวันนี้ ${c.today} รายการ</span>`:''}${!c.over&&!c.today?'<span class="hpill">ไม่มีงานค้างวันนี้</span>':''}</div>`;
+  $('#heroSub').innerHTML=(needMe?`<div class="mewarn"><span>บัญชี <b>${esc(AUTH_EMAIL||'นี้')}</b> ยังไม่ได้ผูกกับชื่อในทีม — ตั้งชื่อเพื่อให้ระบบแสดงชื่อ และนับงานเป็นของคุณ</span><button class="btn sm primary" data-act="whoami">${isAdmin()?'ตั้งชื่อของฉัน':'วิธีผูกบัญชี'}</button></div>`:'')+(P&&P!==ME()?`<div class="viewwarn"><span>กำลังดูข้อมูลของ <b>${esc((member(P)||{}).nick||(member(P)||{}).name||'')}</b> เท่านั้น — ข้อมูลของคนอื่นถูกซ่อนไว้</span>${ME()&&!isLead(member(ME()))?`<button class="btn sm" data-act="view-set" data-id="${ME()}">ดูของฉัน</button>`:''}<button class="btn sm primary" data-act="view-set" data-id="">ดูทั้งทีม</button></div>`:'')+`<div class="phead"><h1 class="ptitle">${esc(PAGE[curTab()]?PAGE[curTab()][0]:'')}</h1><div class="pdesc">${esc(PAGE[curTab()]?PAGE[curTab()][1]:'')}<span class="pmeta"> · ${esc(dt)}${P?' · ข้อมูลของ '+esc(mShort(P)):' · ทั้งทีม'}</span></div></div><div class="hpills">`+`${c.over?`<span class="hpill red">เลยกำหนด ${c.over} รายการ</span>`:''}${c.today?`<span class="hpill amber">ต้องติดตามวันนี้ ${c.today} รายการ</span>`:''}${!c.over&&!c.today?'<span class="hpill">ไม่มีงานค้างวันนี้</span>':''}</div>`;
   renderSide();
   $('#stats').innerHTML=items.map(([k,v,l,cls])=>`<button class="stat ${cls} st-${k}" data-act="stat" data-id="${k}"><span class="sico">${STAT_ICON[k]}</span><span><div class="v">${v}</div><div class="l">${l}</div></span></button>`).join('');
 }
@@ -2559,8 +2608,10 @@ $('#custSales').addEventListener('change',()=>{pgReset('cust');renderCustomers()
 /* ================= drawer ================= */
 function openDrawer(id){UI.drawer=id;renderDrawer();$('#drawer').classList.add('open');$('#drawerBg').classList.add('open')}
 function closeDrawer(){UI.drawer='';$('#drawer').classList.remove('open');$('#drawerBg').classList.remove('open')}
-const CH_ICO={'โทรศัพท์':'📞','LINE':'💬','อีเมล':'✉️','พบหน้า':'🤝','ประชุมออนไลน์':'💻','Facebook':'💬'};
-const chIco=ch=>CH_ICO[ch]||'🗨️';
+const ICO=d=>`<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+const IC_MSG='<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/>';
+const CH_ICO={'โทรศัพท์':ICO('<path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.8 2z"/>'),'LINE':ICO(IC_MSG),'อีเมล':ICO('<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>'),'พบหน้า':ICO('<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M21.5 20a6.5 6.5 0 0 0-4-6"/>'),'ประชุมออนไลน์':ICO('<rect x="2" y="6" width="14" height="12" rx="2"/><path d="m16 10 6-3v10l-6-3"/>'),'เว็บไซต์':ICO('<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>'),'Facebook':ICO(IC_MSG)};
+const chIco=ch=>CH_ICO[ch]||ICO(IC_MSG);
 const agoTxt=d=>{if(!d)return '–';const n=Math.round((new Date(todayISO())-new Date(d))/864e5);return n<=0?'วันนี้':n===1?'เมื่อวาน':n<30?`${n} วันก่อน`:n<365?`${Math.round(n/30)} เดือนก่อน`:`${Math.round(n/365)} ปีก่อน`};
 const TH_MON_FULL=['มกราคม','กุมภาพันธ์','มีนาคม','เมษายน','พฤษภาคม','มิถุนายน','กรกฎาคม','สิงหาคม','กันยายน','ตุลาคม','พฤศจิกายน','ธันวาคม'];
 const monTitle=ym=>{const[y,m]=(ym||'-').split('-');return m?`${TH_MON_FULL[+m-1]} ${+y+543}`:'ไม่ระบุวันที่'};
@@ -2917,12 +2968,15 @@ function renderDash(P){
   $('#pgSub').textContent=`${TH_MON[now.getMonth()]} ${now.getFullYear()+543}${P?' · '+mShort(P):' · ทั้งทีม'} · เหลืออีก ${left} วัน`;
   const pctItems=pr.filter(r=>r.count==null),passN=pctItems.filter(r=>r.b&&r.a/r.b*100>=r.goal).length,hasN=pctItems.filter(r=>r.b).length;
   const comp=pr.find(r=>r.count!=null),elapsed=Math.round(now.getDate()/last*100);
-  const sum=`<div class="km kmsum"><div class="kml">สรุปเดือนนี้</div><div class="kmv">${passN}<small> / ${pctItems.length} ข้อ ถึงเป้า</small></div><div class="kmsegs">${pctItems.map((r,i)=>`<i class="${i<passN?'on':''}"></i>`).join('')}</div><div class="kms">${passN===pctItems.length?'ครบทุกข้อแล้ว 🎉':`ยังขาดอีก ${pctItems.length-passN} ข้อ`} · เหลืออีก ${left} วัน</div></div>`;
+  const sum=`<div class="km kmsum"><div class="kml">สรุปเดือนนี้</div><div class="kmv">${passN}<small> / ${pctItems.length} ข้อ ถึงเป้า</small></div><div class="kmsegs">${pctItems.map((r,i)=>`<i class="${i<passN?'on':''}"></i>`).join('')}</div><div class="kms">${passN===pctItems.length?'ครบทุกข้อแล้ว':`ยังขาดอีก ${pctItems.length-passN} ข้อ`} · เหลืออีก ${left} วัน</div></div>`;
+  const frac=Math.max(now.getDate()/last,0.05),COVER=new Set(['4','5','6']);
   const tile=r=>{const pct=r.b?r.a/r.b*100:null,ok=pct!=null&&pct>=r.goal;
+    const fc=pct==null?null:COVER.has(String(r.k))&&pct<100?Math.min(100,pct/frac):pct,vr=pct==null?null:Math.round(pct-r.goal);
     return `<div class="km kmclick${pct==null?' kmnone':''}${ok?' kmok':''}" title="กดเพื่อดูรายการ" data-act="kpi-pop" data-id="${r.k}" role="button" tabindex="0"><div class="kml"><span>KPI ${r.k}</span> ${esc(r.l)}</div>
       <div class="kmv">${pct==null?'–':Math.round(pct)+'<small>%</small>'}${ok?'<span class="kmck">✓</span>':''}</div>
-      <div class="kmbar"><i style="width:${Math.min(pct||0,100)}%"></i></div>
-      <div class="kms">${r.b?`${r.a}/${r.b} · `:'ยังไม่มีรายการ · '}เป้า ${r.goal}%${r.b&&!ok?` · <b class="kmneed">ขาดอีก ${Math.max(1,Math.ceil(r.goal/100*r.b)-r.a)}</b>`:''}</div></div>`};
+      <div class="kmbar"><i style="width:${Math.min(pct||0,100)}%"></i>${fc!=null&&fc>pct?`<em class="kmfc" style="left:${Math.min(fc,100)}%"></em>`:''}<b class="kmtgt" style="left:${Math.min(r.goal,100)}%" title="เป้า ${r.goal}%"></b></div>
+      <div class="kms">${r.b?`${r.a}/${r.b} · `:'ยังไม่มีรายการ · '}เป้า ${r.goal}%${r.b&&!ok?` · <b class="kmneed">ขาดอีก ${Math.max(1,Math.ceil(r.goal/100*r.b)-r.a)}</b>`:''}</div>
+      ${pct!=null?`<div class="kmf"><span class="kmvar ${vr<0?'bad':'ok'}">${vr>0?'+':vr<0?'−':'±'}${Math.abs(vr)} จุด</span><span>คาดสิ้นเดือน ${Math.round(fc)}%</span></div>`:''}</div>`};
   const ctile=`<div class="km kmclick${comp.count?'':' kmok'}" title="กดเพื่อดูรายการ" data-act="kpi-pop" data-id="12" role="button" tabindex="0"><div class="kml"><span>KPI ${comp.k}</span> ข้อร้องเรียน</div>
     <div class="kmv">${comp.count}<small> เรื่อง</small>${comp.count?'':'<span class="kmck">✓</span>'}</div>
     <div class="kmbar kmdots">${[0,1,2,3,4].map(i=>`<i class="${i<comp.count?'on':''}"></i>`).join('')}</div>
@@ -3584,7 +3638,7 @@ const HUB=[
 ];
 function klGo(t){go('kpilog');setTimeout(()=>{const ty=fld(klForm,'type');ty.value=t;ty.dispatchEvent(new Event('change'));fld(klForm,'detail').focus()},80)}
 function openHub(){if(isGM())return toast(MSG_GM,true);
-  const b=(k,ico,t,main)=>`<button type="button" class="hubb${main?' main':''}" data-act="hub-go" data-id="${k}"><span>${ico}</span>${t}</button>`;
+  const b=(k,ico,t,main)=>`<button type="button" class="hubb${main?' main':''}" data-act="hub-go" data-id="${k}">${t}</button>`;
   const card=(no,t,d,kpi,btns)=>`<div class="hubx"><div class="hubx-h"><span class="hubx-no">${no}</span><div><b>${t}</b><div class="hub-d">${d}</div></div></div><div class="hubx-b">${btns}</div><div class="hub-k">${kpi}</div></div>`;
   openModal('เกิดอะไรขึ้น? เลือกเรื่องที่จะบันทึก',`<div class="hub2">
     ${card(1,'มีกิจกรรมเกิดขึ้น','บันทึกทุกครั้งที่ติดต่อลูกค้า ประสานงาน หรือส่งงาน — เรื่องที่จบในครั้งเดียวบันทึกตรงนี้ได้เลย','นับ KPI 1 · 2 · 3 · 5 · 6 · 7',
