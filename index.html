@@ -1257,6 +1257,69 @@ body.sidec .sideuser .su-b,body.sidec .sideuser .su-out{display:none}
 /* Follow-ups = รายการติดตามเต็มความกว้าง, Dashboard = ภาพรวมเดิม */
 body[data-tab="plan"] #tab-plan .cols{grid-template-columns:minmax(0,1fr)!important}
 body[data-tab="plan"] #tab-plan .cols>:nth-child(2){display:none}
+
+/* KPI list v2 2026-12-09 */
+.klist .krow{grid-template-columns:64px minmax(160px,1fr) minmax(110px,240px) 52px 72px 64px 104px;gap:14px;padding:9px 16px}
+.klist .krow.ksumrow{display:flex}
+.krow.khead{background:#fff;font-size:11.5px;font-weight:600;color:var(--mute);text-transform:uppercase;letter-spacing:.04em;padding-top:7px;padding-bottom:7px}
+.krow.khead span:nth-child(n+4){text-align:right}
+.klist .kpct2{font-size:14px;font-weight:600}.klist .kchip{white-space:nowrap}
+.klist .kact,.klist .ktgt{text-align:right;font-variant-numeric:tabular-nums;font-size:13px;color:var(--ink2);white-space:nowrap}
+.klist .ktgt{color:var(--mute)}
+.klist .kbar{height:6px;margin:0}
+@media(max-width:800px){.klist .krow{grid-template-columns:56px minmax(0,1fr) auto;row-gap:8px;column-gap:10px}.klist .krow.ksumrow{flex-wrap:wrap;gap:4px}.krow.khead{display:none!important}.klist .kbar,.klist .kdots{grid-column:1/3;order:5}.klist .krow .kst{order:6;font-size:11px}.klist .kact,.klist .ktgt{display:none}}
+
+/* monthly overview 2026-12-09 */
+body:not([data-tab="dashboard"]) #moCard{display:none}
+#moCard{margin-bottom:16px}
+#moCard .card-h{gap:8px;flex-wrap:wrap}
+.mogrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-top:1px solid var(--line2)}
+.mosec{padding:14px 18px;border-left:1px solid var(--line2);min-width:0}.mosec:first-child{border-left:0}
+.mosec-h{font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:var(--mute);margin-bottom:10px;display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+.mosec-h .small{text-transform:none;letter-spacing:0;font-weight:400}
+.mo-big{display:flex;align-items:baseline;gap:8px;margin-bottom:10px}.mo-big b{font-size:28px;color:var(--p9);line-height:1}.mo-big span{font-size:12.5px;color:var(--mute)}
+.mokpi>div{display:grid;grid-template-columns:52px minmax(0,1fr) 42px 44px;gap:6px;align-items:center;padding:4px 0;font-size:12.5px;border-top:1px solid var(--line2)}
+.mokpi .mk-n{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mokpi .mk-v{text-align:right;font-variant-numeric:tabular-nums}.mokpi .kst{justify-self:end;font-size:11px;padding:1px 6px}.mokpi .kchip{font-size:11px;padding:1px 6px;white-space:nowrap}
+.mo-tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.mo-tiles>div{background:var(--sub);border-radius:8px;padding:8px 10px;min-width:0}.mo-tiles b{display:block;font-size:20px;line-height:1.2}.mo-tiles span{font-size:12px;color:var(--mute)}
+.mo-tiles>div.red{background:var(--redbg)}.mo-tiles>div.red b{color:var(--red-ink)}.mo-tiles>div.ok{background:var(--p1)}.mo-tiles>div.ok b{color:var(--p9)}
+.mob{display:grid;grid-template-columns:minmax(0,110px) minmax(0,1fr) 28px;gap:8px;align-items:center;font-size:12.5px;margin:5px 0}
+.mob-l{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mob-t{height:8px;background:var(--p1);border-radius:4px;overflow:hidden}.mob-t i{display:block;height:100%;background:var(--p);border-radius:4px}.mob b{text-align:right;font-weight:600}
+@media(max-width:1280px){.mogrid{grid-template-columns:repeat(2,minmax(0,1fr))}.mosec:nth-child(3){border-left:0}.mosec:nth-child(n+3){border-top:1px solid var(--line2)}}
+@media(max-width:700px){.mogrid{grid-template-columns:minmax(0,1fr)}.mosec{border-left:0!important;border-top:1px solid var(--line2)}.mosec:first-child{border-top:0}}
+
+/* calendar 2026-12-09 */
+.cal-card{padding:0;overflow:hidden}
+.cal-h{gap:8px;flex-wrap:wrap;padding:14px 18px;border-bottom:1px solid var(--line2)}
+.cal-title{margin:0 4px;font-size:17px;min-width:0}
+.cal-h .btn.icon{font-size:18px;line-height:1}
+.cal-leg{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--mute)}.cal-leg span{display:inline-flex;align-items:center;gap:5px}
+.cdot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--mute);flex:none}
+.cal-over .cdot,.cdot.cal-over{background:var(--red)}.cal-today .cdot,.cdot.cal-today{background:var(--alert)}.cal-next .cdot,.cdot.cal-next{background:var(--p)}
+.cal-due .cdot,.cdot.cal-due{background:#7F77DD}.cal-log .cdot,.cdot.cal-log{background:#9FB5BA}.cal-done .cdot,.cdot.cal-done{background:#C9D3D6}
+.cal-body{display:grid;grid-template-columns:minmax(0,1fr) 300px}.cal-body.wk{grid-template-columns:minmax(0,1fr)}
+.calm-dow{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));font-size:12px;color:var(--mute);font-weight:600;border-bottom:1px solid var(--line2)}.calm-dow span{padding:8px 10px}
+.calm-g{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
+.calc{all:unset;box-sizing:border-box;display:flex;flex-direction:column;gap:3px;min-height:108px;padding:6px 6px 8px;border-right:1px solid var(--line2);border-bottom:1px solid var(--line2);cursor:pointer;min-width:0;overflow:hidden}
+.calc:nth-child(7n){border-right:0}.calc:hover{background:var(--sub)}.calc.out{background:#FAFBFC}.calc.out .calc-d{color:#B0B8BB}
+.calc.sel{box-shadow:inset 0 0 0 2px var(--p)}.calc:focus-visible{outline:2px solid var(--p);outline-offset:-2px}
+.calc-d{font-size:12.5px;font-weight:600;width:24px;height:24px;display:flex;align-items:center;justify-content:center;border-radius:50%}
+.calc.today .calc-d{background:var(--p);color:#fff}
+.calc-l{display:flex;flex-direction:column;gap:2px;min-width:0}
+.calc .cali{padding:1px 4px;border-radius:4px;font-size:11.5px;gap:5px}.calc .cali-t{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.calc-more,.calc-log{font-size:11px;color:var(--mute);padding-left:4px;display:flex;align-items:center;gap:5px}
+.calc-dots{display:none;gap:3px;flex-wrap:wrap;padding-left:2px}
+.cali{display:flex;align-items:center;gap:8px;min-width:0}.cali-b{flex:1;min-width:0}.cali-t{font-size:13px;min-width:0}.cali-s{font-size:12px;color:var(--mute);margin-top:1px}
+.cali.cal-over{background:var(--redbg)}.cali.cal-today{background:var(--amberbg)}.cali.cal-next{background:var(--p0,#F2F8F8)}.cali.cal-due{background:#EEEDFE}.cali.cal-done .cali-t{color:var(--mute);text-decoration:line-through}
+.cal-p{border-left:1px solid var(--line2);padding:12px 14px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.cal-ph{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:4px}
+.cal-p .cali,.calw .cali{padding:7px 8px;border-radius:8px;align-items:flex-start}.cal-p .cali .cdot,.calw .cali .cdot{margin-top:5px}
+.calw{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
+.calw-c{border-right:1px solid var(--line2);padding:8px;display:flex;flex-direction:column;gap:6px;min-height:320px;min-width:0}.calw-c:last-child{border-right:0}
+.calw-c.today{background:#F7FBFB}.calw-h{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid var(--line2);padding-bottom:6px}
+.calw .cali{display:grid;grid-template-columns:8px minmax(0,1fr);column-gap:8px}.calw .cali .btn{grid-column:2;justify-self:start;margin:6px 0 0}.calw .cali-t{font-size:12.5px;overflow-wrap:anywhere}.calw .cali-s{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+@media(max-width:1100px){.cal-body{grid-template-columns:minmax(0,1fr)}.cal-p{border-left:0;border-top:1px solid var(--line2)}.calw{grid-template-columns:minmax(0,1fr)}.calw-c{border-right:0;border-bottom:1px solid var(--line2);min-height:0}}
+@media(max-width:700px){.calc{min-height:58px;padding:4px}.calc-l{display:none}.calc-dots{display:flex}.calm-dow span{padding:6px 4px;text-align:center}.calc-d{margin:0 auto}.cal-leg{width:100%}}
 </style>
 </head>
 <body>
@@ -1284,6 +1347,7 @@ body[data-tab="plan"] #tab-plan .cols>:nth-child(2){display:none}
     <div class="navg">Workspace</div>
     <a href="#dashboard" data-tab="dashboard"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/></svg><span>Dashboard</span></a>
     <a href="#plan" data-tab="plan"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="16" rx="2"/><path d="M16 3v4M8 3v4M4 11h16M9.5 16l2 2 3.5-3.5"/></svg><span>Follow-ups</span><span id="planBadge"></span></a>
+    <a href="#calendar" data-tab="calendar"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="16" rx="2"/><path d="M16 3v4M8 3v4M4 11h16M8 15h.01M12 15h.01M16 15h.01M8 18h.01M12 18h.01"/></svg><span>Calendar</span></a>
     <a href="#jobs" data-tab="jobs"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M12 12v.01M3 13a20 20 0 0 0 18 0"/></svg><span>Tasks</span><span id="jobsBadge"></span></a>
     <a href="#history" data-tab="history"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8v4l2 2"/><path d="M3.05 11a9 9 0 1 1 .5 4M3 20v-5h5"/></svg><span>Activities</span></a>
     <div class="navg">Customer Management</div>
@@ -1308,6 +1372,7 @@ body[data-tab="plan"] #tab-plan .cols>:nth-child(2){display:none}
   <!-- แผนติดตาม -->
   <section id="tab-plan" class="tab">
     <div id="teamPrompt"></div>
+    <div class="card" id="moCard"></div>
     <div class="cols">
       <div class="card">
         <div class="card-h"><div class="hdt"><h2>Follow-up Plan</h2><div class="small muted" id="planSub"></div></div><span class="sp"></span><button class="btn sm primary" data-act="new-task">+ งานโทรติดตามจาก Sales</button></div>
@@ -1327,6 +1392,8 @@ body[data-tab="plan"] #tab-plan .cols>:nth-child(2){display:none}
       </div>
     </div>
   </section>
+
+  <section id="tab-calendar" class="tab hidden"><div class="card cal-card" id="calBox"></div></section>
 
   <!-- งาน -->
   <section id="tab-jobs" class="tab hidden">
@@ -1384,22 +1451,22 @@ body[data-tab="plan"] #tab-plan .cols>:nth-child(2){display:none}
       <div class="card-h"><h2 id="klTitle">Add KPI Record</h2><span class="sp"></span><span id="klEditTag" class="badge b-amber hidden">กำลังแก้ไขบันทึกเดิม</span></div>
       <form id="kpiLogForm" class="card-b klform" novalidate>
         <div class="klsecs"><div class="klsec">
-          <div class="klsec-h"><span class="klno">1</span>เลือกประเภทบันทึก <span id="klHint"></span></div>
+          <div class="klsec-h"><span class="klno">1</span>Record Type <span id="klHint"></span></div>
           <div class="klrow">
-            <label class="f kl-type">ประเภท <span class="req">*</span><select name="type"></select></label>
-            <label class="f kl-date">วันที่ <span class="req">*</span><input type="date" name="date"></label>
+            <label class="f kl-type">Type <span class="req">*</span><select name="type"></select></label>
+            <label class="f kl-date">Date <span class="req">*</span><input type="date" name="date"></label>
           </div>
         </div>
         <div class="klsec">
-          <div class="klsec-h"><span class="klno">2</span>รายละเอียด</div>
-          <label class="f">รายละเอียด <span class="req">*</span><input name="detail" placeholder="เช่น ส่งรายงานยอดขายประจำเดือน ต.ค. ให้ผู้จัดการ"></label>
+          <div class="klsec-h"><span class="klno">2</span>Details</div>
+          <label class="f">Details <span class="req">*</span><input name="detail" placeholder="เช่น ส่งรายงานยอดขายประจำเดือน ต.ค. ให้ผู้จัดการ"></label>
           <div class="klrow" style="margin-top:12px">
-            <label class="f">ผู้รับผิดชอบ (นับเป็น KPI ของใคร)<select name="by"></select></label>
-            <label class="f">ลูกค้า (ถ้ามี)<select name="customerId"></select></label>
+            <label class="f">Owner (KPI credited to)<select name="by"></select></label>
+            <label class="f">Customer (optional)<select name="customerId"></select></label>
           </div>
         </div>
         <div class="klsec" id="klResult">
-          <div class="klsec-h"><span class="klno">3</span>ผลลัพธ์ <span class="req" id="klResReq">*</span></div>
+          <div class="klsec-h"><span class="klno">3</span>Result <span class="req" id="klResReq">*</span></div>
           <div id="docFlags">
             <div class="klrg"><div class="klrl">ความถูกต้อง <span class="req">*</span></div><div class="klchecks">
               <label class="chk klchk"><input type="radio" name="correct" value="yes"> ถูกต้อง ไม่มีข้อผิดพลาด</label>
@@ -1413,7 +1480,7 @@ body[data-tab="plan"] #tab-plan .cols>:nth-child(2){display:none}
           <div id="svFlags" class="klchecks"><label class="chk klchk"><input type="checkbox" name="responded"> ลูกค้าตอบกลับแล้ว</label></div>
         </div></div>
         <div class="klfoot">
-          <details class="klabout"><summary>บันทึกนี้ใช้คำนวณ KPI ข้อไหน</summary>
+          <details class="klabout"><summary>Which KPI does this record count toward?</summary>
             <p>ใช้คำนวณ KPI ข้อ 1–2 (ข้อร้องเรียน / คำชม) · ข้อ 3 (เอกสาร) · ข้อ 7 (แบบสำรวจ) ส่วนข้อ 4, 5, 6, 8 ระบบคำนวณเองจากข้อมูลลูกค้า บันทึกการคุย และงาน (การสั่งซื้อซ้ำให้ติ๊กในบันทึกการคุย)</p>
           </details>
           <span style="flex:1"></span>
@@ -1438,16 +1505,16 @@ body[data-tab="plan"] #tab-plan .cols>:nth-child(2){display:none}
   <!-- ประเมิน KPI -->
   <section id="tab-kpi" class="tab hidden">
     <fieldset class="evalbox">
-      <legend>ข้อมูลการประเมิน</legend>
+      <legend>Evaluation Details</legend>
       <div class="grid">
-        <label class="f">ผู้ถูกประเมิน<select id="kpiPerson"></select></label>
-        <label class="f">รหัสพนักงาน<input id="kEmpId" readonly></label>
-        <label class="f">ชื่อ-สกุล<input id="kEmpName" readonly></label>
-        <label class="f">ตำแหน่ง<input id="kEmpPos" readonly></label>
-        <label class="f">แผนก<input id="kEmpSec" readonly></label>
-        <label class="f">อายุงาน (ปี)<input id="kEmpYears" readonly></label>
-        <label class="f">รอบประเมิน เริ่ม<input type="date" data-set="evalStart"></label>
-        <label class="f">รอบประเมิน สิ้นสุด<input type="date" data-set="evalEnd"></label>
+        <label class="f">Employee<select id="kpiPerson"></select></label>
+        <label class="f">Employee ID<input id="kEmpId" readonly></label>
+        <label class="f">Full Name<input id="kEmpName" readonly></label>
+        <label class="f">Position<input id="kEmpPos" readonly></label>
+        <label class="f">Department<input id="kEmpSec" readonly></label>
+        <label class="f">Years of Service<input id="kEmpYears" readonly></label>
+        <label class="f">Period Start<input type="date" data-set="evalStart"></label>
+        <label class="f">Period End<input type="date" data-set="evalEnd"></label>
       </div>
       <p class="hint">แก้ไขรหัสพนักงาน ชื่อ ตำแหน่ง แผนก และอายุงานได้ที่ <a href="#" data-act="edit-team">ทีม Sale Coordinator</a></p>
     </fieldset>
@@ -1685,26 +1752,26 @@ body[data-tab="plan"] #tab-plan .cols>:nth-child(2){display:none}
   <!-- ส่งออก -->
   <section id="tab-export" class="tab hidden">
     <div class="card exp-card">
-      <div class="card-h"><h2>ประวัติการคุยกับลูกค้า</h2><span class="sp"></span><span class="muted small">Excel · PDF · CSV</span></div>
+      <div class="card-h"><h2>Activity History Report</h2><span class="sp"></span><span class="muted small">Excel · PDF · CSV</span></div>
       <div class="card-b klform">
         <div class="klsec">
-          <div class="klsec-h"><span class="klno">1</span>ช่วงเวลาและผู้เกี่ยวข้อง</div>
+          <div class="klsec-h"><span class="klno">1</span>Period &amp; People</div>
           <div class="exgrid">
-            <label class="f">ตั้งแต่วันที่<input type="date" id="exFrom"></label>
-            <label class="f">ถึงวันที่<input type="date" id="exTo"></label>
+            <label class="f">From<input type="date" id="exFrom"></label>
+            <label class="f">To<input type="date" id="exTo"></label>
             <label class="f">Sales<select id="exSales"></select></label>
-            <label class="f">ผู้บันทึก<select id="exBy"></select></label>
+            <label class="f">Recorded by<select id="exBy"></select></label>
           </div>
         </div>
         <div class="klsec">
-          <div class="klsec-h"><span class="klno">2</span>เลือกลูกค้า<span class="sp"></span><div class="seg" id="exModeSeg"><button data-act="ex-mode" data-id="all">ทั้งหมด</button><button data-act="ex-mode" data-id="pick">เลือกเฉพาะราย</button></div></div>
+          <div class="klsec-h"><span class="klno">2</span>Customers<span class="sp"></span><div class="seg" id="exModeSeg"><button data-act="ex-mode" data-id="all">All</button><button data-act="ex-mode" data-id="pick">Select</button></div></div>
           <div class="expick">
             <div class="ph" id="exPickTools"><input type="search" id="exSearch" placeholder="ค้นหาลูกค้า…" style="flex:1;min-width:180px;min-height:34px"><button class="btn sm" data-act="ex-pick-all">เลือกทั้งหมดที่แสดง</button><button class="btn sm" data-act="ex-pick-none">ล้าง</button></div>
             <div class="exlist" id="exList"></div>
           </div>
         </div>
         <div class="klsec">
-          <div class="klsec-h"><span class="klno">3</span>รูปแบบไฟล์</div>
+          <div class="klsec-h"><span class="klno">3</span>File Format</div>
           <div class="klchecks">
             <label class="chk klchk"><input type="checkbox" id="exOnlyActive" checked> เฉพาะลูกค้าที่มีการคุยในช่วงนี้</label>
             <label class="chk klchk"><input type="checkbox" id="exBySales" checked> แยกตาม Sales</label>
@@ -1726,7 +1793,7 @@ body[data-tab="plan"] #tab-plan .cols>:nth-child(2){display:none}
         <div class="card-h"><h2>KPI Evaluation Form</h2><span class="sp"></span><span class="muted small">Excel</span></div>
         <div class="card-b">
           <p class="exdesc">ใบประเมิน KPI ตามแบบฟอร์ม FR-HR-064 (รอบประเมินปัจจุบัน) พร้อมชีท "หลักฐาน KPI 1–8" แสดงรายการที่ใช้คิดคะแนนแต่ละข้อ — ใช้เป็นแบบรายงานประกอบการประเมิน</p>
-          <label class="f">ผู้ถูกประเมิน<select id="exKpiWho"></select></label>
+          <label class="f">Employee<select id="exKpiWho"></select></label>
           <div class="exact"><button class="btn primary" data-act="ex-kpi">ดาวน์โหลด Excel</button></div>
         </div>
       </div>
@@ -1891,7 +1958,7 @@ function openLabelsForm(){
   const L=(S.settings&&S.settings.labels)||{};
   const trT=k=>`<tr><td class="nw"><b>${esc(TYPE_DEF[k][0])}</b>${k==='ใหม่'?'<div class="small muted">นับ KPI ข้อ 6</div>':k==='เก่า'?'<div class="small muted">นับ KPI ข้อ 5</div>':'<div class="small muted">ไม่นับ KPI</div>'}</td><td><input data-lk="t:${esc(k)}" value="${esc(L['t:'+k]||'')}" placeholder="${esc(TYPE_DEF[k][0])}"></td><td><input data-lk="ts:${esc(k)}" value="${esc(L['ts:'+k]||'')}" placeholder="${esc(TYPE_DEF[k][1])}" style="max-width:140px"></td></tr>`;
   const trS=st=>`<tr><td class="nw"><b>${esc(st)}</b></td><td colspan="2"><input data-lk="s:${esc(st)}" value="${esc(L['s:'+st]||'')}" placeholder="${esc(st)}"></td></tr>`;
-  openModal('ชื่อเรียกบนหน้าจอ',`<form id="lblForm" novalidate>
+  openModal('Screen Labels',`<form id="lblForm" novalidate>
     <p class="hint" style="margin:0 0 12px">พิมพ์ชื่อที่ต้องการให้แสดงแทนคำเดิม เช่น ลูกค้าใหม่ → <b>New customer</b> · เว้นว่าง = ใช้คำเดิม · มีผลทันทีกับทุกคนในทีม รวมถึงไฟล์ Excel ที่ส่งออก · การนับ KPI และข้อมูลเดิมไม่เปลี่ยน</p>
     <div class="small" style="font-weight:600;margin-bottom:6px">ประเภทลูกค้า</div>
     <div class="tbl"><table class="lbltbl"><thead><tr><th>คำเดิม</th><th>ชื่อเต็ม</th><th>ชื่อสั้น (ในป้าย)</th></tr></thead><tbody>${TYPE_KEYS.map(trT).join('')}</tbody></table></div>
@@ -2142,7 +2209,7 @@ function findDupes(c,exceptId){
 const STAT_ICON={'over': '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>', 'today': '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>', 'week': '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>', 'jobs': '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>', 'customers': '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>', 'uc': '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>'};
 let rq=0;
 function scheduleRender(){if(rq)return;rq=requestAnimationFrame(()=>{rq=0;renderAll()})}
-const TABS=['dashboard','plan','jobs','history','customers','directory','kpilog','overview','kpi','team','export','help'];
+const TABS=['dashboard','plan','calendar','jobs','history','customers','directory','kpilog','overview','kpi','team','export','help'];
 const curTab=()=>{const h=location.hash.replace('#','');return TABS.includes(h)?h:'dashboard'};
 function route(){const dm=location.hash.match(/^#customer=([^&]+)/);if(dm){UI.pendingCust=decodeURIComponent(dm[1]);history.replaceState(null,'',location.pathname+location.search+'#customers')}const t=curTab();$$('.tabs a').forEach(a=>a.classList.toggle('on',a.dataset.tab===t));const sec=t==='dashboard'?'plan':t;$$('.tab').forEach(s=>s.classList.toggle('hidden',s.id!=='tab-'+sec));renderAll()}
 window.addEventListener('hashchange',route);
@@ -2151,7 +2218,7 @@ function renderAll(){applyPerms();if(UI.kpiPop&&$('#kpiPop')&&!$('#modal').class
   applyLabels();
   if(!ls.get('ccrm_view')&&!UI.view&&ME()&&!isLead(member(ME())))UI.view=ME();
   renderViewSel();renderStats();document.body.dataset.tab=curTab();
-  ({dashboard:renderPlan,plan:renderPlan,jobs:renderJobs,customers:renderCustomers,kpilog:renderKpiLog,directory:renderDirectory,history:renderHistory,kpi:renderKPI,overview:renderOverview,team:renderTeamTab,export:renderExport,help:()=>{}})[curTab()]();applyVT();
+  ({dashboard:renderPlan,plan:renderPlan,calendar:renderCalendar,jobs:renderJobs,customers:renderCustomers,kpilog:renderKpiLog,directory:renderDirectory,history:renderHistory,kpi:renderKPI,overview:renderOverview,team:renderTeamTab,export:renderExport,help:()=>{}})[curTab()]();applyVT();
   if(UI.pendingCust&&S.customers[UI.pendingCust]){const pc=UI.pendingCust;UI.pendingCust=null;setTimeout(()=>openDrawer(pc),0)}
   if(UI.drawer)renderDrawer();
 }
@@ -2188,7 +2255,7 @@ function openSalesInfo(id){const x=salesDir().find(v=>v.id===id);if(!x)return;
   const custs=Object.entries(S.customers).filter(([cid,c])=>salesInfo(salesOf(c,cid))===x).length;
   const jobsN=Object.values(S.jobs).filter(j=>salesInfo(j.assigner)===x).length;
   const row=(k,v)=>`<tr><th>${k}</th><td>${v||'<span class="muted">–</span>'}</td></tr>`;
-  openModal('ข้อมูล Sales',`<div class="sinfo"><span class="av sav lg">${esc(ini(x.nick||x.name))}</span><div><div style="font-size:17px;font-weight:700">${esc(x.name)}${x.nick?` <span class="muted" style="font-weight:400">(${esc(x.nick)})</span>`:''}</div><div class="muted small">${esc([x.position,x.section].filter(Boolean).join(' · ')||'Sales')}</div></div></div>
+  openModal('Sales Info',`<div class="sinfo"><span class="av sav lg">${esc(ini(x.nick||x.name))}</span><div><div style="font-size:17px;font-weight:700">${esc(x.name)}${x.nick?` <span class="muted" style="font-weight:400">(${esc(x.nick)})</span>`:''}</div><div class="muted small">${esc([x.position,x.section].filter(Boolean).join(' · ')||'Sales')}</div></div></div>
     <table class="kv sinfo-t">${row('เบอร์โทร',x.phone?`<a href="tel:${esc(x.phone.replace(/[^0-9+]/g,''))}">${esc(x.phone)}</a>`:'')}${row('อีเมล',x.email?`<a href="mailto:${esc(x.email)}">${esc(x.email)}</a>`:'')}${row('LINE ID',esc(x.line))}${row('หมายเหตุ',esc(x.note))}${row('ลูกค้าที่ดูแล',custs+' ราย')}${row('งานที่มอบหมาย',jobsN+' งาน')}</table>
     <div class="actions" style="margin-top:14px"><span style="flex:1"></span><button type="button" class="btn admonly" data-act="edit-sales">แก้ไขรายชื่อ Sales</button><button type="button" class="btn primary" data-act="close-modal">ปิด</button></div>`)}
 /* ===== view toggle (list / card) ===== */
@@ -2208,13 +2275,13 @@ const lastAssigner=()=>{try{return localStorage.getItem('ccrm_lastAssigner')||''
 function openTaskForm(pre={}){
   const names=[...new Set([...salesNames(),...list('jobs').map(j=>j.assigner).filter(Boolean)])];
   const t=todayISO(),tm=activeTeam();
-  openModal('งานโทรติดตามจาก Sales',`<form id="taskForm" class="klform" novalidate>
-    <div class="klsec"><div class="klsec-h"><span class="klno">1</span>ใครมอบหมาย</div><div class="grid">
+  openModal('Follow-up from Sales',`<form id="taskForm" class="klform" novalidate>
+    <div class="klsec"><div class="klsec-h"><span class="klno">1</span>Assigned By</div><div class="grid">
       <label class="f">ผู้มอบหมาย <span class="req">*</span><input name="assigner" list="dlTA" value="${esc(pre.assigner||lastAssigner())}" placeholder="เช่น สุระชัย"></label>
       ${tm.length?`<label class="f">ผู้รับผิดชอบ<select name="by">${byOpts(defBy(),false)}</select></label>`:''}
       <label class="f">วันที่ได้รับมอบหมาย<input type="date" name="assignedDate" value="${t}" max="${t}"></label>
     </div>${datalist('dlTA',names)}</div>
-    <div class="klsec"><div class="klsec-h"><span class="klno">2</span>โทรหาลูกค้าคนไหน<span class="sp"></span><div class="seg" id="tkMode"><button type="button" class="on" data-m="old">ลูกค้าในระบบ</button><button type="button" data-m="new">ลูกค้าใหม่</button></div></div>
+    <div class="klsec"><div class="klsec-h"><span class="klno">2</span>Customer to Call<span class="sp"></span><div class="seg" id="tkMode"><button type="button" class="on" data-m="old">ลูกค้าในระบบ</button><button type="button" data-m="new">ลูกค้าใหม่</button></div></div>
       <div id="tkOld"><label class="f">ลูกค้า <span class="req">*</span><select name="customerId"><option value="">— เลือกลูกค้า —</option>${custOpts(pre.customerId||'')}</select></label></div>
       <div id="tkNew" class="hidden"><div class="grid">
         <label class="f">ชื่อลูกค้า <span class="req">*</span><input name="name" placeholder="ชื่อ-สกุล"></label>
@@ -2224,7 +2291,7 @@ function openTaskForm(pre={}){
         <div class="f"><span>ประเภทลูกค้า <span class="req">*</span></span>${typeRadios('',false)}</div>
       </div></div>
     </div>
-    <div class="klsec"><div class="klsec-h"><span class="klno">3</span>ติดตามเรื่องอะไร</div>
+    <div class="klsec"><div class="klsec-h"><span class="klno">3</span>Follow-up Topic</div>
       <div class="chips" id="tkTopics">${TASK_TOPICS.map(x=>`<button type="button" class="chipb">${esc(x)}</button>`).join('')}</div>
       <label class="f" style="margin-top:10px">เรื่องที่ต้องติดตาม <span class="req">*</span><input name="topic" placeholder="กดเลือกด้านบน หรือพิมพ์เอง"></label>
       <label class="f" style="margin-top:10px">สิ่งที่ Sales อยากรู้ / รายละเอียด<textarea name="detail" rows="2" placeholder="เช่น ถามว่าลูกค้าอนุมัติงบหรือยัง และสะดวกนัดคุยวันไหน"></textarea></label>
@@ -2235,7 +2302,7 @@ function openTaskForm(pre={}){
         <label class="f">ประเภทนัดหมาย<select name="apptType"><option value="">— ไม่ระบุ —</option>${opts(APPT_TYPES,'')}</select></label>
       </div>${datalist('dlTPJ',list('jobs').map(x=>x.project))}${datalist('dlTOW',list('jobs').map(x=>x.owner))}${datalist('dlTMC',list('jobs').map(x=>x.mainContractor))}</details>
     </div>
-    <div class="klsec"><div class="klsec-h"><span class="klno">4</span>จะโทรเมื่อไร</div>
+    <div class="klsec"><div class="klsec-h"><span class="klno">4</span>Call Date</div>
       <div class="quick">${[['วันนี้',0],['พรุ่งนี้',1],['อีก 3 วัน',3],['สัปดาห์หน้า',7]].map(([l,n])=>`<button type="button" class="btn xs" data-d="${n}">${l}</button>`).join('')}</div>
       <div class="grid"><label class="f">วันที่โทร <span class="req">*</span><input type="date" name="fuDate" value="${t}"></label><label class="f">เวลา<input type="time" name="fuTime"></label></div>
     </div>
@@ -2304,14 +2371,14 @@ function renderTeamTab(){
   const tm=coordTeam(),me=ME();
   $('#leadTip').innerHTML=itip('ผู้บริหารเข้าสู่ระบบได้และดูข้อมูลของทั้งทีมได้ทุกหน้า แต่แก้ไขหรือบันทึกข้อมูลไม่ได้ ไม่ถูกนับเป็น Sale Coordinator ไม่มี KPI และไม่อยู่ในรายชื่อผู้ประสานงาน / ผู้ดูแลลูกค้า · ใส่อีเมลที่ใช้ล็อกอินในข้อมูลสมาชิก ระบบจะผูกบัญชีให้อัตโนมัติ');
   const L=leadTeam();
-  $('#leadList').innerHTML=L.length?`<div class="tbl" style="border:1px solid var(--line);border-radius:10px"><table><thead><tr><th>ชื่อ</th><th>ตำแหน่ง / แผนก</th><th>เบอร์โทร</th><th>อีเมล</th><th>บัญชีเข้าระบบ</th><th></th></tr></thead><tbody>${L.map(m=>`<tr class="${m.active===false?'muted':''}"><td>${mChip(m.id)}<div class="small muted">${esc(m.name)}${m.empId?' · '+esc(m.empId):''}</div></td><td class="small">${esc(m.position||'GM')}${m.section?'<div class="muted">'+esc(m.section)+'</div>':''}</td><td class="small">${m.phone?`<a href="tel:${esc(m.phone.replace(/[^0-9+]/g,''))}">${esc(m.phone)}</a>`:'–'}</td><td class="small">${m.email?`<a href="mailto:${esc(m.email)}">${esc(m.email)}</a>`:'–'}</td><td>${m.userId||m.email?`<span class="badge b-green">${m.userId?'ผูกบัญชีแล้ว':'ผูกด้วยอีเมล'}</span>${m.id===me?' <span class="badge">ฉัน</span>':''}`:'<span class="badge b-amber">ยังไม่ใส่อีเมล</span>'}</td><td class="num"><button class="btn xs admonly" data-act="edit-member" data-id="${esc(m.id)}">แก้ไข</button></td></tr>`).join('')}</tbody></table></div>`
+  $('#leadList').innerHTML=L.length?`<div class="tbl" style="border:1px solid var(--line);border-radius:10px"><table><thead><tr><th>Name</th><th>Position / Dept.</th><th>Phone</th><th>Email</th><th>Login Account</th><th></th></tr></thead><tbody>${L.map(m=>`<tr class="${m.active===false?'muted':''}"><td>${mChip(m.id)}<div class="small muted">${esc(m.name)}${m.empId?' · '+esc(m.empId):''}</div></td><td class="small">${esc(m.position||'GM')}${m.section?'<div class="muted">'+esc(m.section)+'</div>':''}</td><td class="small">${m.phone?`<a href="tel:${esc(m.phone.replace(/[^0-9+]/g,''))}">${esc(m.phone)}</a>`:'–'}</td><td class="small">${m.email?`<a href="mailto:${esc(m.email)}">${esc(m.email)}</a>`:'–'}</td><td>${m.userId||m.email?`<span class="badge b-green">${m.userId?'ผูกบัญชีแล้ว':'ผูกด้วยอีเมล'}</span>${m.id===me?' <span class="badge">ฉัน</span>':''}`:'<span class="badge b-amber">ยังไม่ใส่อีเมล</span>'}</td><td class="num"><button class="btn xs admonly" data-act="edit-member" data-id="${esc(m.id)}">แก้ไข</button></td></tr>`).join('')}</tbody></table></div>`
     :`<p class="muted small" style="margin:0">ยังไม่มีผู้บริหารในระบบ · เพิ่มเพื่อให้ GM เข้าสู่ระบบมาดูภาพรวมได้ (ดูอย่างเดียว) โดยไม่ถูกนับเป็น Sale Coordinator</p>`;
   const dash='<span class="muted">–</span>';
   const tel=v=>v?`<a href="tel:${esc(v.replace(/[^0-9+]/g,''))}">${esc(v)}</a>`:dash;
   const mail=v=>v?`<a href="mailto:${esc(v)}">${esc(v)}</a>`:dash;
   $('#tmCount').textContent=tm.length?`ใช้งาน ${tm.filter(m=>m.active!==false).length} คน`:'';
   if(tm.length&&vtOf('team')==='list'){
-    $('#tmCards').innerHTML=`<div class="tbl" style="grid-column:1/-1;border:1px solid var(--line);border-radius:10px"><table><thead><tr><th>ชื่อ</th><th>ตำแหน่ง / แผนก</th><th>เบอร์โทร</th><th>อีเมล</th><th class="num">ลูกค้า</th><th class="num">งานเปิด</th><th class="num">KPI</th><th></th></tr></thead><tbody>${tm.map(m=>`<tr class="${m.active===false?'muted':''}"><td>${mChip(m.id)||esc(m.name)}<div class="small muted">${esc(m.name)}${m.empId?' · '+esc(m.empId):''}${m.active===false?' · เลิกใช้งาน':''}</div></td><td class="small">${esc(m.position||'Sale Coordinator')}${m.section?'<div class="muted">'+esc(m.section)+'</div>':''}</td><td class="small">${tel(m.phone)}</td><td class="small">${mail(m.email)}</td><td class="num">${ownSet(m.id).size}</td><td class="num">${Object.values(S.jobs).filter(j=>!CLOSED.has(j.status)&&jobMine(j,m.id)).length}</td><td class="num"><b>${kTotal(computeKPIs(m.id)).toFixed(2)}</b></td><td style="white-space:nowrap"><button class="btn xs admonly" data-act="edit-member" data-id="${esc(m.id)}">แก้ไข</button> <button class="btn xs" data-act="view-as" data-id="${esc(m.id)}">ดูงาน</button></td></tr>`).join('')}</tbody></table></div>`;return}
+    $('#tmCards').innerHTML=`<div class="tbl" style="grid-column:1/-1;border:1px solid var(--line);border-radius:10px"><table><thead><tr><th>Name</th><th>Position / Dept.</th><th>Phone</th><th>Email</th><th class="num">Customers</th><th class="num">Open Tasks</th><th class="num">KPI</th><th></th></tr></thead><tbody>${tm.map(m=>`<tr class="${m.active===false?'muted':''}"><td>${mChip(m.id)||esc(m.name)}<div class="small muted">${esc(m.name)}${m.empId?' · '+esc(m.empId):''}${m.active===false?' · เลิกใช้งาน':''}</div></td><td class="small">${esc(m.position||'Sale Coordinator')}${m.section?'<div class="muted">'+esc(m.section)+'</div>':''}</td><td class="small">${tel(m.phone)}</td><td class="small">${mail(m.email)}</td><td class="num">${ownSet(m.id).size}</td><td class="num">${Object.values(S.jobs).filter(j=>!CLOSED.has(j.status)&&jobMine(j,m.id)).length}</td><td class="num"><b>${kTotal(computeKPIs(m.id)).toFixed(2)}</b></td><td style="white-space:nowrap"><button class="btn xs admonly" data-act="edit-member" data-id="${esc(m.id)}">แก้ไข</button> <button class="btn xs" data-act="view-as" data-id="${esc(m.id)}">ดูงาน</button></td></tr>`).join('')}</tbody></table></div>`;return}
   $('#tmCards').innerHTML=tm.length?tm.map(m=>{const own=ownSet(m.id),open=Object.values(S.jobs).filter(j=>!CLOSED.has(j.status)&&jobMine(j,m.id)).length,y=mYears(m);
     return `<div class="pcard${m.active===false?' off':''}"><div class="pc-h"><span class="av lg2" style="background:${mColor(m.id)}">${esc(ini(m.nick||m.name))}</span><div style="min-width:0;flex:1"><div class="pc-n">${esc(m.name)}${m.nick?` <span class="muted">(${esc(m.nick)})</span>`:''}</div><div class="small muted">${esc(m.position||'Sale Coordinator')}${m.section?' · '+esc(m.section):''}</div></div>${m.id===me?'<span class="badge b-green">ฉัน</span>':''}${m.active===false?'<span class="badge">เลิกใช้งาน</span>':''}<button class="btn xs admonly" data-act="edit-member" data-id="${esc(m.id)}">แก้ไข</button></div>
       <dl class="pc-kv"><dt>รหัสพนักงาน</dt><dd>${esc(m.empId)||dash}</dd><dt>วันเริ่มงาน</dt><dd>${m.startDate?fmtD(m.startDate):dash}${y!==''?` <span class="muted">(${esc(y)} ปี)</span>`:''}</dd><dt>เบอร์โทร</dt><dd>${tel(m.phone)}</dd><dt>อีเมล</dt><dd>${mail(m.email)}</dd>${m.duty?`<dt>หน้าที่</dt><dd>${esc(m.duty)}</dd>`:''}${m.note?`<dt>หมายเหตุ</dt><dd>${esc(m.note)}</dd>`:''}</dl>
@@ -2333,8 +2400,8 @@ function openMemberForm(id,pre={}){
   const used=id=>Object.values(S.jobs).some(j=>jobCoords(j).includes(id))||Object.values(S.logs).some(l=>l.by===id)||Object.values(S.customers).some(x=>custOwners(x).includes(id))||Object.values(S.kpilogs).some(k=>k.by===id)||Object.values(S.followups).some(f=>f.by===id);
   const v=k=>esc(m[k]||'');
   openModal(isNew?(m.role==='lead'?'เพิ่มผู้บริหาร (GM)':'เพิ่ม Sale Coordinator'):'แก้ไขข้อมูลสมาชิก',`<form id="memberForm" class="klform" novalidate>
-    <div class="klsec"><div class="klsec-h"><span class="klno">0</span>บทบาทในระบบ</div><div class="radio-row"><label class="radio-card"><input type="radio" name="role" value="" ${m.role!=='lead'?'checked':''}> Sale Coordinator <span class="muted small">· มี KPI</span></label><label class="radio-card"><input type="radio" name="role" value="lead" ${m.role==='lead'?'checked':''}> ผู้บริหาร · GM <span class="muted small">· View only ไม่มี KPI</span></label></div><div class="small" id="roleWarn" style="margin-top:6px;color:#9a6700"></div></div>
-    <div class="klsec"><div class="klsec-h"><span class="klno">1</span>ข้อมูลพนักงาน</div><div class="grid">
+    <div class="klsec"><div class="klsec-h"><span class="klno">0</span>System Role</div><div class="radio-row"><label class="radio-card"><input type="radio" name="role" value="" ${m.role!=='lead'?'checked':''}> Sale Coordinator <span class="muted small">· มี KPI</span></label><label class="radio-card"><input type="radio" name="role" value="lead" ${m.role==='lead'?'checked':''}> ผู้บริหาร · GM <span class="muted small">· View only ไม่มี KPI</span></label></div><div class="small" id="roleWarn" style="margin-top:6px;color:#9a6700"></div></div>
+    <div class="klsec"><div class="klsec-h"><span class="klno">1</span>Employee Info</div><div class="grid">
       <label class="f full">ชื่อ-สกุล <span class="req">*</span><input name="name" value="${v('name')}" placeholder="เช่น สุดารัตน์ ใจดี"></label>
       <label class="f">ชื่อเล่น<input name="nick" value="${v('nick')}"></label>
       <label class="f">รหัสพนักงาน<input name="empId" value="${v('empId')}" placeholder="EM…"></label>
@@ -2343,12 +2410,12 @@ function openMemberForm(id,pre={}){
       <label class="f">วันเริ่มงาน<input name="startDate" type="date" value="${v('startDate')}"></label>
       <label class="f">อายุงาน (ปี)<input name="years" type="number" step="0.5" min="0" value="${m.startDate?'':v('years')}" placeholder="${m.startDate?esc(mYears(m)):'คำนวณให้เมื่อใส่วันเริ่มงาน'}" ${m.startDate?'disabled':''}></label>
     </div></div>
-    <div class="klsec"><div class="klsec-h"><span class="klno">2</span>ข้อมูลติดต่อ</div><div class="grid">
+    <div class="klsec"><div class="klsec-h"><span class="klno">2</span>Contact Info</div><div class="grid">
       <label class="f">เบอร์โทร<input name="phone" type="tel" value="${v('phone')}" placeholder="08x-xxx-xxxx"></label>
       <label class="f">อีเมล (ที่ใช้ล็อกอิน) ${itip('ใส่อีเมลเดียวกับที่ใช้เข้าสู่ระบบ ระบบจะผูกบัญชีกับชื่อนี้ให้อัตโนมัติ')}<input name="email" type="email" value="${v('email')}" placeholder="name@elmotech.co.th"></label>
       <label class="f">LINE ID<input name="line" value="${v('line')}"></label>
     </div></div>
-    <div class="klsec"><div class="klsec-h"><span class="klno">3</span>ประวัติเพิ่มเติม</div>
+    <div class="klsec"><div class="klsec-h"><span class="klno">3</span>Additional Info</div>
       <label class="f">หน้าที่ / ความรับผิดชอบ<textarea name="duty" rows="2" placeholder="เช่น ดูแลลูกค้ากลุ่มโรงงาน ภาคตะวันออก ประสานงานทีม Sales 2 คน">${v('duty')}</textarea></label>
       <label class="f" style="margin-top:12px">หมายเหตุ<textarea name="note" rows="2" placeholder="เช่น ความเชี่ยวชาญ การอบรม ประวัติการทำงาน">${v('note')}</textarea></label>
       <div class="klchecks" style="margin-top:12px">
@@ -2384,7 +2451,7 @@ function renderSide(){return;
    :`<p class="small muted" style="margin:6px 0 10px">เพิ่มรายชื่อ Sale Coordinator เพื่อแบ่งงานและประเมิน KPI รายคน</p><button class="btn sm primary admonly" data-act="edit-team" style="width:100%">เพิ่มทีม</button>`)+
    `<a class="sc-link" href="#team">ดูทีมขายและรายชื่อ Sales →</a>`;
 }
-const PAGE={dashboard:['Dashboard','ภาพรวมงานวันนี้ งานที่ต้องติดตาม ลูกค้าที่ยังไม่ได้ติดต่อ และการคุยล่าสุด'],plan:['Follow-ups','สิ่งที่ต้องทำวันนี้ เรียงจากด่วนที่สุด'],jobs:['Tasks','งานลูกค้าและงานภายในทั้งหมด พร้อมสถานะ'],customers:['Contacts','ผู้ติดต่อ การคุยล่าสุด และนัดครั้งถัดไป'],history:['Activities','กิจกรรมย้อนหลังเรียงตามเวลา'],directory:['Companies','บริษัทและผู้ติดต่อ จัดกลุ่มตามบริษัท'],kpilog:['KPI Tracking','เอกสาร ข้อร้องเรียน คำชม และแบบสำรวจ'],overview:['KPI Overview','ผลงาน KPI และสถานะงานของทีม'],kpi:['KPI Review','ใบประเมินตามแบบฟอร์ม HR พร้อมส่งออก Excel'],team:['Team Management','สมาชิกและสิทธิ์การใช้งาน'],export:['Reports & Export','รายงาน แบบประเมิน และสำรองข้อมูล'],help:['Help Center','วิธีใช้งานระบบทีละขั้น']};
+const PAGE={dashboard:['Dashboard','ภาพรวมงานวันนี้ งานที่ต้องติดตาม ลูกค้าที่ยังไม่ได้ติดต่อ และการคุยล่าสุด'],plan:['Follow-ups','สิ่งที่ต้องทำวันนี้ เรียงจากด่วนที่สุด'],calendar:['Calendar','นัดติดตาม กำหนดเสร็จงาน และการคุยกับลูกค้า ในมุมมองปฏิทิน'],jobs:['Tasks','งานลูกค้าและงานภายในทั้งหมด พร้อมสถานะ'],customers:['Contacts','ผู้ติดต่อ การคุยล่าสุด และนัดครั้งถัดไป'],history:['Activities','กิจกรรมย้อนหลังเรียงตามเวลา'],directory:['Companies','บริษัทและผู้ติดต่อ จัดกลุ่มตามบริษัท'],kpilog:['KPI Tracking','เอกสาร ข้อร้องเรียน คำชม และแบบสำรวจ'],overview:['KPI Overview','ผลงาน KPI และสถานะงานของทีม'],kpi:['KPI Review','ใบประเมินตามแบบฟอร์ม HR พร้อมส่งออก Excel'],team:['Team Management','สมาชิกและสิทธิ์การใช้งาน'],export:['Reports & Export','รายงาน แบบประเมิน และสำรองข้อมูล'],help:['Help Center','วิธีใช้งานระบบทีละขั้น']};
 function renderMeChip(){const box=$('#authBox');if(!box)return;let c=$('#meChip');if(!c){c=document.createElement('span');c.id='meChip';box.parentNode.insertBefore(c,box)}
   const me=member(ME());c.innerHTML=me?`<span class="hav xs" style="background:${mColor(me.id)}">${esc(ini(me.nick||me.name))}</span><span class="mename">${esc(me.nick?'คุณ'+me.nick:me.name)}</span>`:'';c.title=me?[me.name,me.position||'Sale Coordinator'].filter(Boolean).join(' · '):'';c.classList.toggle('hidden',!me)}
 /* Accordion บนการ์ดหน้า "ส่งออกข้อมูล": กดหัวการ์ดเพื่อย่อ/ขยาย */
@@ -2949,11 +3016,11 @@ function renderKPI(){
       <span class="num kacc-w">${r.weighted==null?'–':r.weighted.toFixed(2)}</span>
       <span class="acc-ch" aria-hidden="true"></span></summary>
     <div class="acc-b">${r.task?`<div class="kacc-f"><span>งานมาตรฐานประจำตำแหน่ง</span>${esc(r.task)}</div>`:''}
-      <div class="kacc-f"><span>ตัวชี้วัด (KPI)</span><b>${esc(r.name)}</b></div>
-      <div class="kacc-g"><div class="kacc-f"><span>มิติ</span>${esc(r.kind)}</div><div class="kacc-f"><span>เป้าหมาย</span>${esc(r.goal)}</div><div class="kacc-f"><span>แหล่งข้อมูล</span>${esc(r.src)}</div></div>
+      <div class="kacc-f"><span>Indicator</span><b>${esc(r.name)}</b></div>
+      <div class="kacc-g"><div class="kacc-f"><span>Dimension</span>${esc(r.kind)}</div><div class="kacc-f"><span>Target</span>${esc(r.goal)}</div><div class="kacc-f"><span>Data Source</span>${esc(r.src)}</div></div>
       <div class="kacc-crit">${r.crit.map((x,i)=>`<div class="kc${r.score!=null&&String(r.score)===CL[i]?' on':''}"><b>${CL[i]}</b><span>${esc(x)}</span></div>`).join('')}</div>
       ${r.rule?`<div class="small muted">${esc(r.rule)}</div>`:''}</div></details>`).join('')+
-    `<div class="kacc-tot"><span>รวม · น้ำหนัก 100%</span><b>${total.toFixed(2)}</b></div>`;
+    `<div class="kacc-tot"><span>Total · Weight 100%</span><b>${total.toFixed(2)}</b></div>`;
   $('#critRows').innerHTML=rows.map(r=>`<tr><td class="c">${r.no}</td>${r.crit.map(x=>`<td class="small">${esc(x)}</td>`).join('')}<td class="small muted" style="min-width:240px">${esc(r.rule)}</td></tr>`).join('');
 }
 $('#kpiPerson').addEventListener('change',e=>{UI.kpiWho=e.target.value;renderKPI()});
@@ -3057,9 +3124,9 @@ function renderPeriodKPI(P,k){
       <div class="kpt-det">${esc(r.detail||'')}</div>
       <span class="kscore${scCls(r.score)}">${r.score==null?'ไม่มีข้อมูล':r.score+' / 5'}</span></div>`};
   $('#pgBars').classList.remove('kgrid');
-  $('#pgBars').innerHTML=`<div class="kpt-sum"><div class="kpt-tot"><small>คะแนนรวมถ่วงน้ำหนัก</small><div><b>${tot.toFixed(2)}</b> / 5</div><div class="kpt-bar big"><i style="width:${Math.min(tot/5*100,100)}%"></i></div><small>${(tot/5*100).toFixed(1)}% ของคะแนนเต็ม · เฉลี่ยรายเดือน แบบเดียวกับหน้าประเมิน KPI</small></div>
+  $('#pgBars').innerHTML=`<div class="kpt-sum"><div class="kpt-tot"><small>Weighted Total Score</small><div><b>${tot.toFixed(2)}</b> / 5</div><div class="kpt-bar big"><i style="width:${Math.min(tot/5*100,100)}%"></i></div><small>${(tot/5*100).toFixed(1)}% ของคะแนนเต็ม · เฉลี่ยรายเดือน แบบเดียวกับหน้าประเมิน KPI</small></div>
     <div class="kpt-chips"><span class="kpt-c ok"><b>${okN}</b> ข้อ ได้ 4–5 คะแนน</span><span class="kpt-c low"><b>${lowN}</b> ข้อ ต่ำกว่า 4</span><span class="kpt-c"><b>${miss}</b> ข้อ ไม่มีข้อมูล (นับเป็น 0)</span></div></div>
-    <div class="kpt"><div class="kpt-row kpt-h"><span>ข้อ</span><span>ตัวชี้วัด</span><span>ผลที่วัดได้</span><span>รายละเอียด</span><span>คะแนน</span></div>${rows.map(row).join('')}</div>
+    <div class="kpt"><div class="kpt-row kpt-h"><span>No.</span><span>Indicator</span><span>Result</span><span>Details</span><span>Score</span></div>${rows.map(row).join('')}</div>
     <p class="hint" style="margin:10px 0 0">ใช้ดูผลย้อนหลังเท่านั้น ไม่เปลี่ยนรอบประเมินทางการ · ดูสิ่งที่ต้องทำเดือนนี้ เลือก "เดือนนี้"</p>`;
 }
 function renderDash(P){
@@ -3072,7 +3139,7 @@ function renderDash(P){
   $('#pgSub').textContent=`${TH_MON[now.getMonth()]} ${now.getFullYear()+543}${P?' · '+mShort(P):' · ทั้งทีม'} · เหลืออีก ${left} วัน`;
   const pctItems=pr.filter(r=>r.count==null),passN=pctItems.filter(r=>r.b&&r.a/r.b*100>=r.goal).length,hasN=pctItems.filter(r=>r.b).length;
   const comp=pr.find(r=>r.count!=null),elapsed=Math.round(now.getDate()/last*100);
-  const sum=`<div class="km kmsum"><div class="kml">สรุปเดือนนี้</div><div class="kmv">${passN}<small> / ${pctItems.length} ข้อ ถึงเป้า</small></div><div class="kmsegs">${pctItems.map((r,i)=>`<i class="${i<passN?'on':''}"></i>`).join('')}</div><div class="kms">${passN===pctItems.length?'ครบทุกข้อแล้ว':`ยังขาดอีก ${pctItems.length-passN} ข้อ`} · เหลืออีก ${left} วัน</div></div>`;
+  const sum=`<div class="km kmsum"><div class="kml">Monthly Summary</div><div class="kmv">${passN}<small> / ${pctItems.length} on target</small></div><div class="kmsegs">${pctItems.map((r,i)=>`<i class="${i<passN?'on':''}"></i>`).join('')}</div><div class="kms">${passN===pctItems.length?'ครบทุกข้อแล้ว':`ยังขาดอีก ${pctItems.length-passN} ข้อ`} · เหลืออีก ${left} วัน</div></div>`;
   const frac=Math.max(now.getDate()/last,0.05),COVER=new Set(['4','5','6']);
   const tile=r=>{const pct=r.b?r.a/r.b*100:null,ok=pct!=null&&pct>=r.goal;
     const fc=pct==null?null:COVER.has(String(r.k))&&pct<100?Math.min(100,pct/frac):pct,vr=pct==null?null:Math.round(pct-r.goal);
@@ -3087,8 +3154,8 @@ function renderDash(P){
     <div class="kms">เป้า 0 เรื่อง · คำชม ${comp.praise} · คะแนน ${comp.count?Math.max(0,4-comp.count):comp.praise?5:4}/5</div></div>`;
   const tiles=pctItems.map(tile);
   if(vtOf('kpi')==='list'){
-    const lrow=r=>{const pct=r.b?r.a/r.b*100:null,ok=pct!=null&&pct>=r.goal;return `<div class="krow kmclick" data-act="kpi-pop" data-id="${r.k}" role="button" tabindex="0"><span class="kchip">KPI ${r.k}</span><span class="kname">${esc(r.l)}</span><div class="kbar"><i style="width:${Math.min(pct||0,100)}%;background:${pct==null?'transparent':'#1e7b81'}"></i><s style="left:${r.goal}%"></s></div><span class="kpct2" style="color:${pct==null?'#8c959f':ok?'#165e63':'#1f2328'}">${pct==null?'–':Math.round(pct)+'%'}</span><span class="kval">${r.b?`${r.a}/${r.b}`:'0'} · เป้า ${r.goal}%</span>${pct==null?'<span class="kst kst-n">ยังไม่มี</span>':ok?'<span class="kst kst-ok">✓ ถึงเป้า</span>':`<span class="kst kst-w">ขาด ${Math.max(0,Math.ceil(r.goal/100*r.b)-r.a)}</span>`}</div>`};
-    $('#pgBars').innerHTML=`<div class="klist"><div class="krow ksumrow"><b>สรุปเดือนนี้: ถึงเป้า ${passN}/${pctItems.length} ข้อ</b><span class="muted small">ผ่านไป ${now.getDate()} จาก ${last} วัน · เหลืออีก ${left} วัน</span></div>${pctItems.map(lrow).join('')}<div class="krow kmclick" data-act="kpi-pop" data-id="12" role="button" tabindex="0"><span class="kchip">KPI ${comp.k}</span><span class="kname">ข้อร้องเรียน</span><div class="kdots">${[0,1,2,3,4].map(i=>`<i class="${i<comp.count?'on':''}"></i>`).join('')}</div><span class="kpct2" style="color:${comp.count?'#1f2328':'#165e63'}">${comp.count}</span><span class="kval">เรื่อง · เป้า 0</span>${comp.count?`<span class="kst kst-w">มี ${comp.count} เรื่อง</span>`:'<span class="kst kst-ok">✓ ไม่มี</span>'}</div></div>`;
+    const lrow=r=>{const pct=r.b?r.a/r.b*100:null,ok=pct!=null&&pct>=r.goal;return `<div class="krow kmclick" data-act="kpi-pop" data-id="${r.k}" role="button" tabindex="0"><span class="kchip">KPI ${r.k}</span><span class="kname">${esc(r.l)}</span><div class="kbar"><i style="width:${Math.min(pct||0,100)}%;background:${pct==null?'transparent':'#1e7b81'}"></i><s style="left:${r.goal}%"></s></div><span class="kpct2" style="color:${pct==null?'#8c959f':ok?'#165e63':'#1f2328'}">${pct==null?'–':Math.round(pct)+'%'}</span><span class="kact">${r.b?`${r.a}/${r.b}`:'0'}</span><span class="ktgt">${r.goal}%</span>${pct==null?'<span class="kst kst-n">No data</span>':ok?'<span class="kst kst-ok">✓ On target</span>':`<span class="kst kst-w">${Math.max(0,Math.ceil(r.goal/100*r.b)-r.a)} short</span>`}</div>`};
+    $('#pgBars').innerHTML=`<div class="klist"><div class="krow ksumrow"><b>Monthly Summary · ${passN}/${pctItems.length} on target</b><span class="muted small">ผ่านไป ${now.getDate()} จาก ${last} วัน · เหลืออีก ${left} วัน</span></div><div class="krow khead"><span>KPI</span><span>Indicator</span><span>Progress</span><span>Result</span><span>Actual</span><span>Target</span><span>Status</span></div>${pctItems.map(lrow).join('')}<div class="krow kmclick" data-act="kpi-pop" data-id="12" role="button" tabindex="0"><span class="kchip">KPI ${comp.k}</span><span class="kname">ข้อร้องเรียน</span><div class="kdots">${[0,1,2,3,4].map(i=>`<i class="${i<comp.count?'on':''}"></i>`).join('')}</div><span class="kpct2" style="color:${comp.count?'#1f2328':'#165e63'}">${comp.count}</span><span class="kact">${comp.count} เรื่อง</span><span class="ktgt">0</span>${comp.count?`<span class="kst kst-w">${comp.count} complaint${comp.count>1?'s':''}</span>`:'<span class="kst kst-ok">✓ None</span>'}</div></div>`;
     $('#pgBars').classList.remove('kgrid');
   }else{$('#pgBars').classList.add('kgrid');$('#pgBars').innerHTML=sum+tiles.slice(0,3).join('')+tiles.slice(3).join('')+ctile;}
   }
@@ -3413,7 +3480,7 @@ $('#restoreFile').addEventListener('change',async e=>{
   if(!j||j.app!=='ccrm-sales-coordinator'||!j.data)return toast('ไม่ใช่ไฟล์สำรองของระบบนี้',true);
   const counts=Object.keys(COLL).map(k=>[k,Object.keys(j.data[k]||{}).length]);
   const names={customers:'ลูกค้า',jobs:'งาน',followups:'แผนติดตาม',logs:'บันทึกการคุย',kpilogs:'บันทึก KPI'};
-  openModal('กู้คืนจากไฟล์สำรอง',`<p style="margin-top:0">ไฟล์สำรองวันที่ ${fmtD((j.exportedAt||'').slice(0,10))} มีข้อมูล:</p><ul>${counts.map(([k,n])=>`<li>${names[k]} ${n} รายการ</li>`).join('')}${j.settings?'<li>การตั้งค่า (ทีม, KPI)</li>':''}</ul>
+  openModal('Restore from Backup',`<p style="margin-top:0">ไฟล์สำรองวันที่ ${fmtD((j.exportedAt||'').slice(0,10))} มีข้อมูล:</p><ul>${counts.map(([k,n])=>`<li>${names[k]} ${n} รายการ</li>`).join('')}${j.settings?'<li>การตั้งค่า (ทีม, KPI)</li>':''}</ul>
     <p class="hint">ระบบจะรวมข้อมูลเข้ากับข้อมูลปัจจุบัน รายการที่มีรหัสเดียวกันจะถูกแทนที่ด้วยข้อมูลจากไฟล์ ข้อมูลอื่นจะไม่ถูกลบ</p>
     <div class="actions" style="margin-top:12px"><button class="btn" data-act="close-modal">ยกเลิก</button><button class="btn primary" id="doRestore">กู้คืน</button></div><p class="small" id="rsProg"></p>`,'narrow');
   $('#doRestore').onclick=async()=>{
@@ -3957,7 +4024,7 @@ function openTeamForm(){
     <td class="c"><input type="checkbox" name="active" ${m.active!==false?'checked':''} style="margin-top:9px"></td>
     <td>${me?(m.userId===me?'<span class="badge b-green" style="margin-top:7px">บัญชีของฉัน</span>':`<button type="button" class="btn xs" data-link style="margin-top:4px">นี่คือฉัน</button>`):''}</td>
     <td><button type="button" class="btn xs danger" data-rm style="margin-top:4px">ลบ</button></td></tr>`;
-  openModal('ทีม Sale Coordinator',`<form id="teamForm" novalidate>
+  openModal('Sale Coordinator Team',`<form id="teamForm" novalidate>
     <p class="hint" style="margin:0 0 10px">เพิ่มรายชื่อผู้ประสานงานขาย ใช้สำหรับมอบหมายงาน ผู้ดูแลลูกค้า ผู้บันทึก และประเมิน KPI รายคน · ใส่วันเริ่มงานเพื่อคำนวณอายุงานอัตโนมัติ · ผู้ที่ลาออกให้ยกเลิก "ใช้งาน" แทนการลบ เพื่อเก็บประวัติไว้</p>
     <div class="tbl" style="border:1px solid var(--line);border-radius:10px"><table class="ed-tbl"><thead><tr><th></th><th>ชื่อ-สกุล *</th><th>ชื่อเล่น</th><th>รหัสพนักงาน</th><th>เบอร์โทร</th><th>อีเมล</th><th>ตำแหน่ง</th><th>แผนก</th><th>วันเริ่มงาน</th><th>อายุงาน (ปี)</th><th>ใช้งาน</th><th></th><th></th></tr></thead>
     <tbody>${c.team.map(row).join('')}</tbody></table></div>
@@ -4002,7 +4069,7 @@ function openSalesForm(){
       <label class="f">LINE ID<input name="line" value="${esc(x.line)}"></label>
       <label class="f">หมายเหตุ<input name="note" value="${esc(x.note)}" placeholder="เช่น ดูแลโซนตะวันออก"></label>
     </div></div>`;
-  openModal('รายชื่อ Sales',`<form id="salesForm" novalidate>
+  openModal('Sales Directory',`<form id="salesForm" novalidate>
     <p class="hint" style="margin:0 0 12px">เก็บข้อมูลติดต่อของ Sales ไว้ใช้อ้างอิง ชื่อในนี้จะขึ้นเป็นตัวเลือกในช่อง "Sales ผู้ดูแล" และ "ผู้มอบหมาย (Sales)" · ชื่อต้องตรงกับที่ใช้ในข้อมูลลูกค้าและงาน${missing.length?` · ระบบดึงชื่อ Sales ${missing.length} คนจากข้อมูลเดิมมาให้แล้ว กรอกเบอร์โทร/อีเมลแล้วกดบันทึก`:''}</p>
     <div id="salesRows" class="srows">${[...dir,...missing.map(n=>({id:'s_'+uid(),name:n,active:true,_new:true}))].map(row).join('')}</div>
     <div class="actions" style="margin-top:12px"><button type="button" class="btn" id="addSales">+ เพิ่ม Sales</button><span style="flex:1"></span><button type="button" class="btn" data-act="close-modal">ยกเลิก</button><button type="submit" class="btn primary">บันทึก</button></div>
@@ -4148,6 +4215,206 @@ document.addEventListener('change',async e=>{
   if(isCustJob(j)&&LOST_ST.has(s.value)){const v=s.value;s.value=j.status;openReasonModal(s.dataset.id,v);return}
   const o=applyStatus(clone(j),s.value);if(await save('jobs',s.dataset.id,o))toast(`อัปเดตสถานะ ${j.code} → ${stJ(o)}${o.status===HANDOFF&&o.handoffTo?' ('+o.handoffTo+')':''}`);
 });
+
+/* ===== Monthly overview + Monthly Report (PowerPoint / PDF) — 2026-12-09 ===== */
+const MO_EN=['January','February','March','April','May','June','July','August','September','October','November','December'];
+function moList(){const n=new Date(),out=[];for(let i=0;i<12;i++){const d=new Date(n.getFullYear(),n.getMonth()-i,1);out.push(iso(d).slice(0,7))}return out}
+const moThLabel=mo=>`${TH_MON[+mo.slice(5)-1]} ${+mo.slice(0,4)+543}`;
+const moEnLabel=mo=>`${MO_EN[+mo.slice(5)-1]} ${mo.slice(0,4)}`;
+function moData(P,mo){
+  const [yy,mm]=mo.split('-').map(Number),s=mo+'-01',e=iso(new Date(yy,mm,0)),t=todayISO(),own=ownSet(P),inM=d=>!!d&&d>=s&&d<=e;
+  const rows=computeKPIs(P,{s,e:e<t?e:t}),tot=kTotal(rows);
+  const logs=Object.values(S.logs).filter(l=>logMine(l,P)&&inM(l.date));
+  const isInt=l=>!l.customerId||(l.jobId&&S.jobs[l.jobId]&&!isCustJob(S.jobs[l.jobId]));
+  const cLogs=logs.filter(l=>!isInt(l)),iLogs=logs.filter(isInt);
+  const byCh={};cLogs.forEach(l=>{const k=l.channel||'อื่นๆ';byCh[k]=(byCh[k]||0)+1});
+  const channels=Object.entries(byCh).sort((a,b)=>b[1]-a[1]);
+  const last=+e.slice(8),wk=[[1,7],[8,14],[15,21],[22,28]];if(last>28)wk.push([29,last]);
+  const weeks=wk.map(([a,b])=>({l:`${a}–${b}`,n:cLogs.filter(x=>{const d=+x.date.slice(8);return d>=a&&d<=b}).length}));
+  const coCnt=new Map();cLogs.forEach(l=>{const c=S.customers[l.customerId];if(!c)return;const k=coIdOf(c,l.customerId);const o=coCnt.get(k)||{name:c.company||c.name||'-',type:c.type,n:0};o.n++;coCnt.set(k,o)});
+  const topCo=[...coCnt.values()].sort((a,b)=>b.n-a.n).slice(0,8);
+  const newCust=Object.entries(S.customers).filter(([id,c])=>(!P||own.has(id))&&inM((c.createdAt||'').slice(0,10)));
+  const newCo=new Set(newCust.map(([id,c])=>coIdOf(c,id))).size;
+  const fus=Object.values(S.followups).filter(f=>fuMine(f,P,own)&&inM(f.date)&&f.status!=='cancelled');
+  const fuDone=fus.filter(f=>f.status==='done').length,fuOver=fus.filter(f=>f.status==='pending'&&f.date<t).length,fuOpen=fus.filter(f=>f.status==='pending'&&f.date>=t).length;
+  const jobs=Object.values(S.jobs).filter(j=>jobMine(j,P));
+  const cj=jobs.filter(isCustJob),oj=jobs.filter(j=>!isCustJob(j));
+  const lostDate=j=>{const lg=(j.statusLog||[]).filter(x=>LOST_ST.has(x.to));return lg.length?lg[lg.length-1].date:''};
+  const recv=cj.filter(j=>inM(j.assignedDate)),hand=cj.filter(j=>j.status===HANDOFF&&inM(j.handoffDate)),lost=cj.filter(j=>LOST_ST.has(j.status)&&inM(lostDate(j)));
+  const reasons={};lost.forEach(j=>{const r=j.lostReason||'ไม่ระบุเหตุผล';reasons[r]=(reasons[r]||0)+1});
+  const val=a=>a.reduce((x,j)=>x+(+j.value||0),0);
+  const nm=iso(new Date(yy,mm,1)).slice(0,7),ne=iso(new Date(yy,mm+1,0));
+  const next=Object.values(S.followups).filter(f=>fuMine(f,P,own)&&f.status==='pending'&&f.date>e&&f.date<=ne).sort(byDT);
+  const me=P&&member(P);
+  return{mo,s,e,who:me?(me.nick?'คุณ'+me.nick:me.name):'ทั้งทีม',rows,tot,
+    passN:rows.filter(r=>r.score!=null&&r.score>=4).length,
+    act:{cust:cLogs.length,int:iLogs.length,companies:coCnt.size,channels,weeks,topCo},
+    newCo,newContacts:newCust.length,
+    fu:{due:fus.length,done:fuDone,over:fuOver,open:fuOpen,rate:fus.length?Math.round(fuDone/fus.length*100):null},
+    pipe:{recv:recv.length,recvVal:val(recv),hand:hand.length,handVal:val(hand),lost:lost.length,reasons:Object.entries(reasons).sort((a,b)=>b[1]-a[1]),
+      open:cj.filter(j=>!CLOSED.has(j.status)).length,handList:hand.slice(0,8).map(j=>({code:j.code,cust:custName(j.customerId),title:jobTitle(j),to:j.handoffTo||'',val:+j.value||0}))},
+    other:{recv:oj.filter(j=>inM(j.assignedDate)).length,done:oj.filter(j=>j.status==='เสร็จสิ้น'&&inM(j.doneDate)).length},
+    next:{mo:nm,n:next.length,list:next.slice(0,10).map(f=>{const c=S.customers[f.customerId],j=f.jobId&&S.jobs[f.jobId];return{date:f.date,time:f.time||'',who:c?(c.name+(c.company?' · '+c.company:'')):(j?jobTitle(j)||j.code:'-'),goal:f.goal||'ติดตามลูกค้า',ch:f.channel||''}})}};
+}
+const baht=v=>v?Math.round(v).toLocaleString('th-TH')+' ฿':'–';
+function moBars(list,max){max=max||Math.max(1,...list.map(x=>x[1]));return list.length?list.map(([l,n])=>`<div class="mob"><span class="mob-l">${esc(l)}</span><span class="mob-t"><i style="width:${Math.round(n/max*100)}%"></i></span><b>${n}</b></div>`).join(''):'<div class="muted small">ไม่มีข้อมูลในเดือนนี้</div>'}
+function renderMonthly(){
+  const box=$('#moCard');if(!box)return;if(curTab()!=='dashboard'){return}
+  const P=VIEW(),mo=UI.mo&&moList().includes(UI.mo)?UI.mo:moList()[0];UI.mo=mo;const d=moData(P,mo);UI.moD=d;
+  const sc=v=>v==null?'kst-n':v>=4?'kst-ok':v>=3?'kst-w':'kst-bad';
+  box.innerHTML=`<div class="card-h"><div class="hdt"><h2>Monthly Overview</h2><div class="small muted">${moThLabel(mo)} · ${esc(d.who)}</div></div><span class="sp"></span>
+    <select id="moSel" aria-label="เลือกเดือน" style="width:auto">${moList().map(m=>`<option value="${m}"${m===mo?' selected':''}>${moThLabel(m)}</option>`).join('')}</select>
+    <button class="btn sm" data-act="mo-pdf">PDF</button><button class="btn sm primary" data-act="mo-pptx">PowerPoint</button></div>
+  <div class="mogrid">
+    <div class="mosec"><div class="mosec-h">KPI Snapshot <span class="muted small">${d.passN}/8 ได้ 4–5 คะแนน</span></div>
+      <div class="mo-big"><b>${d.tot.toFixed(2)}</b><span>/ 5 คะแนนรวมถ่วงน้ำหนัก</span></div>
+      <div class="mokpi">${d.rows.map(r=>`<div><span class="kchip">KPI ${r.no}</span><span class="mk-n">${esc(r.short||r.name)}</span><span class="mk-v">${r.value==null?'–':r.unit==='%'?Math.round(r.value)+'%':r.value}</span><span class="kst ${sc(r.score)}">${r.score==null?'–':r.score+'/5'}</span></div>`).join('')}</div></div>
+    <div class="mosec"><div class="mosec-h">Follow-ups</div>
+      <div class="mo-tiles"><div><b>${d.fu.due}</b><span>นัดในเดือน</span></div><div><b>${d.fu.done}</b><span>ทำแล้ว</span></div><div class="${d.fu.over?'red':''}"><b>${d.fu.over}</b><span>เลยกำหนด</span></div><div><b>${d.fu.rate==null?'–':d.fu.rate+'%'}</b><span>อัตราทำตามนัด</span></div></div>
+      <div class="mosec-h" style="margin-top:14px">Customers</div>
+      <div class="mo-tiles"><div><b>${d.act.companies}</b><span>บริษัทที่ติดต่อ</span></div><div><b>${d.newCo}</b><span>บริษัทใหม่ที่เพิ่ม</span></div><div><b>${d.newContacts}</b><span>ผู้ติดต่อใหม่</span></div></div></div>
+    <div class="mosec"><div class="mosec-h">Activities <span class="muted small">คุยลูกค้า ${d.act.cust} · ประสานงานภายใน ${d.act.int}</span></div>
+      ${moBars(d.act.channels)}
+      <div class="mosec-h" style="margin-top:12px">By Week</div>${moBars(d.act.weeks.map(w=>['วันที่ '+w.l,w.n]))}</div>
+    <div class="mosec"><div class="mosec-h">Tasks Pipeline</div>
+      <div class="mo-tiles"><div><b>${d.pipe.recv}</b><span>รับงานใหม่</span></div><div class="ok"><b>${d.pipe.hand}</b><span>ส่งต่อ Sales · ${baht(d.pipe.handVal)}</span></div><div><b>${d.pipe.lost}</b><span>ไม่สำเร็จ / ยกเลิก</span></div><div><b>${d.pipe.open}</b><span>ยังเปิดอยู่</span></div></div>
+      <div class="mosec-h" style="margin-top:12px">Lost Reasons</div>${moBars(d.pipe.reasons)}</div>
+  </div>`;
+}
+(function(){const _rp=renderPlan;renderPlan=function(){const r=_rp.apply(this,arguments);try{renderMonthly()}catch(e){console.error(e)}return r}})();
+document.addEventListener('change',e=>{if(e.target&&e.target.id==='moSel'){UI.mo=e.target.value;renderMonthly()}});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-act="mo-pptx"],[data-act="mo-pdf"]');if(!b)return;const d=UI.moD;if(!d)return;
+  (b.dataset.act==='mo-pptx'?moPPTX(d):moPDF(d)).catch(err=>toast('สร้างรายงานไม่สำเร็จ: '+(err&&err.message||err),true))});
+function loadLib(src,glob){if(window[glob])return Promise.resolve(window[glob]);return new Promise((res,rej)=>{const s=document.createElement('script');s.src=src;s.onload=()=>res(window[glob]);s.onerror=()=>rej(new Error('โหลดไลบรารีไม่สำเร็จ'));document.head.appendChild(s)})}
+const moFile=(d,ext)=>safeFile(`Monthly Report ${d.mo} ${d.who}.${ext}`);
+/* ---------- PowerPoint ---------- */
+async function moPPTX(d){
+  toast('กำลังสร้าง PowerPoint…');
+  const Pptx=await loadLib('https://cdnjs.cloudflare.com/ajax/libs/pptxgenjs/3.12.0/pptxgen.bundle.js','PptxGenJS');
+  const p=new Pptx();p.layout='LAYOUT_WIDE';p.title='Monthly Report '+d.mo;
+  const T='1E7B81',T9='14585C',T1='E3F1F2',INK='2B2421',MUTE='6E6462',F='Tahoma',LINE='D5DEE3';
+  const head=(sl,title,sub)=>{sl.background={color:'FFFFFF'};sl.addShape(p.ShapeType.rect,{x:0,y:0,w:13.33,h:0.12,fill:{color:T}});
+    sl.addText(title,{x:0.5,y:0.35,w:9,h:0.6,fontFace:F,fontSize:26,bold:true,color:INK});
+    if(sub)sl.addText(sub,{x:0.5,y:0.95,w:12,h:0.4,fontFace:F,fontSize:13,color:MUTE});
+    sl.addText(`CRM Sales Coordinator · ${moEnLabel(d.mo)} · ${d.who}`,{x:0.5,y:7.0,w:12.3,h:0.3,fontFace:F,fontSize:10,color:MUTE,align:'right'})};
+  const tile=(sl,x,y,w,v,l,col)=>{sl.addShape(p.ShapeType.roundRect,{x,y,w,h:1.25,rectRadius:0.08,fill:{color:col||'F3F7F8'},line:{color:LINE,width:0.75}});
+    sl.addText(String(v),{x:x+0.2,y:y+0.12,w:w-0.4,h:0.6,fontFace:F,fontSize:28,bold:true,color:col===T1?T9:INK});
+    sl.addText(l,{x:x+0.2,y:y+0.72,w:w-0.4,h:0.4,fontFace:F,fontSize:12,color:MUTE})};
+  const bar=(sl,x,y,w,h,list,title)=>{if(!list.length){sl.addText(title,{x,y,w,h:0.4,fontFace:F,fontSize:13,bold:true,color:INK});sl.addText('ไม่มีข้อมูลในเดือนนี้',{x,y:y+0.5,w,h:0.4,fontFace:F,fontSize:12,color:MUTE});return}
+    sl.addChart(p.ChartType.bar,[{name:title,labels:list.map(x=>x[0]),values:list.map(x=>x[1])}],{x,y,w,h,barDir:'bar',chartColors:[T],catAxisLabelFontFace:F,catAxisLabelFontSize:11,valAxisHidden:true,valGridLine:{style:'none'},showValue:true,dataLabelFontSize:11,dataLabelFontFace:F,catAxisOrientation:'maxMin',showTitle:true,title,titleFontFace:F,titleFontSize:13,titleColor:INK})};
+  // 1 cover
+  {const sl=p.addSlide();sl.background={color:T};
+   sl.addText('Monthly Report',{x:0.8,y:2.2,w:11,h:1,fontFace:F,fontSize:44,bold:true,color:'FFFFFF'});
+   sl.addText(`CRM Sales Coordinator · ${moEnLabel(d.mo)}`,{x:0.8,y:3.2,w:11,h:0.6,fontFace:F,fontSize:22,color:'E3F1F2'});
+   sl.addText(`${d.who} · รายงานประจำเดือน ${moThLabel(d.mo)}`,{x:0.8,y:3.9,w:11,h:0.5,fontFace:F,fontSize:16,color:'FFFFFF'});
+   sl.addText(`ELMO TECH CO., LTD. · สร้างเมื่อ ${fmtD(todayISO())}`,{x:0.8,y:6.6,w:11,h:0.4,fontFace:F,fontSize:12,color:'E3F1F2'})}
+  // 2 KPI
+  {const sl=p.addSlide();head(sl,'KPI Summary',`คะแนนรวมถ่วงน้ำหนัก ${d.tot.toFixed(2)} / 5 · ได้ 4–5 คะแนน ${d.passN} จาก 8 ข้อ`);
+   const hdr=['KPI','ตัวชี้วัด','น้ำหนัก','ผลที่วัดได้','คะแนน','รายละเอียด'].map(t=>({text:t,options:{bold:true,color:'FFFFFF',fill:{color:T}}}));
+   const body=d.rows.map(r=>[String(r.no),r.short||r.name,r.weight+'%',r.value==null?'–':(r.unit==='%'?Math.round(r.value)+'%':r.value+' '+(r.unit||'')),r.score==null?'–':r.score+'/5',(r.detail||'').slice(0,90)]);
+   sl.addTable([hdr,...body],{x:0.5,y:1.5,w:12.3,colW:[0.6,2.9,0.9,1.3,0.9,5.7],fontFace:F,fontSize:11,color:INK,border:{type:'solid',color:LINE,pt:0.75},rowH:0.5,valign:'middle'})}
+  // 3 Follow-ups & customers
+  {const sl=p.addSlide();head(sl,'Follow-ups & Customers','การติดตามตามนัด และการติดต่อบริษัทลูกค้าในเดือนนี้');
+   [[d.fu.due,'นัดติดตามในเดือน'],[d.fu.done,'ทำแล้ว'],[d.fu.over,'เลยกำหนด'],[d.fu.rate==null?'–':d.fu.rate+'%','อัตราทำตามนัด']].forEach(([v,l],i)=>tile(sl,0.5+i*3.1,1.6,2.9,v,l,i===3?T1:null));
+   [[d.act.companies,'บริษัทที่ติดต่อ'],[d.newCo,'บริษัทใหม่ที่เพิ่ม'],[d.newContacts,'ผู้ติดต่อใหม่']].forEach(([v,l],i)=>tile(sl,0.5+i*3.1,3.2,2.9,v,l));
+   if(d.act.topCo.length){sl.addText('Top Companies',{x:0.5,y:4.75,w:6,h:0.4,fontFace:F,fontSize:14,bold:true,color:INK});
+     sl.addTable([[{text:'บริษัท',options:{bold:true}},{text:'ประเภท',options:{bold:true}},{text:'ครั้งที่คุย',options:{bold:true}}],...d.act.topCo.slice(0,4).map(c=>[c.name,TYPE_NAME[c.type]||c.type||'-',String(c.n)])],{x:0.5,y:5.15,w:12.3,colW:[7.3,3,2],fontFace:F,fontSize:11,color:INK,border:{type:'solid',color:LINE,pt:0.75},rowH:0.36})}}
+  // 4 Activities
+  {const sl=p.addSlide();head(sl,'Activities',`คุยกับลูกค้า ${d.act.cust} ครั้ง · ประสานงานภายใน ${d.act.int} ครั้ง`);
+   bar(sl,0.5,1.5,6,5.2,d.act.channels,'By Channel');bar(sl,6.9,1.5,6,5.2,d.act.weeks.map(w=>['วันที่ '+w.l,w.n]),'By Week')}
+  // 5 Pipeline
+  {const sl=p.addSlide();head(sl,'Tasks Pipeline','งานลูกค้าที่รับเข้ามา ส่งต่อ Sales และงานที่ไม่สำเร็จ');
+   [[d.pipe.recv,'รับงานใหม่'],[d.pipe.hand,'ส่งต่อ Sales'],[baht(d.pipe.handVal),'มูลค่าที่ส่งต่อ'],[d.pipe.lost,'ไม่สำเร็จ / ยกเลิก']].forEach(([v,l],i)=>tile(sl,0.5+i*3.1,1.5,2.9,v,l,i===1?T1:null));
+   bar(sl,0.5,3.0,5.6,3.8,d.pipe.reasons,'Lost Reasons');
+   if(d.pipe.handList.length)sl.addTable([[{text:'รหัส',options:{bold:true}},{text:'ลูกค้า',options:{bold:true}},{text:'ส่งต่อให้',options:{bold:true}},{text:'มูลค่า',options:{bold:true}}],...d.pipe.handList.slice(0,7).map(h=>[h.code||'',h.cust||h.title||'',h.to,baht(h.val)])],{x:6.4,y:3.1,w:6.4,colW:[1.1,3,1.3,1],fontFace:F,fontSize:10,color:INK,border:{type:'solid',color:LINE,pt:0.75},rowH:0.36});
+   else sl.addText('ยังไม่มีงานส่งต่อ Sales ในเดือนนี้',{x:6.4,y:3.4,w:6,h:0.4,fontFace:F,fontSize:12,color:MUTE});
+   sl.addText(`งานอื่นๆ: รับเข้า ${d.other.recv} · เสร็จ ${d.other.done} · งานลูกค้าที่ยังเปิดอยู่ทั้งหมด ${d.pipe.open}`,{x:0.5,y:6.55,w:12.3,h:0.35,fontFace:F,fontSize:11,color:MUTE})}
+  // 6 Next month
+  {const sl=p.addSlide();head(sl,'Next Month Plan',`นัดติดตามที่รออยู่ใน ${moThLabel(d.next.mo)}: ${d.next.n} รายการ`);
+   if(d.next.list.length)sl.addTable([[{text:'วันที่',options:{bold:true,color:'FFFFFF',fill:{color:T}}},{text:'ลูกค้า / งาน',options:{bold:true,color:'FFFFFF',fill:{color:T}}},{text:'เรื่องที่ติดตาม',options:{bold:true,color:'FFFFFF',fill:{color:T}}},{text:'ช่องทาง',options:{bold:true,color:'FFFFFF',fill:{color:T}}}],...d.next.list.map(f=>[fmtD(f.date)+(f.time?' '+f.time:''),f.who,f.goal,f.ch])],{x:0.5,y:1.5,w:12.3,colW:[1.8,5,4,1.5],fontFace:F,fontSize:11,color:INK,border:{type:'solid',color:LINE,pt:0.75},rowH:0.42});
+   else sl.addText('ยังไม่มีนัดติดตามในเดือนถัดไป',{x:0.5,y:1.7,w:12,h:0.5,fontFace:F,fontSize:14,color:MUTE})}
+  const blob=await p.write({outputType:'blob'});await saveFile(moFile(d,'pptx'),blob);
+}
+/* ---------- PDF (same slides, 16:9) ---------- */
+function moSlidesHTML(d){
+  const W='width:1280px;height:720px;box-sizing:border-box;position:relative;background:#fff;font-family:var(--font),Tahoma,sans-serif;color:#2B2421;padding:40px 48px;overflow:hidden';
+  const hd=(t,s)=>`<div style="position:absolute;left:0;top:0;right:0;height:10px;background:#1E7B81"></div><div style="font-size:30px;font-weight:700;margin-top:6px">${t}</div>${s?`<div style="font-size:16px;color:#6E6462;margin-top:6px">${esc(s)}</div>`:''}<div style="position:absolute;right:48px;bottom:22px;font-size:12px;color:#6E6462">CRM Sales Coordinator · ${moEnLabel(d.mo)} · ${esc(d.who)}</div>`;
+  const tl=(v,l,hi)=>`<div style="flex:1;border:1px solid #D5DEE3;border-radius:10px;padding:16px 20px;background:${hi?'#E3F1F2':'#F3F7F8'}"><div style="font-size:34px;font-weight:700;color:${hi?'#14585C':'#2B2421'}">${esc(String(v))}</div><div style="font-size:14px;color:#6E6462;margin-top:4px">${esc(l)}</div></div>`;
+  const row=a=>`<div style="display:flex;gap:16px;margin-top:22px">${a.join('')}</div>`;
+  const bars=(list,title)=>{const m=Math.max(1,...list.map(x=>x[1]));return `<div style="flex:1"><div style="font-size:17px;font-weight:700;margin-bottom:10px">${title}</div>${list.length?list.map(([l,n])=>`<div style="display:flex;align-items:center;gap:10px;margin:8px 0;font-size:14px"><span style="width:150px">${esc(l)}</span><span style="flex:1;height:14px;background:#E3F1F2;border-radius:7px;overflow:hidden"><i style="display:block;height:100%;width:${Math.round(n/m*100)}%;background:#1E7B81;border-radius:7px"></i></span><b style="width:36px;text-align:right">${n}</b></div>`).join(''):'<div style="color:#6E6462">ไม่มีข้อมูลในเดือนนี้</div>'}</div>`};
+  const tbl=(h,rows,w)=>`<table style="width:100%;border-collapse:collapse;font-size:14px;margin-top:14px"><tr>${h.map((x,i)=>`<th style="text-align:left;background:#1E7B81;color:#fff;padding:7px 10px;${w&&w[i]?'width:'+w[i]:''}">${x}</th>`).join('')}</tr>${rows.map(r=>`<tr>${r.map(c=>`<td style="border-bottom:1px solid #D5DEE3;padding:7px 10px;vertical-align:top">${esc(String(c))}</td>`).join('')}</tr>`).join('')}</table>`;
+  const S=[];
+  S.push(`<div style="${W};background:#1E7B81;color:#fff;padding:0 70px"><div style="position:absolute;top:240px;left:70px;right:70px"><div style="font-size:54px;font-weight:700">Monthly Report</div><div style="font-size:26px;color:#E3F1F2;margin-top:10px">CRM Sales Coordinator · ${moEnLabel(d.mo)}</div><div style="font-size:19px;margin-top:14px">${esc(d.who)} · รายงานประจำเดือน ${moThLabel(d.mo)}</div></div><div style="position:absolute;left:70px;bottom:46px;font-size:14px;color:#E3F1F2">ELMO TECH CO., LTD. · สร้างเมื่อ ${fmtD(todayISO())}</div></div>`);
+  S.push(`<div style="${W}">${hd('KPI Summary',`คะแนนรวมถ่วงน้ำหนัก ${d.tot.toFixed(2)} / 5 · ได้ 4–5 คะแนน ${d.passN} จาก 8 ข้อ`)}${tbl(['KPI','ตัวชี้วัด','น้ำหนัก','ผลที่วัดได้','คะแนน','รายละเอียด'],d.rows.map(r=>[r.no,r.short||r.name,r.weight+'%',r.value==null?'–':(r.unit==='%'?Math.round(r.value)+'%':r.value+' '+(r.unit||'')),r.score==null?'–':r.score+'/5',(r.detail||'').slice(0,110)]),['50px','220px','70px','100px','70px',''])}</div>`);
+  S.push(`<div style="${W}">${hd('Follow-ups &amp; Customers','การติดตามตามนัด และการติดต่อบริษัทลูกค้าในเดือนนี้')}${row([tl(d.fu.due,'นัดติดตามในเดือน'),tl(d.fu.done,'ทำแล้ว'),tl(d.fu.over,'เลยกำหนด'),tl(d.fu.rate==null?'–':d.fu.rate+'%','อัตราทำตามนัด',1)])}${row([tl(d.act.companies,'บริษัทที่ติดต่อ'),tl(d.newCo,'บริษัทใหม่ที่เพิ่ม'),tl(d.newContacts,'ผู้ติดต่อใหม่')])}${d.act.topCo.length?`<div style="font-size:17px;font-weight:700;margin-top:24px">Top Companies</div>`+tbl(['บริษัท','ประเภท','ครั้งที่คุย'],d.act.topCo.slice(0,4).map(c=>[c.name,TYPE_NAME[c.type]||c.type||'-',c.n]),['','220px','120px']):''}</div>`);
+  S.push(`<div style="${W}">${hd('Activities',`คุยกับลูกค้า ${d.act.cust} ครั้ง · ประสานงานภายใน ${d.act.int} ครั้ง`)}<div style="display:flex;gap:48px;margin-top:30px">${bars(d.act.channels,'By Channel')}${bars(d.act.weeks.map(w=>['วันที่ '+w.l,w.n]),'By Week')}</div></div>`);
+  S.push(`<div style="${W}">${hd('Tasks Pipeline','งานลูกค้าที่รับเข้ามา ส่งต่อ Sales และงานที่ไม่สำเร็จ')}${row([tl(d.pipe.recv,'รับงานใหม่'),tl(d.pipe.hand,'ส่งต่อ Sales',1),tl(baht(d.pipe.handVal),'มูลค่าที่ส่งต่อ'),tl(d.pipe.lost,'ไม่สำเร็จ / ยกเลิก')])}<div style="display:flex;gap:40px;margin-top:26px">${bars(d.pipe.reasons,'Lost Reasons')}<div style="flex:1.2"><div style="font-size:17px;font-weight:700">Handed to Sales</div>${d.pipe.handList.length?tbl(['รหัส','ลูกค้า','ส่งต่อให้','มูลค่า'],d.pipe.handList.slice(0,6).map(h=>[h.code||'',h.cust||h.title||'',h.to,baht(h.val)])):'<div style="color:#6E6462;margin-top:10px">ยังไม่มีงานส่งต่อ Sales ในเดือนนี้</div>'}</div></div><div style="position:absolute;left:48px;bottom:46px;font-size:13px;color:#6E6462">งานอื่นๆ: รับเข้า ${d.other.recv} · เสร็จ ${d.other.done} · งานลูกค้าที่ยังเปิดอยู่ทั้งหมด ${d.pipe.open}</div></div>`);
+  S.push(`<div style="${W}">${hd('Next Month Plan',`นัดติดตามที่รออยู่ใน ${moThLabel(d.next.mo)}: ${d.next.n} รายการ`)}${d.next.list.length?tbl(['วันที่','ลูกค้า / งาน','เรื่องที่ติดตาม','ช่องทาง'],d.next.list.map(f=>[fmtD(f.date)+(f.time?' '+f.time:''),f.who,f.goal,f.ch]),['150px','','','110px']):'<div style="color:#6E6462;margin-top:20px;font-size:16px">ยังไม่มีนัดติดตามในเดือนถัดไป</div>'}</div>`);
+  return S;
+}
+async function moPDF(d){
+  toast('กำลังสร้าง PDF…');
+  await loadLib('https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js','html2canvas');
+  await loadLib('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js','jspdf');
+  const host=document.createElement('div');host.style.cssText='position:fixed;left:-20000px;top:0;width:1280px;z-index:-1';document.body.appendChild(host);
+  try{const pdf=new window.jspdf.jsPDF({orientation:'landscape',unit:'px',format:[1280,720],hotfixes:['px_scaling']});
+    const pages=moSlidesHTML(d);
+    for(let i=0;i<pages.length;i++){host.innerHTML=pages[i];const cv=await window.html2canvas(host.firstElementChild,{scale:2,backgroundColor:'#ffffff',logging:false});
+      if(i)pdf.addPage([1280,720],'landscape');pdf.addImage(cv.toDataURL('image/jpeg',0.92),'JPEG',0,0,1280,720)}
+    await saveFile(moFile(d,'pdf'),pdf.output('blob'))}
+  finally{host.remove()}
+}
+
+/* ===== Calendar — 2026-12-09 ===== */
+const CAL_DOW=['จ.','อ.','พ.','พฤ.','ศ.','ส.','อา.'];
+function calItems(P,s,e){
+  const own=ownSet(P),t=todayISO(),m={};const add=(d,x)=>{(m[d]=m[d]||[]).push(x)};
+  Object.values(S.followups).forEach(f=>{if(!f.date||f.date<s||f.date>e||f.status==='cancelled'||!fuMine(f,P,own))return;const c=S.customers[f.customerId],j=f.jobId&&S.jobs[f.jobId];
+    const st=f.status==='done'?'done':f.date<t?'over':f.date===t?'today':'next';
+    add(f.date,{k:'fu',st,time:f.time||'',t:c?(c.name+(c.company?' · '+c.company:'')):(j?(jobTitle(j)||j.code):'(ไม่ระบุ)'),sub:f.goal||'ติดตามลูกค้า',id:f.id,cid:f.customerId})});
+  Object.entries(S.jobs).forEach(([id,j])=>{if(!j.dueDate||j.dueDate<s||j.dueDate>e||CLOSED.has(j.status)||!jobMine(j,P))return;
+    add(j.dueDate,{k:'due',st:j.dueDate<t?'over':'due',time:'',t:jobTitle(j)||j.code,sub:`กำหนดเสร็จ · ${j.code||''}`,id:jid(j)||id})});
+  Object.values(S.logs).forEach(l=>{if(!l.date||l.date<s||l.date>e||!logMine(l,P))return;const c=S.customers[l.customerId],j=l.jobId&&S.jobs[l.jobId];
+    add(l.date,{k:'log',st:'log',time:l.time||'',t:c?(c.name+(c.company?' · '+c.company:'')):(j?(jobTitle(j)||j.code):'ประสานงานภายใน'),sub:[l.channel,l.summary||l.note||''].filter(Boolean).join(' · ').slice(0,80),cid:l.customerId})});
+  Object.values(m).forEach(a=>a.sort((x,y)=>({fu:0,due:1,log:2}[x.k]-{fu:0,due:1,log:2}[y.k])||(x.time||'').localeCompare(y.time||'')));
+  return m;
+}
+const calMon=d=>{const x=new Date(d);const w=(x.getDay()+6)%7;x.setDate(x.getDate()-w);return x};
+function calItemHTML(x,full){
+  const act=x.k==='fu'&&x.st!=='done'?`<button class="btn xs primary" data-act="fu-log" data-id="${x.id}">บันทึกผล</button>`:x.k==='due'?`<button class="btn xs" data-act="open-job" data-id="${esc(x.id)}">เปิดงาน</button>`:x.cid?`<button class="btn xs" data-act="open-cust" data-id="${x.cid}">ลูกค้า</button>`:'';
+  return `<div class="cali cal-${x.st}"><span class="cdot"></span><div class="cali-b"><div class="cali-t">${x.time?`<b>${esc(x.time)}</b> `:''}${esc(x.t)}</div>${full&&x.sub?`<div class="cali-s">${esc(x.sub)}</div>`:''}</div>${full?act:''}</div>`;
+}
+function renderCalendar(){
+  const box=$('#calBox');if(!box)return;const P=VIEW(),t=todayISO();
+  const view=UI.calView||ls.get('ccrm_calv')||'month';UI.calView=view;
+  let cur=UI.calCur||t;UI.calCur=cur;if(!UI.calSel)UI.calSel=t;
+  let s,e,days=[],title;
+  if(view==='month'){const [y,mo]=cur.split('-').map(Number),f=new Date(y,mo-1,1),l=new Date(y,mo,0);const st=calMon(f),en=calMon(l);en.setDate(en.getDate()+6);
+    for(let d=new Date(st);d<=en;d.setDate(d.getDate()+1))days.push(iso(d));title=`${MO_EN[mo-1]} ${y} · ${TH_MON[mo-1]} ${y+543}`}
+  else{const st=calMon(new Date(cur+'T00:00'));for(let i=0;i<7;i++){const d=new Date(st);d.setDate(st.getDate()+i);days.push(iso(d))}title=`${fmtD(days[0])} – ${fmtD(days[6])}`}
+  s=days[0];e=days[days.length-1];const it=calItems(P,s,e),curMo=cur.slice(0,7);
+  const cnt=k=>Object.values(it).flat().filter(x=>x.k==='fu'&&x.st===k).length;
+  const head=`<div class="card-h cal-h"><div class="seg"><button class="${view==='month'?'on':''}" data-act="cal-view" data-id="month">Month</button><button class="${view==='week'?'on':''}" data-act="cal-view" data-id="week">Week</button></div>
+    <button class="btn icon sm" data-act="cal-nav" data-id="-1" aria-label="ก่อนหน้า" title="ก่อนหน้า">‹</button><h2 class="cal-title">${title}</h2><button class="btn icon sm" data-act="cal-nav" data-id="1" aria-label="ถัดไป" title="ถัดไป">›</button><button class="btn sm" data-act="cal-nav" data-id="0">Today</button><span class="sp"></span>
+    <div class="cal-leg"><span class="cal-over"><i class="cdot"></i>เลยกำหนด</span><span class="cal-today"><i class="cdot"></i>วันนี้</span><span class="cal-next"><i class="cdot"></i>นัดติดตาม</span><span class="cal-due"><i class="cdot"></i>กำหนดเสร็จงาน</span><span class="cal-log"><i class="cdot"></i>คุยแล้ว</span><span class="cal-done"><i class="cdot"></i>ทำแล้ว</span></div></div>`;
+  let grid;
+  if(view==='month'){
+    grid=`<div class="calm"><div class="calm-dow">${CAL_DOW.map(x=>`<span>${x}</span>`).join('')}</div><div class="calm-g">${days.map(d=>{const a=it[d]||[],logs=a.filter(x=>x.k==='log'),main=a.filter(x=>x.k!=='log');
+      return `<button type="button" class="calc${d.slice(0,7)!==curMo?' out':''}${d===t?' today':''}${d===UI.calSel?' sel':''}" data-act="cal-day" data-id="${d}"><span class="calc-d">${+d.slice(8)}</span>
+        <span class="calc-l">${main.slice(0,3).map(x=>calItemHTML(x,false)).join('')}${main.length>3?`<span class="calc-more">+${main.length-3} รายการ</span>`:''}${logs.length?`<span class="calc-log"><i class="cdot"></i>คุย ${logs.length}</span>`:''}</span>
+        <span class="calc-dots">${a.slice(0,6).map(x=>`<i class="cdot cal-${x.st}"></i>`).join('')}</span></button>`}).join('')}</div></div>`;
+  }else{
+    grid=`<div class="calw">${days.map((d,i)=>{const a=it[d]||[];return `<div class="calw-c${d===t?' today':''}"><div class="calw-h"><b>${CAL_DOW[i]} ${+d.slice(8)}</b><span class="muted small">${TH_MON[+d.slice(5,7)-1]}</span></div>${a.length?a.map(x=>calItemHTML(x,true)).join(''):'<div class="muted small" style="padding:6px 2px">ไม่มีรายการ</div>'}</div>`}).join('')}</div>`;
+  }
+  const sel=UI.calSel,sa=calItems(P,sel,sel)[sel]||[];
+  const panel=view==='month'?`<div class="cal-p"><div class="cal-ph"><b>${fmtD(sel)}</b><span class="muted small">${sa.length?sa.length+' รายการ':''}</span></div>${sa.length?sa.map(x=>calItemHTML(x,true)).join(''):'<div class="muted small" style="padding:10px 0">ไม่มีรายการในวันนี้</div>'}</div>`:'';
+  box.innerHTML=head+`<div class="cal-body${view==='week'?' wk':''}">${grid}${panel}</div><div class="muted small" style="padding:8px 18px 14px">นัดติดตามเดือนนี้: เลยกำหนด ${cnt('over')} · วันนี้ ${cnt('today')} · รอติดตาม ${cnt('next')} · ทำแล้ว ${cnt('done')}</div>`;
+}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-act^="cal-"]');if(!b)return;const a=b.dataset.act,v=b.dataset.id;
+  if(a==='cal-view'){UI.calView=v;ls.set('ccrm_calv',v)}
+  else if(a==='cal-nav'){if(v==='0'){UI.calCur=todayISO();UI.calSel=todayISO()}else{const n=+v,c=new Date((UI.calCur||todayISO())+'T00:00');if(UI.calView==='week')c.setDate(c.getDate()+7*n);else{c.setDate(1);c.setMonth(c.getMonth()+n)}UI.calCur=iso(c)}}
+  else if(a==='cal-day'){if(e.target.closest('.cali button'))return;UI.calSel=v;if(v.slice(0,7)!==(UI.calCur||'').slice(0,7))UI.calCur=v}
+  renderCalendar()});
 
 init();
 </script>
