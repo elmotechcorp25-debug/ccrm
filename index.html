@@ -1340,6 +1340,50 @@ body:not([data-tab="dashboard"]) #moCard{display:none}
 }
 
 .guide .gb>h4{margin:16px 0 8px;font-size:14px;color:var(--p9);padding-bottom:4px;border-bottom:1px solid var(--line2)}.guide .gb>h4:first-of-type{margin-top:6px}
+
+body[data-tab="dashboard"] .card-h:has(>#planSeg){display:none}
+#moCard{margin-top:16px}
+
+.ptrow{display:flex;align-items:center;gap:10px;min-width:0}
+.navback{display:inline-flex;align-items:center;gap:4px;padding:4px 10px 4px 6px!important;color:var(--ink2)}
+.navback svg{flex:none}
+@media(max-width:700px){.navback span{display:none}.navback{padding:4px 6px!important}}
+
+/* compact forms + smooth scroll + calendar fit + sidebar spacing — 2026-12-09c */
+@media(min-width:761px){
+ .modal input[type=text],.modal input[type=search],.modal input[type=date],.modal input[type=time],.modal input[type=number],.modal input[type=email],.modal input[type=tel],.modal input[type=month],.modal input:not([type]),.modal select,
+ .tab input[type=text],.tab input[type=date],.tab input[type=number],.tab input[type=email],.tab input[type=tel],.tab input:not([type]),.tab select{min-height:36px;height:36px;padding:5px 10px;font-size:14px}
+ .modal textarea,.tab textarea{min-height:64px;padding:7px 10px;font-size:14px}
+ .modal label.f>input,.modal label.f>select,.modal label.f>textarea,.modal label.f>.dmy{margin-top:4px}
+ .modal .grid{gap:10px 12px}
+ .modal fieldset{padding:8px 14px 12px;margin:0 0 12px}
+ .modal legend{font-size:13.5px}
+ .mbody{padding:14px 18px}.mhead{padding:12px 18px}.mhead h2,.mhead h3{font-size:16px}
+ .modal .radio-card{padding:6px 12px;min-height:36px}
+ .modal .btn{min-height:34px}
+ .modal .actions{margin-top:12px}
+}
+/* tables: page scroll instead of inner scroll box */
+:root{--tbh:57px}
+.sbox{max-height:none!important;min-height:0!important;overflow:visible!important;overscroll-behavior:auto!important}
+@media(max-width:960px){.tbl.sbox{overflow-x:auto!important;overflow-y:visible!important}}
+.tbl.sbox:not(.as-cards) thead th{position:sticky;top:var(--tbh)!important;z-index:5}
+#hList.sbox .lmon{top:var(--tbh)!important;box-shadow:0 -10px 0 #fff}
+@media(max-width:960px){:root{--tbh:0px}}
+html{scroll-behavior:auto}
+/* calendar fits the screen */
+@media(min-width:701px){
+ .calc{min-height:max(64px,calc((100vh - 400px) / var(--calrows,6)))}
+ .cal-p{max-height:calc(100vh - 340px);overflow:auto;scrollbar-width:thin}
+ .calw-c{min-height:calc(100vh - 420px)}
+}
+@media(min-width:1101px){.cal-body{align-items:start}}
+/* sidebar: a little more breathing room when there is height */
+@media(min-width:961px) and (min-height:820px){
+ .side .tabs{gap:2px!important}
+ .side .tabs a{height:37px;min-height:37px}
+ .side .tabs .navg{padding:14px 10px 6px!important;margin-top:8px}
+}
 </style>
 </head>
 <body>
@@ -1392,10 +1436,9 @@ body:not([data-tab="dashboard"]) #moCard{display:none}
   <!-- แผนติดตาม -->
   <section id="tab-plan" class="tab">
     <div id="teamPrompt"></div>
-    <div class="card" id="moCard"></div>
     <div class="cols">
       <div class="card">
-        <div class="card-h"><div class="hdt"><h2>Follow-up Plan</h2><div class="small muted" id="planSub"></div></div><span class="sp"></span><button class="btn sm primary" data-act="new-task">+ งานโทรติดตามจาก Sales</button></div>
+        <div class="card-h"><div class="hdt"><h2 id="planTitle">Follow-up Plan</h2><div class="small muted" id="planSub"></div></div><span class="sp"></span><button class="btn sm primary" data-act="new-task">+ งานโทรติดตามจาก Sales</button></div>
         <div class="card-h" style="padding-top:0"><div class="seg" id="planSeg"></div></div>
         <div id="planList" style="margin-top:8px"></div>
       </div>
@@ -1406,11 +1449,12 @@ body:not([data-tab="dashboard"]) #moCard{display:none}
           <ul class="mini" id="ucList" style="margin-top:6px"></ul>
         </div>
         <div class="card">
-          <div class="card-h"><h2>Recent Activities</h2><span class="sp"></span><span class="small muted" id="feedSub"></span><a class="btn xs" href="#history" style="margin-left:8px">ดูทั้งหมด</a></div>
+          <div class="card-h"><h2>Recent Activities</h2><span class="sp"></span><span class="small muted" id="feedSub"></span><a class="btn xs" href="#history" style="margin-left:8px">ดูทั้งหมด → Activities</a></div>
           <ul class="feed" id="feed"></ul>
         </div>
       </div>
     </div>
+    <div class="card" id="moCard"></div>
   </section>
 
   <section id="tab-calendar" class="tab hidden"><div class="card cal-card" id="calBox"></div></section>
@@ -1716,10 +1760,10 @@ body:not([data-tab="dashboard"]) #moCard{display:none}
     </div></details>
 
     <details class="card" id="g5"><summary>5. แต่ละเมนูมีไว้ทำอะไร</summary><div class="gb">
-      <p class="gtip" style="margin-top:0">เมนูด้านซ้ายแบ่งเป็น 4 กลุ่ม · กดไอคอน ◧ ข้าง "ELMO CRM" เพื่อย่อ / ขยายเมนู · ตัวเลขแดงข้างเมนู = มีรายการเลยกำหนด (ส้ม = มีแค่ของวันนี้)</p>
+      <p class="gtip" style="margin-top:0">เมนูด้านซ้ายแบ่งเป็น 4 กลุ่ม · กดไอคอน ◧ ข้าง "ELMO CRM" เพื่อย่อ / ขยายเมนู · ตัวเลขแดงข้างเมนู = มีรายการเลยกำหนด (ส้ม = มีแค่ของวันนี้) · ปุ่ม <b>‹ Back</b> ข้างชื่อหน้า พากลับไปหน้าที่เปิดก่อนหน้า (ใช้ปุ่มย้อนกลับของเบราว์เซอร์หรือมือถือได้เหมือนกัน)</p>
       <h4>Workspace — งานประจำวัน</h4>
       <dl class="gdl">
-        <dt>Dashboard</dt><dd>หน้าแรกของระบบ: ตัวเลขสรุปวันนี้ (Overdue / Due Today / Next 7 Days / Open Tasks / Customers / Not Contacted) · การ์ด <b>Monthly Overview</b> เลือกเดือนได้ สรุป KPI 8 ข้อ, Follow-ups, Customers, Activities ตามช่องทาง และ Tasks Pipeline พร้อมเหตุผลที่ไม่สำเร็จ · ปุ่ม <b>PowerPoint</b> / <b>PDF</b> ส่งออก Monthly Report (ดูข้อ 7) · ด้านล่างมี Follow-up Plan และ Recent Activities ไว้ทำงานต่อได้ทันที · กดตัวเลข "Not Contacted" เพื่อเปิดรายชื่อ<b>บริษัท</b>ที่ยังไม่ได้คุยเดือนนี้</dd>
+        <dt>Dashboard</dt><dd>หน้าแรกของระบบ: ตัวเลขสรุปวันนี้ (Overdue / Due Today / Next 7 Days / Open Tasks / Customers / Not Contacted) · การ์ด <b>Monthly Overview</b> เลือกเดือนได้ สรุป KPI 8 ข้อ, Follow-ups, Customers, Activities ตามช่องทาง และ Tasks Pipeline พร้อมเหตุผลที่ไม่สำเร็จ · ปุ่ม <b>PowerPoint</b> / <b>PDF</b> ส่งออก Monthly Report (ดูข้อ 7) · การ์ด <b>Today's Priorities</b> แสดงงานเลยกำหนดและงานวันนี้ไม่เกิน 5 รายการ (กด "บันทึกผล" ได้เลย) และ <b>Recent Activities</b> 5 รายการล่าสุด · ดูรายการทั้งหมดได้ที่ Follow-ups / Activities · Monthly Overview อยู่ล่างสุดของหน้า · กดตัวเลข "Not Contacted" เพื่อเปิดรายชื่อ<b>บริษัท</b>ที่ยังไม่ได้คุยเดือนนี้</dd>
         <dt>Follow-ups</dt><dd>รายการนัดติดตามทั้งหมดแบบเต็มหน้า กรอง All / Overdue / Today / Next 7 Days · กด "บันทึกผล" เมื่อคุยเสร็จ หรือ "เลื่อน" เพื่อเปลี่ยนวันนัด</dd>
         <dt>Calendar</dt><dd>ดูนัดติดตาม กำหนดเสร็จงาน และการคุยกับลูกค้าในรูปปฏิทิน · สลับ Month / Week · กดวันที่เพื่อดูรายการของวันนั้น แล้วกด "บันทึกผล" ได้จากหน้าปฏิทินเลย · สี: แดง = เลยกำหนด, ส้ม = วันนี้, เขียวน้ำทะเล = นัดติดตาม, ม่วง = กำหนดเสร็จงาน, เทา = คุยแล้ว</dd>
         <dt>Tasks</dt><dd>งานลูกค้า และงานอื่นๆ ทั้งหมด เปลี่ยนสถานะได้ในตาราง กรอง Open / Handed to Sales / Lost / All คลิกแถวเพื่อเปิดรายละเอียด · ค้นหาตามโครงการ Owner และ Main Contractor ได้</dd>
@@ -2246,7 +2290,8 @@ let rq=0;
 function scheduleRender(){if(rq)return;rq=requestAnimationFrame(()=>{rq=0;renderAll()})}
 const TABS=['dashboard','plan','calendar','jobs','history','customers','directory','kpilog','overview','kpi','team','export','help'];
 const curTab=()=>{const h=location.hash.replace('#','');return TABS.includes(h)?h:'dashboard'};
-function route(){const dm=location.hash.match(/^#customer=([^&]+)/);if(dm){UI.pendingCust=decodeURIComponent(dm[1]);history.replaceState(null,'',location.pathname+location.search+'#customers')}const t=curTab();$$('.tabs a').forEach(a=>a.classList.toggle('on',a.dataset.tab===t));const sec=t==='dashboard'?'plan':t;$$('.tab').forEach(s=>s.classList.toggle('hidden',s.id!=='tab-'+sec));renderAll()}
+const NAVST=[];
+function route(){{const t0=curTab(),n=NAVST.length;if(NAVST[n-1]!==t0){if(n>1&&NAVST[n-2]===t0)NAVST.pop();else{NAVST.push(t0);if(NAVST.length>30)NAVST.shift()}}}const dm=location.hash.match(/^#customer=([^&]+)/);if(dm){UI.pendingCust=decodeURIComponent(dm[1]);history.replaceState(null,'',location.pathname+location.search+'#customers')}const t=curTab();$$('.tabs a').forEach(a=>a.classList.toggle('on',a.dataset.tab===t));const sec=t==='dashboard'?'plan':t;$$('.tab').forEach(s=>s.classList.toggle('hidden',s.id!=='tab-'+sec));renderAll()}
 window.addEventListener('hashchange',route);
 function go(tab){if(location.hash!=='#'+tab)location.hash=tab;else route()}
 function renderAll(){applyPerms();if(UI.kpiPop&&$('#kpiPop')&&!$('#modal').classList.contains('hidden')){const sy=$('#mbody').scrollTop;openKpiPop(UI.kpiPop);$('#mbody').scrollTop=sy}
@@ -2486,7 +2531,7 @@ function renderSide(){return;
    :`<p class="small muted" style="margin:6px 0 10px">เพิ่มรายชื่อ Sale Coordinator เพื่อแบ่งงานและประเมิน KPI รายคน</p><button class="btn sm primary admonly" data-act="edit-team" style="width:100%">เพิ่มทีม</button>`)+
    `<a class="sc-link" href="#team">ดูทีมขายและรายชื่อ Sales →</a>`;
 }
-const PAGE={dashboard:['Dashboard','ภาพรวมงานวันนี้ งานที่ต้องติดตาม ลูกค้าที่ยังไม่ได้ติดต่อ และการคุยล่าสุด'],plan:['Follow-ups','สิ่งที่ต้องทำวันนี้ เรียงจากด่วนที่สุด'],calendar:['Calendar','นัดติดตาม กำหนดเสร็จงาน และการคุยกับลูกค้า ในมุมมองปฏิทิน'],jobs:['Tasks','งานลูกค้าและงานภายในทั้งหมด พร้อมสถานะ'],customers:['Contacts','ผู้ติดต่อ การคุยล่าสุด และนัดครั้งถัดไป'],history:['Activities','กิจกรรมย้อนหลังเรียงตามเวลา'],directory:['Companies','บริษัทและผู้ติดต่อ จัดกลุ่มตามบริษัท'],kpilog:['KPI Tracking','เอกสาร ข้อร้องเรียน คำชม และแบบสำรวจ'],overview:['KPI Overview','ผลงาน KPI และสถานะงานของทีม'],kpi:['KPI Review','ใบประเมินตามแบบฟอร์ม HR พร้อมส่งออก Excel'],team:['Team Management','สมาชิกและสิทธิ์การใช้งาน'],export:['Reports & Export','รายงาน แบบประเมิน และสำรองข้อมูล'],help:['Help Center','วิธีใช้งานระบบทีละขั้น']};
+const PAGE={dashboard:['Dashboard','งานด่วนวันนี้ การคุยล่าสุด และภาพรวมประจำเดือน'],plan:['Follow-ups','สิ่งที่ต้องทำวันนี้ เรียงจากด่วนที่สุด'],calendar:['Calendar','นัดติดตาม กำหนดเสร็จงาน และการคุยกับลูกค้า ในมุมมองปฏิทิน'],jobs:['Tasks','งานลูกค้าและงานภายในทั้งหมด พร้อมสถานะ'],customers:['Contacts','ผู้ติดต่อ การคุยล่าสุด และนัดครั้งถัดไป'],history:['Activities','กิจกรรมย้อนหลังเรียงตามเวลา'],directory:['Companies','บริษัทและผู้ติดต่อ จัดกลุ่มตามบริษัท'],kpilog:['KPI Tracking','เอกสาร ข้อร้องเรียน คำชม และแบบสำรวจ'],overview:['KPI Overview','ผลงาน KPI และสถานะงานของทีม'],kpi:['KPI Review','ใบประเมินตามแบบฟอร์ม HR พร้อมส่งออก Excel'],team:['Team Management','สมาชิกและสิทธิ์การใช้งาน'],export:['Reports & Export','รายงาน แบบประเมิน และสำรองข้อมูล'],help:['Help Center','วิธีใช้งานระบบทีละขั้น']};
 function renderMeChip(){const box=$('#authBox');if(!box)return;let c=$('#meChip');if(!c){c=document.createElement('span');c.id='meChip';box.parentNode.insertBefore(c,box)}
   const me=member(ME());c.innerHTML=me?`<span class="hav xs" style="background:${mColor(me.id)}">${esc(ini(me.nick||me.name))}</span><span class="mename">${esc(me.nick?'คุณ'+me.nick:me.name)}</span>`:'';c.title=me?[me.name,me.position||'Sale Coordinator'].filter(Boolean).join(' · '):'';c.classList.toggle('hidden',!me)}
 /* Accordion บนการ์ดหน้า "ส่งออกข้อมูล": กดหัวการ์ดเพื่อย่อ/ขยาย */
@@ -2511,7 +2556,7 @@ function renderStats(){renderMeChip();renderSideUser();
   const who=me?`<span class="hav" style="background:${mColor(me.id)}">${esc(ini(me.nick||me.name))}</span><div class="hid"><h1 class="greet">${esc(me.nick?'คุณ'+me.nick:me.name)}</h1><div class="hsub">${me.nick?esc(me.name)+' · ':''}${esc(me.position||'Sale Coordinator')}${me.section?' · '+esc(me.section):''}</div><div class="hdate">${esc(dt)}</div></div>`
     :`<span class="hstack">${act.slice(0,4).map(m=>`<span class="hav sm" style="background:${mColor(m.id)}">${esc(ini(m.nick||m.name))}</span>`).join('')||'<span class="hav sm" style="background:#8c959f">?</span>'}</span><div class="hid"><h1 class="greet">ทีม Sale Coordinator</h1><div class="hsub">${act.length?act.map(m=>esc(m.nick||m.name)).join(' · '):'ยังไม่มีรายชื่อในทีม'}</div><div class="hdate">${esc(dt)}</div></div>`;
   const needMe=MY_UID&&confirmed.settings&&!ME();
-  $('#heroSub').innerHTML=(needMe?`<div class="mewarn"><span>บัญชี <b>${esc(AUTH_EMAIL||'นี้')}</b> ยังไม่ได้ผูกกับชื่อในทีม — ตั้งชื่อเพื่อให้ระบบแสดงชื่อ และนับงานเป็นของคุณ</span><button class="btn sm primary" data-act="whoami">${isAdmin()?'ตั้งชื่อของฉัน':'วิธีผูกบัญชี'}</button></div>`:'')+(P&&P!==ME()?`<div class="viewwarn"><span>กำลังดูข้อมูลของ <b>${esc((member(P)||{}).nick||(member(P)||{}).name||'')}</b> เท่านั้น — ข้อมูลของคนอื่นถูกซ่อนไว้</span>${ME()&&!isLead(member(ME()))?`<button class="btn sm" data-act="view-set" data-id="${ME()}">ดูของฉัน</button>`:''}<button class="btn sm primary" data-act="view-set" data-id="">ดูทั้งทีม</button></div>`:'')+`<div class="phead"><h1 class="ptitle">${esc(PAGE[curTab()]?PAGE[curTab()][0]:'')}</h1><div class="pdesc">${esc(PAGE[curTab()]?PAGE[curTab()][1]:'')}<span class="pmeta"> · ${esc(dt)}${P?' · ข้อมูลของ '+esc(mShort(P)):' · ทั้งทีม'}</span></div></div><div class="hpills">`+`${c.over?`<span class="hpill red">Overdue · ${c.over}</span>`:''}${c.today?`<span class="hpill amber">Due Today · ${c.today}</span>`:''}${!c.over&&!c.today?'<span class="hpill">All clear today</span>':''}</div>`;
+  $('#heroSub').innerHTML=(needMe?`<div class="mewarn"><span>บัญชี <b>${esc(AUTH_EMAIL||'นี้')}</b> ยังไม่ได้ผูกกับชื่อในทีม — ตั้งชื่อเพื่อให้ระบบแสดงชื่อ และนับงานเป็นของคุณ</span><button class="btn sm primary" data-act="whoami">${isAdmin()?'ตั้งชื่อของฉัน':'วิธีผูกบัญชี'}</button></div>`:'')+(P&&P!==ME()?`<div class="viewwarn"><span>กำลังดูข้อมูลของ <b>${esc((member(P)||{}).nick||(member(P)||{}).name||'')}</b> เท่านั้น — ข้อมูลของคนอื่นถูกซ่อนไว้</span>${ME()&&!isLead(member(ME()))?`<button class="btn sm" data-act="view-set" data-id="${ME()}">ดูของฉัน</button>`:''}<button class="btn sm primary" data-act="view-set" data-id="">ดูทั้งทีม</button></div>`:'')+`<div class="phead"><div class="ptrow">${NAVST.length>1?`<button class="btn sm navback" data-act="nav-back" title="ย้อนกลับไปหน้า ${esc((PAGE[NAVST[NAVST.length-2]]||[''])[0])}" aria-label="ย้อนกลับ"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg><span>Back</span></button>`:''}<h1 class="ptitle">${esc(PAGE[curTab()]?PAGE[curTab()][0]:'')}</h1></div><div class="pdesc">${esc(PAGE[curTab()]?PAGE[curTab()][1]:'')}<span class="pmeta"> · ${esc(dt)}${P?' · ข้อมูลของ '+esc(mShort(P)):' · ทั้งทีม'}</span></div></div><div class="hpills">`+`${c.over?`<span class="hpill red">Overdue · ${c.over}</span>`:''}${c.today?`<span class="hpill amber">Due Today · ${c.today}</span>`:''}${!c.over&&!c.today?'<span class="hpill">All clear today</span>':''}</div>`;
   renderSide();
   $('#stats').innerHTML=items.map(([k,v,l,cls])=>`<button class="stat ${cls} st-${k}" data-act="stat" data-id="${k}"><span class="sico">${STAT_ICON[k]}</span><span><div class="v">${v}</div><div class="l">${l}</div></span></button>`).join('');
 }
@@ -2525,25 +2570,30 @@ function renderPlan(){
   const cnt=k=>all.filter(f=>fuState(f)===k).length;
   $('#planSeg').innerHTML=[['all','All',all.length],['over','Overdue',cnt('over')],['today','Today',cnt('today')],['week','Next 7 Days',cnt('week')]]
     .map(([k,l,n])=>`<button class="${UI.plan===k?'on':''}" data-act="plan-filter" data-id="${k}">${l}<b>${n}</b></button>`).join('');
-  let html='',shownN=0,totN=0;const plim=UI.planLim||6;
+  const dash=curTab()==='dashboard';
+  let html='',shownN=0,totN=0;const plim=dash?5:(UI.planLim||6);
+  {const pt=$('#planTitle');if(pt)pt.textContent=dash?"Today's Priorities":'Follow-up Plan'}
   for(const [k,l,col] of groups){
-    if(UI.plan!=='all'&&UI.plan!==k)continue;
+    if(dash?(k!=='over'&&k!=='today'):(UI.plan!=='all'&&UI.plan!==k))continue;
     const fs=all.filter(f=>fuState(f)===k);if(!fs.length)continue;totN+=fs.length;
     const take=fs.slice(0,Math.max(0,plim-shownN));if(!take.length)continue;shownN+=take.length;
     html+=`<div class="group-h ${k}"><span class="dot" style="background:${col}"></span>${l} · ${fs.length}</div>`+take.map(fuItem).join('');
   }
-  if(html&&(totN>plim||plim>6))html+=`<div class="feedmore plmore">${totN>plim?`<button class="btn xs" data-act="plan-more">ดูเพิ่มอีก ${Math.min(6,totN-plim)} รายการ</button>`:''}${plim>6?`<button class="btn xs" data-act="plan-less">ย่อ</button>`:''}</div>`;
-  $('#planSub').textContent=totN>shownN?`แสดง ${shownN} จาก ${totN} รายการ`:totN?`${totN} รายการ`:'';
+  if(dash&&all.length)html+=`<div class="feedmore plmore"><a class="btn xs" href="#plan">ดูทั้งหมด ${all.length} รายการ → Follow-ups</a></div>`;
+  else if(html&&(totN>plim||plim>6))html+=`<div class="feedmore plmore">${totN>plim?`<button class="btn xs" data-act="plan-more">ดูเพิ่มอีก ${Math.min(6,totN-plim)} รายการ</button>`:''}${plim>6?`<button class="btn xs" data-act="plan-less">ย่อ</button>`:''}</div>`;
+  if(dash)$('#planSub').textContent=totN?`เลยกำหนดและวันนี้ ${totN} รายการ${totN>shownN?` · แสดง ${shownN}`:''}`:'';
+  else $('#planSub').textContent=totN>shownN?`แสดง ${shownN} จาก ${totN} รายการ`:totN?`${totN} รายการ`:'';
+  if(dash&&!totN)html=`<div class="empty"><b>ไม่มีงานค้างวันนี้</b>${all.length?`ยังมีนัดติดตามในวันถัดไป ${all.length} รายการ<div style="margin-top:8px"><a class="btn xs" href="#plan">ดูทั้งหมด → Follow-ups</a></div>`:''}</div>`;
   $('#planList').innerHTML=html||`<div class="empty"><b>${all.length?'ไม่มีรายการในช่วงนี้':'ยังไม่มีแผนติดตาม'}</b>${Object.keys(S.customers).length?'วางแผนได้จากหน้าข้อมูลลูกค้า หรือตอนบันทึกการคุย':'เริ่มจากกด "+ บันทึก" มุมขวาบน'}</div>`;
   const uc=uncontacted(P);
   $('#ucSeg').innerHTML=[['ใหม่',TYPE_NAME['ใหม่']],['เก่า',TYPE_NAME['เก่า']]].map(([k,l])=>`<button class="${UI.uc===k?'on':''}" data-act="uc-filter" data-id="${k}">${l}<b>${uc.filter(g=>g.type===k).length}</b></button>`).join('');
   const allCo=coGroups(scopedCustomers(P).map(c=>[c.id,c])),ul=uc.filter(g=>g.type===UI.uc);{const tot=allCo.filter(g=>g.type===UI.uc).length;$('#ucTip').innerHTML=itip(tot?`${TYPE_NAME[UI.uc]}: ติดต่อแล้ว ${tot-ul.length} จาก ${tot} บริษัท · นับ KPI ข้อ ${UI.uc==='ใหม่'?6:5} · นับเป็นบริษัท — คุยกับผู้ติดต่อคนใดก็ได้ในบริษัท 1 ครั้ง = ติดต่อบริษัทนั้นแล้ว`:`ยังไม่มี${TYPE_NAME[UI.uc]}ในระบบ`,1)}
   $('#ucList').innerHTML=ul.length?ul.slice(0,30).map(g=>`<li><div style="min-width:0"><b class="uco">${esc(g.name)}</b><div class="small muted ucp">${g.items.slice(0,4).map(c=>`<button class="namelink" data-act="open-cust" data-id="${c.id}">${esc(c.name||'')}</button>`).join(' · ')}${g.items.length>4?` และอีก ${g.items.length-4} คน`:''}</div></div><button class="btn xs" data-act="log-for-cust" data-id="${g.ids[0]}">บันทึก</button></li>`).join('')+(ul.length>30?`<li class="muted small">และอีก ${ul.length-30} บริษัท</li>`:'')
     :`<li class="muted small" style="justify-content:center">${allCo.some(g=>g.type===UI.uc)?'ติดต่อครบทุกบริษัทแล้วเดือนนี้ 🎉':'–'}</li>`;
-  const allLogs=list('logs').filter(l=>logMine(l,P)).sort((a,b)=>byDT(b,a)),flim=UI.feedLim||FEED0(),logs=allLogs.slice(0,flim);
+  const allLogs=list('logs').filter(l=>logMine(l,P)).sort((a,b)=>byDT(b,a)),flim=curTab()==='dashboard'?5:(UI.feedLim||FEED0()),logs=allLogs.slice(0,flim);
   $('#feedSub').textContent=allLogs.length?`${logs.length} จาก ${allLogs.length} รายการ`:'';
   $('#feed').classList.toggle('solo',activeTeam().length<=1||!!P);
-  $('#feed').innerHTML=logs.length?logs.map(l=>feedItem(l,true)).join('')+((allLogs.length>flim||flim>FEED0())?`<li class="feedmore">${allLogs.length>flim?`<button class="btn xs" data-act="feed-more">ดูเพิ่มอีก ${Math.min(5,allLogs.length-flim)} รายการ</button>`:''}${flim>5?`<button class="btn xs" data-act="feed-less">ย่อ</button>`:''}</li>`:''):'<li class="muted small" style="border:none">ยังไม่มีบันทึกการคุย</li>';
+  $('#feed').innerHTML=logs.length?logs.map(l=>feedItem(l,true)).join('')+((curTab()!=='dashboard')&&(allLogs.length>flim||flim>FEED0())?`<li class="feedmore">${allLogs.length>flim?`<button class="btn xs" data-act="feed-more">ดูเพิ่มอีก ${Math.min(5,allLogs.length-flim)} รายการ</button>`:''}${flim>5?`<button class="btn xs" data-act="feed-less">ย่อ</button>`:''}</li>`:''):'<li class="muted small" style="border:none">ยังไม่มีบันทึกการคุย</li>';
 }
 function fuItem(f){
   const s=fuState(f),[,m,d]=(f.date||'--').split('-'),j=f.jobId&&S.jobs[f.jobId],c=S.customers[f.customerId];
@@ -4434,7 +4484,7 @@ function renderCalendar(){
     <div class="cal-leg"><span class="cal-over"><i class="cdot"></i>เลยกำหนด</span><span class="cal-today"><i class="cdot"></i>วันนี้</span><span class="cal-next"><i class="cdot"></i>นัดติดตาม</span><span class="cal-due"><i class="cdot"></i>กำหนดเสร็จงาน</span><span class="cal-log"><i class="cdot"></i>คุยแล้ว</span><span class="cal-done"><i class="cdot"></i>ทำแล้ว</span></div></div>`;
   let grid;
   if(view==='month'){
-    grid=`<div class="calm"><div class="calm-dow">${CAL_DOW.map(x=>`<span>${x}</span>`).join('')}</div><div class="calm-g">${days.map(d=>{const a=it[d]||[],logs=a.filter(x=>x.k==='log'),main=a.filter(x=>x.k!=='log');
+    grid=`<div class="calm" style="--calrows:${days.length/7}"><div class="calm-dow">${CAL_DOW.map(x=>`<span>${x}</span>`).join('')}</div><div class="calm-g">${days.map(d=>{const a=it[d]||[],logs=a.filter(x=>x.k==='log'),main=a.filter(x=>x.k!=='log');
       return `<button type="button" class="calc${d.slice(0,7)!==curMo?' out':''}${d===t?' today':''}${d===UI.calSel?' sel':''}" data-act="cal-day" data-id="${d}"><span class="calc-d">${+d.slice(8)}</span>
         <span class="calc-l">${main.slice(0,3).map(x=>calItemHTML(x,false)).join('')}${main.length>3?`<span class="calc-more">+${main.length-3} รายการ</span>`:''}${logs.length?`<span class="calc-log"><i class="cdot"></i>คุย ${logs.length}</span>`:''}</span>
         <span class="calc-dots">${a.slice(0,6).map(x=>`<i class="cdot cal-${x.st}"></i>`).join('')}</span></button>`}).join('')}</div></div>`;
@@ -4450,6 +4500,24 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-act^="cal-
   else if(a==='cal-nav'){if(v==='0'){UI.calCur=todayISO();UI.calSel=todayISO()}else{const n=+v,c=new Date((UI.calCur||todayISO())+'T00:00');if(UI.calView==='week')c.setDate(c.getDate()+7*n);else{c.setDate(1);c.setMonth(c.getMonth()+n)}UI.calCur=iso(c)}}
   else if(a==='cal-day'){if(e.target.closest('.cali button'))return;UI.calSel=v;if(v.slice(0,7)!==(UI.calCur||'').slice(0,7))UI.calCur=v}
   renderCalendar()});
+
+
+document.addEventListener('click',e=>{const b=e.target.closest('[data-act="nav-back"]');if(!b)return;e.preventDefault();
+  if(NAVST.length>1)go(NAVST[NAVST.length-2])});
+
+
+/* topbar height for sticky table headers */
+(function(){const set=()=>{const t=document.querySelector('.topbar');if(t&&getComputedStyle(t).position==='sticky')document.documentElement.style.setProperty('--tbh',t.offsetHeight+'px')};window.addEventListener('resize',set);setTimeout(set,0);setTimeout(set,800)})();
+/* back button (browser / phone) closes an open window first */
+(function(){let OV=0,IGN=0;
+ const anyOpen=()=>!$('#modal').classList.contains('hidden')||$('#drawer').classList.contains('open');
+ const push=()=>{if(OV||!anyOpen())return;OV=1;try{history.pushState({ccrmOv:1},'',location.href)}catch(e){OV=0}};
+ const check=()=>{const h0=location.hash;setTimeout(()=>{if(OV&&!anyOpen()){OV=0;if(history.state&&history.state.ccrmOv&&location.hash===h0){IGN=1;history.back()}}},350)};
+ ['openModal','closeModal','openDrawer','closeDrawer'].forEach(n=>{try{const f=eval(n);if(typeof f==='function'){const g=function(){const r=f.apply(this,arguments);if(/^open/.test(n))push();else check();return r};eval(n+'=g')}}catch(e){}});
+ window.addEventListener('popstate',e=>{if(IGN){IGN=0;return}if(!OV){if(e.state&&e.state.ccrmOv&&!anyOpen()){IGN=1;history.back()}return}OV=0;
+   if(!$('#modal').classList.contains('hidden'))closeModal();else if($('#drawer').classList.contains('open'))closeDrawer();
+   setTimeout(push,0)});
+})();
 
 init();
 </script>
