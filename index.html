@@ -1351,8 +1351,8 @@ body[data-tab="dashboard"] .card-h:has(>#planSeg){display:none}
 
 /* compact forms + smooth scroll + calendar fit + sidebar spacing — 2026-12-09c */
 @media(min-width:761px){
- .modal input[type=text],.modal input[type=search],.modal input[type=date],.modal input[type=time],.modal input[type=number],.modal input[type=email],.modal input[type=tel],.modal input[type=month],.modal input:not([type]),.modal select,
- .tab input[type=text],.tab input[type=date],.tab input[type=number],.tab input[type=email],.tab input[type=tel],.tab input:not([type]),.tab select{min-height:36px;height:36px;padding:5px 10px;font-size:14px}
+ .modal input[type=text],.modal input[type=search],.modal input[type=date],.modal input[type=time],.modal input[type=number],.modal input[type=email],.modal input[type=tel],.modal input[type=month],.modal input:not([type]),.modal select:not(.pillsel),
+ .tab label.f>input[type=text],.tab label.f>input[type=date],.tab label.f>input[type=number],.tab label.f>input[type=email],.tab label.f>input[type=tel],.tab label.f>input:not([type]),.tab label.f>select{min-height:36px;height:36px;padding:5px 10px;font-size:14px}
  .modal textarea,.tab textarea{min-height:64px;padding:7px 10px;font-size:14px}
  .modal label.f>input,.modal label.f>select,.modal label.f>textarea,.modal label.f>.dmy{margin-top:4px}
  .modal .grid{gap:10px 12px}
@@ -1412,6 +1412,36 @@ html{scroll-behavior:auto}
 }
 
 body.sidec .side .tabs a>#planBadge,body.sidec .side .tabs a>#jobsBadge{display:contents!important}
+
+/* status colour system (one palette for badges and status pickers) — 2026-12-14 */
+.badge.b-new,.pillsel.b-new{background-color:#EEF1F4!important;color:#44505C!important}
+.badge.b-prog,.pillsel.b-prog{background-color:var(--p1)!important;color:var(--p9)!important}
+.badge.b-wait,.pillsel.b-wait{background-color:var(--amberbg)!important;color:#8A5A00!important}
+.badge.b-done,.pillsel.b-done{background-color:#E5F3EA!important;color:#1E6B3A!important}
+.badge.b-lost,.pillsel.b-lost{background-color:var(--redbg)!important;color:var(--red-ink)!important}
+.badge.b-cancel,.pillsel.b-cancel{background-color:#F1F1F1!important;color:#6E6462!important}
+.badge.b-new,.badge.b-prog,.badge.b-wait,.badge.b-done,.badge.b-lost,.badge.b-cancel{box-shadow:none!important;border-color:transparent!important}
+select.pillsel{height:28px!important;min-height:28px!important;padding:0 26px 0 11px!important;font-size:12.5px!important;font-weight:600;line-height:28px;border:0!important;box-shadow:none!important;background-position:right 9px center!important}
+select.pillsel:focus-visible{outline:2px solid var(--p);outline-offset:1px}
+
+/* unified control sizes — 2026-12-14 */
+.btn{border-radius:8px!important}
+.btn:not(.sm):not(.xs):not(.icon){min-height:36px!important;padding-top:6px;padding-bottom:6px}
+.btn.sm{min-height:32px!important;height:auto;padding:4px 12px!important;font-size:13px!important}
+.btn.xs{min-height:26px!important;padding:2px 9px!important;font-size:12px!important}
+.card-h .btn.sm,.card-h select,.card-h input[type=search],.card-h input[type=text],.card-h input:not([type]),.toolbar select,.toolbar input,.filters select,.filters input{min-height:36px!important;height:36px!important;font-size:14px}
+.card-h .btn.sm{height:36px!important}
+.tab select:not(.pillsel),.tab input[type=search],.tab input.hsearch,.tab input[id$="Search"]{height:36px!important;min-height:36px!important;padding-top:4px;padding-bottom:4px;font-size:14px}
+.seg button{min-height:30px!important;height:30px;padding-top:0!important;padding-bottom:0!important;display:inline-flex;align-items:center;justify-content:center}
+.seg.vt button{width:40px}
+.badge{min-height:22px;line-height:20px;padding:1px 9px;font-size:12px!important;display:inline-flex;align-items:center;vertical-align:middle}
+@media (pointer:coarse),(max-width:1100px){.btn.sm,.btn.xs{min-height:36px!important}.seg button{min-height:36px!important;height:36px}}
+
+.badge{box-sizing:border-box;height:22px;min-height:22px}
+.tab .dmy input,.modal .dmy input,.tab .dmy,.modal .dmy{height:36px!important;min-height:36px!important}
+.tab .dmy input,.modal .dmy input{padding-top:4px!important;padding-bottom:4px!important;font-size:14px}
+
+#moSel{width:auto!important;min-width:170px;max-width:240px}
 </style>
 </head>
 <body>
@@ -1990,7 +2020,7 @@ const APPT_TYPES=['Survey หน้างาน','ประชุมร่วม
 /* โครงการ / Owner / Main Contractor ของงาน — ใช้แสดงในตาราง แผงลูกค้า รายงาน */
 const projLine=j=>j?[j.project,j.owner?'Owner: '+j.owner:'',j.mainContractor?'MC: '+j.mainContractor:''].filter(Boolean).join(' · '):'';
 const projText=j=>j?[j.project?'โครงการ: '+j.project:'',j.owner?'Owner: '+j.owner:'',j.mainContractor?'Main Contractor: '+j.mainContractor:'',j.apptType?'ประเภทนัดหมาย: '+j.apptType:''].filter(Boolean):[];
-const STATUS_CLS={'ใหม่':'b-blue','กำลังดำเนินการ':'b-green','รอข้อมูลลูกค้า':'b-amber','ส่งใบเสนอราคาแล้ว':'b-green','ติดตามผล':'b-amber','ปิดการขายได้':'b-green','ส่งต่อ Sales':'b-green','ไม่สำเร็จ':'b-red','ยกเลิก':'b-red','รอข้อมูล':'b-amber','เสร็จสิ้น':'b-green'};
+const STATUS_CLS={'ใหม่':'b-new','กำลังดำเนินการ':'b-prog','รอข้อมูลลูกค้า':'b-wait','ส่งใบเสนอราคาแล้ว':'b-prog','ติดตามผล':'b-wait','ปิดการขายได้':'b-done','ส่งต่อ Sales':'b-done','ไม่สำเร็จ':'b-lost','ยกเลิก':'b-cancel','รอข้อมูล':'b-wait','เสร็จสิ้น':'b-done'};
 const STATUS_BG={'b-blue':'#eef0ff','b-green':'#e9f2f6','b-amber':'#fff4e2','b-red':'#fee2e2'};
 const STATUS_FG={'b-blue':'#4f46e5','b-green':'#165e63','b-amber':'#b45309','b-red':'#dc2626'};
 const STATUS_BAR={'ใหม่':'#6366f1','กำลังดำเนินการ':'#1e7b81','รอข้อมูลลูกค้า':'#e0a030','ส่งใบเสนอราคาแล้ว':'#5aa3bd','ติดตามผล':'#d38a1a','เสร็จสิ้น':'#2a979d','ปิดการขายได้':'#165e63','ส่งต่อ Sales':'#165e63','ไม่สำเร็จ':'#d35b5b','ยกเลิก':'#b9c2be'};
@@ -2704,7 +2734,7 @@ function renderJobs(){
     <td>${jobWhoC(j)}</td>
     <td>${jobWhatC(j)}</td>
     <td><div class="l1">${jobCoords(j).length?jobCoords(j).map(mChip).join(' '):esc(j.coordinator||'–')}</div>${j.assigner?`<div class="small muted l2">จาก ${esc(j.assigner)}</div>`:''}</td>
-    <td><select class="pillsel" aria-label="สถานะงาน" data-act="job-status" data-id="${jid(j)}" style="background-color:${STATUS_BG[cls]||'#eef2f0'};color:${STATUS_FG[cls]||'#3b4a44'}">${opts(stO(isCustJob(j)?JOB_STATUS:INT_STATUS,isCustJob(j)?'c':'i'),j.status)}</select></td>
+    <td><select class="pillsel ${cls}" aria-label="สถานะงาน" data-act="job-status" data-id="${jid(j)}">${(()=>{const L=stO(isCustJob(j)?JOB_STATUS:INT_STATUS,isCustJob(j)?'c':'i');if(j.status&&!L.some(o=>(Array.isArray(o)?o[0]:o)===j.status))L.unshift([j.status,stJ(j)]);return opts(L,j.status)})()}</select></td>
     <td>${fuCell(ix.pendingByJob[j.id])}</td></tr>`}).join('')
     :`<tr><td colspan="7" class="empty">${emptyWhy({total:list('jobs').length,label:'งาน',P,per:per?$('#jobPer').options[$('#jobPer').selectedIndex].text:'',seg:UI.job!=='all'&&all.length?`แท็บ "${(segs.find(x=>x[0]===UI.job)||[])[1]||''}"`:'',q,extra:[kf?'ประเภทงาน':'',mf?'Main Contractor':''].filter(Boolean),reset:'jobs-reset',start:'กด "+ งานใหม่" ด้านบนเพื่อเริ่ม'})}</td></tr>`;
   $('#jobMore').innerHTML=pg.bar;
@@ -3156,7 +3186,7 @@ function renderOverview(){
   const allJ=Object.values(S.jobs).filter(j=>jobMine(j,P)),jobs=allJ.filter(isCustJob),ij=allJ.filter(j=>!isCustJob(j));
   const maxN=Math.max(1,...JOB_STATUS.map(s=>jobs.filter(j=>(STATUS_MAP_C[j.status]||j.status)===s).length));
   $('#ovPipeN').textContent=jobs.length?`ทั้งหมด ${jobs.length} งาน`:'';
-  const GSH=['#b9e3e5','#6fdd8b','#5bbdc2','#2a979d','#1e7b81','#165e63','#0f4448','#0a4a1f'],gsh=st=>({'ไม่สำเร็จ':'#d35b5b','ยกเลิก':'#b9c2be'})[st]||GSH[JOB_STATUS.indexOf(st)%GSH.length];
+  const GSH=['#b9e3e5','#6fdd8b','#5bbdc2','#2a979d','#1e7b81','#165e63','#0f4448','#0a4a1f'],gsh=st=>({'ใหม่':'#9AA6B2','กำลังดำเนินการ':'#1E7B81','รอข้อมูลลูกค้า':'#E0A100','ส่งต่อ Sales':'#2E8B57','ไม่สำเร็จ':'#d35b5b','ยกเลิก':'#b9c2be'})[st]||GSH[Math.max(0,JOB_STATUS.indexOf(st))%GSH.length];
   const pipe=JOB_STATUS.map(st=>{const js=jobs.filter(j=>(STATUS_MAP_C[j.status]||j.status)===st);return{st,n:js.length,v:js.reduce((a,j)=>a+(Number(j.value)||0),0)}}).filter(x=>x.n);
   $('#ovPipe').innerHTML=jobs.length?`<div class="pstack">${pipe.map(x=>`<i style="width:${x.n/jobs.length*100}%;background:${gsh(x.st)}" title="${esc(stL(x.st))}: ${x.n}"></i>`).join('')}</div>
     <div class="pchips">${pipe.map(x=>`<div class="pchip"><i style="background:${gsh(x.st)}"></i><span>${esc(stL(x.st))}</span><b>${x.n}</b><span class="muted small">${Math.round(x.n/jobs.length*100)}%${x.v?' · '+fmtTHB(x.v):''}</span></div>`).join('')}</div>`
@@ -4341,7 +4371,7 @@ function moPeriod(key){const n=new Date(),Y=n.getFullYear(),M=n.getMonth(),t=tod
   else if(k==='Y'){const y=+v;s=`${y}-01-01`;e=`${y}-12-31`;th=`ปี ${y+543}`;en=`Year ${y}`;kind='Annual'}
   else{const mo=v||t.slice(0,7);const [y,m]=mo.split('-').map(Number);s=mo+'-01';e=iso(new Date(y,m,0));th=moThLabel(mo);en=moEnLabel(mo);kind='Monthly';key='M:'+mo}
   return{key,s,e,th,en,kind,mos:monthsIn(s,e)}}
-function moOptions(cur){const n=new Date(),Y=n.getFullYear(),q0=Math.floor(n.getMonth()/3)+1,o=(v,l)=>`<option value="${v}"${v===cur?' selected':''}>${l}</option>`;
+function moOptions(cur){const n=new Date(),Y=n.getFullYear(),q0=Math.floor(n.getMonth()/3)+1;let done=false;const o=(v,l)=>{const sel=!done&&v===cur;if(sel)done=true;return `<option value="${v}"${sel?' selected':''}>${l}</option>`};
   let h='<optgroup label="Quick range">'+o('M:'+moList()[0],'This Month')+o('M:'+moList()[1],'Last Month')+o('R:3','Last 3 Months')+o('R:6','Last 6 Months')+o('R:12','Last 12 Months')+o('Y:'+Y,'This Year · ปี '+(Y+543))+'</optgroup>';
   h+='<optgroup label="Quarter">';for(let y=Y;y>=Y-1;y--)for(let q=(y===Y?q0:4);q>=1;q--)h+=o(`Q:${y}-${q}`,`Q${q} ${y} · ไตรมาส ${q}/${y+543}`);h+='</optgroup>';
   h+='<optgroup label="Month">'+moList().map(m=>o('M:'+m,moThLabel(m))).join('')+'</optgroup>';
@@ -4549,13 +4579,17 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-act="nav-b
 /* topbar height for sticky table headers */
 (function(){const set=()=>{const t=document.querySelector('.topbar');if(t&&getComputedStyle(t).position==='sticky')document.documentElement.style.setProperty('--tbh',t.offsetHeight+'px')};window.addEventListener('resize',set);setTimeout(set,0);setTimeout(set,800)})();
 /* back button (browser / phone) closes an open window first */
-(function(){let OV=0,IGN=0;
+(function(){let OV=0,IGNU=0;
  const anyOpen=()=>!$('#modal').classList.contains('hidden')||$('#drawer').classList.contains('open');
- const push=()=>{if(OV||!anyOpen())return;OV=1;try{history.pushState({ccrmOv:1},'',location.href)}catch(e){OV=0}};
- const check=()=>{const h0=location.hash;setTimeout(()=>{if(OV&&!anyOpen()){OV=0;if(history.state&&history.state.ccrmOv&&location.hash===h0){IGN=1;history.back()}}},350)};
+ const isOv=()=>!!(history.state&&history.state.ccrmOv);
+ const push=()=>{if(OV||!anyOpen())return;const w=IGNU-Date.now();if(w>0){setTimeout(push,w+20);return}OV=1;try{history.pushState({ccrmOv:1},'',location.href)}catch(e){OV=0}};
+ const goBack=()=>{IGNU=Date.now()+700;history.back()};
+ const check=()=>{const h0=location.hash;setTimeout(()=>{if(OV&&!anyOpen()){OV=0;if(isOv()&&location.hash===h0)goBack()}},350)};
  ['openModal','closeModal','openDrawer','closeDrawer'].forEach(n=>{try{const f=eval(n);if(typeof f==='function'){const g=function(){const r=f.apply(this,arguments);if(/^open/.test(n))push();else check();return r};eval(n+'=g')}}catch(e){}});
- window.addEventListener('popstate',e=>{if(IGN){IGN=0;return}if(!OV){if(e.state&&e.state.ccrmOv&&!anyOpen()){IGN=1;history.back()}return}OV=0;
-   if(!$('#modal').classList.contains('hidden'))closeModal();else if($('#drawer').classList.contains('open'))closeDrawer();
+ window.addEventListener('popstate',()=>{
+   if(Date.now()<IGNU){if(anyOpen()&&!isOv()){OV=0;setTimeout(push,IGNU-Date.now()+20)}return}
+   if(!OV){if(isOv()&&!anyOpen())goBack();return}
+   OV=0;if(!$('#modal').classList.contains('hidden'))closeModal();else if($('#drawer').classList.contains('open'))closeDrawer();
    setTimeout(push,0)});
 })();
 
