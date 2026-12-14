@@ -2127,6 +2127,8 @@ const ME=()=>{const em=(AUTH_EMAIL||'').toLowerCase();const m=(MY_UID&&team().fi
 const ADMIN_EMAILS=['elmotech.corp25@gmail.com'];
 const isAdmin=()=>!SB||ADMIN_EMAILS.includes((AUTH_EMAIL||'').trim().toLowerCase());
 const isGM=()=>!!SB&&!isAdmin()&&isLead(member(ME()));
+/* ชื่อที่แสดงของบัญชีแอดมิน: แสดงเป็น "Admin" (เปลี่ยนเฉพาะการแสดงผล ไม่กระทบ ME()/สิทธิ์/ข้อมูล) */
+const isAdminDisp=()=>!!SB&&isAdmin();
 const ADMIN_ACTS=new Set(['edit-labels','edit-team','add-member','add-lead','edit-member','edit-sales','ex-restore']);
 const WRITE_ACTS=new Set(['kpi-job-done','kpi-edit-cust','kpi-edit-job','kpi-edit-kl','hub','hub-go','new-job','quick-other','job-for-cust','edit-job','del-job','new-cust','edit-cust','del-cust','log-for-cust','new-log','edit-log','del-log','crm-ok','kl-resp','edit-kl','del-kl','new-fu','fu-log','fu-move','new-task','report-log','log-for-job','fu-for-job','dir-import','dir-edit','whoami']);
 const MSG_GM='GM (View only) · แก้ไขไม่ได้',MSG_ADMIN='Admin only · เฉพาะแอดมินแก้ไขได้';
@@ -2591,15 +2593,15 @@ function renderSide(){return;
 }
 const PAGE={dashboard:['Dashboard','งานด่วนวันนี้ การคุยล่าสุด และภาพรวมประจำเดือน'],plan:['Follow-ups','สิ่งที่ต้องทำวันนี้ เรียงจากด่วนที่สุด'],calendar:['Calendar','นัดติดตาม กำหนดเสร็จงาน และการคุยกับลูกค้า ในมุมมองปฏิทิน'],jobs:['Tasks','งานลูกค้าและงานภายในทั้งหมด พร้อมสถานะ'],customers:['Contacts','ผู้ติดต่อ การคุยล่าสุด และนัดครั้งถัดไป'],history:['Activities','กิจกรรมย้อนหลังเรียงตามเวลา'],directory:['Companies','บริษัทและผู้ติดต่อ จัดกลุ่มตามบริษัท'],kpilog:['KPI Tracking','เอกสาร ข้อร้องเรียน คำชม และแบบสำรวจ'],overview:['KPI Overview','ผลงาน KPI และสถานะงานของทีม'],kpi:['KPI Review','ใบประเมินตามแบบฟอร์ม HR พร้อมส่งออก Excel'],team:['Team Management','สมาชิกและสิทธิ์การใช้งาน'],export:['Reports & Export','รายงาน แบบประเมิน และสำรองข้อมูล'],help:['Help Center','วิธีใช้งานระบบทีละขั้น']};
 function renderMeChip(){const box=$('#authBox');if(!box)return;let c=$('#meChip');if(!c){c=document.createElement('span');c.id='meChip';box.parentNode.insertBefore(c,box)}
-  const me=member(ME()),em=AUTH_EMAIL||'';const nm=me?(me.nick?'คุณ'+me.nick:me.name):(em?em.split('@')[0]:'');c.setAttribute('role','button');c.tabIndex=0;c.dataset.act='umenu';c.setAttribute('aria-haspopup','menu');c.innerHTML=nm?`<span class="hav xs" style="background:${me?mColor(me.id):'#8c959f'}">${esc(ini(me?(me.nick||me.name):nm))}</span><span class="mename">${esc(nm)}</span><svg class="mecar" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>`:'';c.title='บัญชีของฉัน';c.classList.toggle('hidden',!nm)}
+  const me=member(ME()),em=AUTH_EMAIL||'',ad=isAdminDisp();const nm=ad?'Admin':me?(me.nick?'คุณ'+me.nick:me.name):(em?em.split('@')[0]:'');c.setAttribute('role','button');c.tabIndex=0;c.dataset.act='umenu';c.setAttribute('aria-haspopup','menu');c.innerHTML=nm?`<span class="hav xs" style="background:${me?mColor(me.id):'#8c959f'}">${esc(ad?'A':ini(me?(me.nick||me.name):nm))}</span><span class="mename">${esc(nm)}</span><svg class="mecar" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>`:'';c.title='บัญชีของฉัน';c.classList.toggle('hidden',!nm)}
 /* Accordion บนการ์ดหน้า "ส่งออกข้อมูล": กดหัวการ์ดเพื่อย่อ/ขยาย */
 $$('#tab-export .card').forEach(c=>{if(c.querySelector(':scope>.card-h'))c.classList.add('acc-card')});
 document.addEventListener('click',e=>{const h=e.target.closest('.acc-card>.card-h');if(!h||e.target.closest('button,a,input,select,label,textarea'))return;const c=h.parentElement;c.classList.toggle('collapsed');h.setAttribute('aria-expanded',String(!c.classList.contains('collapsed')))});
 function renderSideUser(){const box=$('#sideUser');if(!box)return;const me=member(ME()),em=AUTH_EMAIL||'',rt=isAdmin()&&SB?'Admin':isGM()?'GM (View only)':'';
   if(!me&&!em){box.classList.add('hidden');return}box.classList.remove('hidden');
-  const nm=me?(me.nick?'คุณ'+me.nick:me.name):em.split('@')[0];
-  box.title=[me&&me.name,me&&(me.position||'Sale Coordinator'),em].filter(Boolean).join(' · ');
-  box.innerHTML=`<span class="hav su-av" style="background:${me?mColor(me.id):'#8c959f'}">${esc(ini(me?(me.nick||me.name):nm))}</span><div class="su-b"><div class="su-n">${esc(nm)}</div>${rt?`<span class="rolebadge su-r${isGM()?' gm':' adm'}">${esc(rt)}</span>`:''}</div>${em?`<div class="su-e" title="${esc(em)}">${esc(em)}</div>`:''}`}
+  const ad=isAdminDisp(),nm=ad?'Admin':me?(me.nick?'คุณ'+me.nick:me.name):em.split('@')[0];
+  box.title=ad?['Admin',em].filter(Boolean).join(' · '):[me&&me.name,me&&(me.position||'Sale Coordinator'),em].filter(Boolean).join(' · ');
+  box.innerHTML=`<span class="hav su-av" style="background:${me?mColor(me.id):'#8c959f'}">${esc(ad?'A':ini(me?(me.nick||me.name):nm))}</span><div class="su-b"><div class="su-n">${esc(nm)}</div>${rt?`<span class="rolebadge su-r${isGM()?' gm':' adm'}">${esc(rt)}</span>`:''}</div>${em?`<div class="su-e" title="${esc(em)}">${esc(em)}</div>`:''}`}
 function renderStats(){renderMeChip();renderSideUser();
   if(MODE==='online'&&dbCount()>=DB_LIMIT*.8&&!$('#banner').textContent)showBanner(`ฐานข้อมูลใช้ไปแล้ว ${dbCount().toLocaleString('th-TH')} จาก ${DB_LIMIT.toLocaleString('th-TH')} รายการ — กรุณาสำรองข้อมูลที่แท็บ Export และแจ้งผู้ดูแลระบบ`,'bad');
   const P=VIEW(),own=ownSet(P),c={over:0,today:0,week:0};
@@ -4603,8 +4605,8 @@ function showPopm(anchor,html,align){closePopm();const m=document.createElement(
 const PM_I={user:'<path d="M20 21a8 8 0 0 0-16 0"/><circle cx="12" cy="7" r="4"/>',help:'<circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01"/>',dl:'<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5M12 15V3"/>',out:'<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5M21 12H9"/>',side:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/>'};
 const pmIco=k=>`<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${PM_I[k]}</svg>`;
 function openUserMenu(anchor){const me=member(ME()),em=AUTH_EMAIL||'',rt=isAdmin()&&SB?'Admin':isGM()?'GM (View only)':'';
-  const nm=me?(me.nick?'คุณ'+me.nick:me.name):(em?em.split('@')[0]:'ผู้ใช้');
-  showPopm(anchor,`<div class="pm-h"><span class="hav" style="background:${me?mColor(me.id):'#8c959f'}">${esc(ini(me?(me.nick||me.name):nm))}</span><div style="min-width:0"><b>${esc(nm)}${rt?` <span class="rolebadge ${isGM()?'gm':'adm'}">${esc(rt)}</span>`:''}</b>${me&&me.name&&me.nick?`<small>${esc(me.name)}</small>`:''}${em?`<small>${esc(em)}</small>`:''}</div></div>
+  const ad=isAdminDisp(),nm=ad?'Admin':me?(me.nick?'คุณ'+me.nick:me.name):(em?em.split('@')[0]:'ผู้ใช้');
+  showPopm(anchor,`<div class="pm-h"><span class="hav" style="background:${me?mColor(me.id):'#8c959f'}">${esc(ad?'A':ini(me?(me.nick||me.name):nm))}</span><div style="min-width:0"><b>${esc(nm)}${rt?` <span class="rolebadge ${isGM()?'gm':'adm'}">${esc(rt)}</span>`:''}</b>${!ad&&me&&me.name&&me.nick?`<small>${esc(me.name)}</small>`:''}${em?`<small>${esc(em)}</small>`:''}</div></div>
    <button class="pm-i" data-pm="team">${pmIco('user')}ข้อมูลทีมและบัญชี</button>
    <button class="pm-i" data-pm="help">${pmIco('help')}Help Center</button>
    <button class="pm-i" data-act="dl-guide">${pmIco('dl')}ดาวน์โหลดคู่มือ (PDF)</button>
